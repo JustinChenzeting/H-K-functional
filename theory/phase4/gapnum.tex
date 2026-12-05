@@ -1,0 +1,51 @@
+\section{A numerical test of the exchange-gap conjecture}
+\label{sec:gap-numerics}
+The theory of Sections~\ref{sec:t3f-contact}--\ref{sec:t4b-regional} leaves open whether
+$\Delta_\lambda[n]\le C(\int n^{5/3}+T_W[n])$ holds uniformly in $\lambda$. We tested the
+one-dimensional analogue for the smallest nontrivial case, three spin-$\tfrac12$ particles
+(for two particles the singlet gives $\Delta_\lambda=0$).
+
+\paragraph{Model \textnormal{[Numerical only]}.}
+The box is $[-4,4]$ with Dirichlet ends, $m$ interior sites and the nearest-neighbour Laplacian;
+each pair pays $\lambda/\sqrt{1+(x_i-x_j)^2}$. Both $F^\lambda$ and $B^\lambda$ are computed at the
+same prescribed site masses by Lieb's Legendre transform $\sup_v(E_0(v)-v\cdot n)$, with sparse
+exact diagonalization in the fermionic $S_z=\tfrac12$ sector and the bosonic symmetric sector.
+Positive-witness lower bounds and reweighted-trial upper bounds bracket each energy; the widest
+bracket on a reported ratio was $8\times10^{-10}$. The denominator is the discrete
+$\int n^3+T_W[n]$, the one-dimensional Thomas--Fermi and von Weizs\"acker terms. Script and data:
+\path{experiments/phase4/gap_stress.py}, \path{gap_stress.csv}, \path{GAP_STRESS.md}.
+
+\paragraph{Results \textnormal{[Numerical only]}.}
+Table~\ref{tab:gap-numerics} lists $\Delta_\lambda/(\int n^3+T_W)$ on 23 sites for the families
+that defeated the proof methods: deep dips, a two-electron core with a satellite, overlapping
+clouds of different widths, and a near-empty interval. Every one of the 12 profiles attained its
+largest sampled ratio at $\lambda=0$, on both complete grids. The overall maximum was $0.2459$
+(overlapping clouds, 39 sites). For the deepest dips the ratio rose by about $26\%$ between
+$\lambda=4$ and $64$ and fell again by $\lambda=1024$; strong-coupling values are mesh-sensitive
+(a factor $4.3$ between 23 and 31 sites for that case), while the zero-coupling maximum changed by
+$0.001$ between 31 and 39 sites.
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\hline
+Family & Parameter & $\lambda=0$ & $1$ & $4$ & $16$ & $64$\\
+\hline
+Three dips & $0.5$ & $0.167$ & $0.117$ & $0.084$ & $0.053$ & $0.013$\\
+Three dips & $0.005$ & $0.0046$ & $0.0023$ & $0.0021$ & $0.0022$ & $0.0026$\\
+Core and satellite & $1.5$ & $0.237$ & $0.205$ & $0.160$ & $0.106$ & $0.072$\\
+Core and satellite & $3.5$ & $0.069$ & $0.029$ & $0.014$ & $0.0037$ & $0.00006$\\
+Overlapping clouds & $1.0$ & $0.243$ & $0.201$ & $0.148$ & $0.094$ & $0.058$\\
+Overlapping clouds & $0.4$ & $0.204$ & $0.181$ & $0.144$ & $0.090$ & $0.052$\\
+Near-empty interval & $0.01$ & $0.0023$ & $0.0013$ & $0.0014$ & $0.0013$ & $0.0012$\\
+\hline
+\end{tabular}
+\caption{$\Delta_\lambda/(\int n^3+T_W)$ for three particles in one dimension, 23 sites
+\textnormal{[Numerical only]}. Parameters: dip depth, core--satellite separation, inner cloud
+width, interval density factor.}
+\label{tab:gap-numerics}
+\end{table}
+
+\paragraph{Scope.}
+These are discrete one-dimensional results for three particles and sampled parameters. They are
+consistent with the conjecture and give no evidence of growth with the coupling, but they do not
+bear on the three-dimensional constant, the particle-number dependence, or the continuum supremum.

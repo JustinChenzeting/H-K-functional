@@ -1,0 +1,196 @@
+\section{Local refresh at the one-electron radius}
+\label{sec:t3g-local}
+
+Write $R(x)=\inf\{r:\int_{B(x,r)}n\ge1\}$, $I=\int n^{5/3}$,
+$P_4=\int n^{4/3}$ and $H[n]=\frac12\int n(w*n)$, with
+$w(x)=|x|^{-1}$. Take integer mass $N\ge2$ and $\sqrt n\in H^1$.
+Let $d_i=\min_{j\ne i}|x_i-x_j|$. We study the proposal to mark close
+neighbors at $\alpha R(x_i)$ and redraw them inside their respective
+unit-mass-capped cells. Two aspects of this proposal can be tested separately.
+
+\begin{lemma}[Cost of local marking \textnormal{[Proved here]}]
+\label{lem:t3g-mark}
+For $0<\alpha\le1$ and any symmetric finite-Fisher law $P$ at $n$,
+one can mark every point with $d_i\le\alpha R(x_i)$, marking only points
+with $d_i<2\alpha R(x_i)$, at kinetic cost at most $C\alpha^{-2}I$.
+The mean sum of inverse squared nearest distances within the unmarked
+set is at most $C\alpha^{-2}I$. A point without an eligible neighbor
+contributes zero.
+\end{lemma}
+
+\begin{proof}
+Use the independent binary marks conditional on positions from
+Theorem~\ref{th:t3f-repair}, with angle $\theta(d_i/(\alpha R(x_i)))$.
+The Lipschitz angle is $\pi/2$ up to argument one and zero from two
+onward. On its transition region, $|\nabla_X d_i|\le\sqrt2$ and
+$|\nabla R|\le1$ give an angle gradient bounded by $C/(\alpha R(x_i))$.
+Summing the squared product-amplitude gradients over marks cancels all
+cross terms, so the extra kinetic cost is at most
+$C\alpha^{-2}\int nR^{-2}$. An unmarked point has original nearest
+distance at least $\alpha R(x_i)$. Theorem~\ref{th:t3-localization}
+bounds the same integral by $CI$ in both estimates.
+\end{proof}
+
+\begin{theorem}[An occupancy obstruction to local repair
+\textnormal{[Proved here]}]\label{th:t3g-occupancy}
+There are smooth compactly supported densities $n_k$ of mass $k$,
+symmetric laws $P_k$ at $n_k$, and couplings $\lambda_k=k$, such that
+\begin{align*}
+ I[n_k]&\asymp k^{-3},\qquad T_W[n_k]\asymp1,\qquad P_4[n_k]\asymp k^{-1},\\
+ D(P_k)&=T_W[n_k],\qquad U(P_k)\le H[n_k],\\
+ 0\le D(P_k)+\lambda_k U(P_k)-B^{\lambda_k}[n_k]&\le Ck^{-4}.
+\end{align*}
+In particular the mean centered Coulomb field energy of
+Lemma~\ref{lem:t3d-field} is at most $C/k$. For \emph{every} exact-density
+output $Q_k$ obtained by keeping the input row's particle counts in
+the cells of Theorem~\ref{th:t3-localization} and placing each particle
+in its cell support,
+\[
+                      \mathbb E_{Q_k}\sum_i d_i^{-2}\ge c k^{2/3}.
+\]
+This holds for any partition with the stated cell geometry, with any
+dependence among the new positions. It also holds for a one-step move
+at exact density admitting a row-wise matching in which each original
+$x$ moves by at most $\beta R(x)$, for any fixed $\beta<1$ and all
+sufficiently large $k$.
+\end{theorem}
+
+\begin{proof}
+Fix a radial smooth probability $f$ in the unit ball with smooth
+square root, and write $f_r(x)=r^{-3}f(x/r)$. Set
+\[
+ s=k^{-6},\qquad L=k^2,\qquad A=k^{10},\qquad p=s^2/k,\qquad
+ z_j=jAe_1\quad(1\le j\le k).
+\]
+With probability $p$ put all $k$ particles independently in $B(0,s)$
+with common density $f_s$. Otherwise put one in each $B(z_j,L)$
+independently with translated density $f_L$. Randomly permute the
+row. Its density is
+\[
+ n_k= s^2 f_s +(1-p)\sum_{j=1}^k f_L(\cdot-z_j).
+\]
+Disjoint supports give the asserted density scales by dilation.
+For example the central contributions to $T_W,I,P_4$ are respectively
+$T_W[f]$, $s^{4/3}I[f]$, and $s^{5/3}P_4[f]$.
+The product branches give $D(P_k)\le T_W[n_k]$ by convexity, with
+the reverse inequality from the marginal Fisher bound.
+The expected Coulomb energy is at most
+$C(pk^2/s+k^2/A)\le Ck^{-5}$. The individual diffuse balls contribute
+at least $ck/L$ in Hartree self-energy, so $U(P_k)\le H[n_k]$ for
+large $k$. Now use $B^{\lambda_k}[n_k]\ge T_W[n_k]$ and apply
+Lemma~\ref{lem:t3d-field} after independent cell assignment.
+
+For each $x$ in the central ball, $R(x)\le A+L+s$, since that radius
+also encloses the first diffuse ball and $s^2+1-p\ge1$. Every diffuse
+support is at distance at least $A-L-s$ from $x$. A cell ball
+$B(c_j,R(c_j)/4)$ containing $x$ has diameter at most $2R(x)/3$ by
+the Lipschitz bound on $R$. Hence no cell meets central and diffuse
+supports simultaneously. The same separation holds for displacements
+at most $\beta R(x)$ from the central ball when $k$ is sufficiently
+large. Exact density gives zero probability of landing outside the union
+of the supports. On the branch of probability $p$ all $k$ points must
+therefore remain in $B(0,s)$.
+
+For $k\ge2$ positions in $B(0,s)$ the balls of radii $d_i/2$ have
+disjoint interiors and lie in $B(0,2s)$. Thus $\sum_i d_i^3\le Cs^3$,
+and Jensen's inequality gives $\sum_i d_i^{-2}\ge c k^{5/3}/s^2$.
+Coinciding points give an infinite moment. Multiplication by
+$p=s^2/k$ proves the bound.
+\end{proof}
+
+\paragraph{Scope of the example \textnormal{[Proved here]}.}
+Here $\|w*n_k\|_\infty\le C(s+L^{-1}+k/A)$: at most one center is
+within $A/3$ of the evaluation point. Theorem~\ref{th:t3f-repair}
+therefore gives an unrestricted repair of cost $O(k^{-3})$ for the
+combined near-minimizer and contact estimate. The large lower bound
+above comes specifically from preserving the rare row's occupancy.
+In this example the normalized central draw itself has potential of
+order $s^{-1}$ although the containing one-electron radius is of order
+$A$. A separate example tests the exterior field when the normalized
+local potential really is bounded.
+
+\begin{proposition}[Exterior covariance per refreshed particle
+\textnormal{[Proved here]}]\label{prop:t3g-exterior}
+Fix $0<\alpha\le1/40$. There are smooth densities, symmetric trials
+$P$ with $U(P)\le H[n]$, and a cell of mass $m>0$ with $R\asymp1$
+on its occupied support and normalized density $q$ satisfying
+$\|w*q\|_\infty\le C$ universally. Every particle in the cell has
+$d_i\le\alpha R(x_i)$. Independently refreshing just those particles
+from $q$, keeping all exterior positions, gives a law $Q$ at the
+same density for which
+\[
+                   \frac{U(Q)-U(P)}{m}\longrightarrow+\infty.
+\]
+The trials have bounded $I+T_W+P_4$ and can have bosonic energy excess
+tending to zero at couplings tending to infinity.
+\end{proposition}
+
+\begin{proof}
+Use the same radial bumps $f_r$. Fix $b=1/16$, $D=20$ and
+$0<\varepsilon<\min(\alpha/4,b/8)$. There are $M+3$ particles.
+One independent spectator always has density $f_{1/8}(\cdot-2e_2)$.
+With probability $p=M^{-4}$, choose a uniform sign $\sigma=\pm1$.
+Place $M$ exterior particles independently with density
+$f_1(\cdot-\sigma D e_1)$. The two central points are
+$-\sigma b e_1+Z+\varepsilon Z_i$ for $i=1,2$, where
+$Z\sim f_{b/4}$, $Z_i\sim f$, and these three variables and the
+exterior draws are independent given the sign. On the complementary
+branch place all $M+2$ nonspectators independently in a ball of
+radius $M^4$ centered at $M^8 e_2$, using the translated $f_{M^4}$.
+Symmetrize the row.
+
+The central mass is $m=2p$. Throughout $B(0,1/8)$ the nearest
+unit-mass radius lies between $1$ and $3$ for large $M$, by the
+central mass and the fixed spectator. Both central particles lie
+in this ball and their separation is at most $2\varepsilon$.
+They can be given a single cell mark: augment the partition of
+Theorem~\ref{th:t3-localization} by a smooth angle equal to $\pi/2$
+on $B(0,1/8)$ and zero outside $B(0,1/4)$, using its sine as the
+new amplitude and multiplying all old amplitudes by its cosine.
+The new ball has radius at most $R(0)/4$, its mass is below one,
+and on its transition region $n=0$, so the assignment estimate persists.
+The normalized central density $q$ averages the two translated copies
+of $f_{b/4}*f_\varepsilon$, whence
+$\|w*q\|_\infty\le\|w*f_{b/4}\|_\infty$. Conditional on the central
+cell being occupied there are exactly two draws in the refresh.
+
+All exterior positions stay fixed, and the central--spectator mean
+interaction is unchanged by independence and the central marginal.
+Condition on the rare branch and denote its expectation by $\mathbb E_*$. If
+$A,B$ are the central and remote empirical measures before the redraw,
+independence after the redraw makes the central--remote increment exactly
+$-\mathbb E_*\,\mathcal C(A-\mathbb E_*A,B-\mathbb E_*B)$.
+This cross term is finite since the supports are separated. Newton's
+shell theorem \textnormal{[Imported]} evaluates the increment as
+\[
+             M\big((D-b)^{-1}-(D+b)^{-1}\big).
+\]
+Indeed each central point was on the opposite side from the remote
+cloud. Its new sign is independent of that cloud, and the radial
+one-point profiles have disjoint support across the two regions.
+The original central pair costs $C_f/\varepsilon$ conditionally,
+by cancellation of the common $Z$. Its entire removal could save
+at most that much. Dividing by $m=2p$ proves the divergence.
+Exact marginal preservation cancels every deterministic one-body
+potential in the comparison.
+
+For completeness, $U(P)\le C_\varepsilon(p M^2+M^2/M^4)=O_\varepsilon(M^{-2})$.
+This includes the spectator interactions by the support distances.
+Its Hartree self-energy alone bounds $H[n]$ below by a fixed positive
+constant. The disjoint marginal bumps have bounded $I+T_W+P_4$ by
+dilation and Fisher convexity. To bound joint kinetic energy, condition
+also on $Z$ and use the independent product branches. In $T_W[n]$
+all components except the central one already pay their full averaged
+product kinetic energy, by disjoint supports. This gives
+$D(P)-T_W[n]\le C p/\varepsilon^2$ by convexity.
+At $\lambda=M$ the energy excess is consequently $O_\varepsilon(M^{-1})$.
+Lemma~\ref{lem:t3d-field} applies, while the exterior energy change per
+active particle grows linearly in $M$.
+\end{proof}
+
+\paragraph{Open bound \textnormal{[Conjecture]}.}
+The arbitrary-density bound $F^\lambda[n]-B^\lambda[n]\le C(I+T_W[n])$
+remains open. The examples test the centered-field estimate and
+near-minimality as inputs to a local repair. Whether exact minimality
+supplies a sufficiently strong conditional field or occupancy bound
+at $R(x)$ remains unresolved.

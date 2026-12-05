@@ -1,0 +1,2 @@
+T(6), uniform n=1/5, N=3: free ground energy -18, many-body gap 4
+U, ensemble ED, residual, certified pure-ensemble gap, pure trial energy [['0', np.float64(-18.000000000000007), np.float64(1.0839520777759176e-14), '1/4320', np.float64(-16.0679636062835)], ['1/1152', np.float64(-17.999884265837284), np.float64(1.0845184147490255e-14), '1/8640', np.float64(-16.067847865542763)]]

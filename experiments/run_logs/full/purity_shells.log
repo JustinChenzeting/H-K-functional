@@ -1,0 +1,8 @@
+first levels [('3.1416', 0, 1), ('4.4934', 1, 1), ('5.7635', 2, 1), ('6.2832', 0, 2), ('6.9879', 3, 1), ('7.7253', 1, 2), ('8.1826', 4, 1), ('9.0950', 2, 2), ('9.3558', 5, 1), ('9.4248', 0, 3), ('10.4171', 3, 2), ('10.5128', 6, 1)]
+min gap between distinct levels below 22: 0.0061954
+N with one electron/hole in an l>=2 shell: [9, 17, 21, 33, 41, 57, 59, 67, 69, 89, 93, 105, 107, 131, 139, 167]
+l=2: harmonics 5, products 15, rank 15, independent True
+l=3: harmonics 7, products 28, rank 28, independent True
+l=4: harmonics 9, products 45, rank 45, independent True
+l=5: harmonics 11, products 66, rank 66, independent True
+l=6: harmonics 13, products 91, rank 91, independent True

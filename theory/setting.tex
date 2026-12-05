@@ -1,0 +1,33 @@
+Hohenberg and Kohn's variational principle was formulated for ground-state densities. Levy's constrained search extends the variational domain; Lieb's ensemble formulation makes the duality on a Banach space explicit. We use the fixed-particle-number versions throughout.\ \cite{HohenbergKohn1964,Levy1979,Lieb1983,LewinLiebSeiringer2023}
+
+All functions and potentials in the density--potential pairing are real. Fix an integer $N\ge1$. The Hilbert space is
+$\mathcal H=\bigwedge^N L^2(\R^3;\C^2)$, with simultaneous permutation of spatial and spin labels. Integrals of squared spinors include the finite spin sum. Write $Q=H^1(\R^{3N};(\C^2)^{\otimes N})\cap\mathcal H$ and
+\[
+ T[\psi]=\tfrac12\sum_i\|\nabla_i\psi\|_2^2,\quad
+ W(X)=\sum_{i<j}|x_i-x_j|^{-1},\qquad V_v(X)=\sum_i v(x_i).
+\]
+Here $X$ inside a multiplication operator denotes a configuration. The density space, also denoted by $X$, is $L^1\cap L^3$ with the sum norm. Its continuous dual is $X^*=L^\infty+L^{3/2}$ under $\langle v,n\rangle=\int vn$. Indeed, extend a functional from the diagonal in $L^1\oplus_1 L^3$ by Hahn--Banach and use the usual $L^p$ duals on the two summands. Conversely each such sum acts continuously by H\"older's inequality.
+
+\imported{Reed--Simon, \emph{Methods of Modern Mathematical Physics II}, Thms.~X.17, X.12}{If $A\ge0$ is self-adjoint and a symmetric form $b$ on $D(A^{1/2})$ obeys $|b[u]|\le a\|A^{1/2}u\|^2+c\|u\|^2$, $a<1$, its form sum defines a unique lower-bounded self-adjoint operator with that form domain (KLMN). For an operator perturbation $B$ symmetric on $D(A)$ with $\|Bu\|\le a\|Au\|+c\|u\|$, $a<1$, the operator sum is self-adjoint on $D(A)$ (Kato--Rellich).}
+\imported{Brezis, \emph{Functional Analysis, Sobolev Spaces and PDEs}, Thm.~9.9, $p=2$, dimension three}{There is a universal $S<\infty$ such that $\|u\|_6^2\le S\|\nabla u\|_2^2$ on $H^1(\R^3)$.}
+\begin{theorem}[Hamiltonian \known]\label{th:form}
+For $v\in X^*$ the form $T+\int(W+V_v)|\psi|^2$ is closed and bounded below on $Q$. Its operator $H_N(v)$ satisfies $E(v):=\inf\sigma(H_N(v))=\inf_{\psi\in Q,\|\psi\|=1}q_v[\psi]\in\R$.
+\end{theorem}
+\begin{proof}
+For $h\in L^{3/2}+L^\infty$ split $h=h_0+h_1$ with $\|h_0\|_{3/2}<\epsilon$ and $h_1$ bounded by truncating the $L^{3/2}$ summand. In a slice with $x_i$ variable, for every shift $z$,
+\[
+ \int |h(x_i-z)|\,|\psi|^2\le S\epsilon\|\nabla_i\psi\|^2+
+ \|h_1\|_\infty\|\psi\|^2 .
+\]
+H\"older and Sobolev give this slice estimate with constants independent of all fixed coordinates. Fubini gives the displayed full-space inequality for $z=0$ or $z=x_j$, $j\ne i$. The Coulomb kernel belongs to this class by cutting at radius one. Summing finitely many bounds and taking $\epsilon$ arbitrarily small gives relative form bound zero. The free antisymmetric kinetic operator is self-adjoint by the Fourier multiplier realization and permutation invariance. KLMN applies. The spectral theorem gives the infimum over its normalized form vectors (spectral projections near the spectral bottom supply a minimizing sequence). A nonzero smooth compactly supported determinant supplies a finite upper bound.
+\end{proof}
+
+At the full potential regularity it is the form theorem that applies. For instance, in the one-electron case $v=\one_{|x|<1}|x|^{-7/4}$ and a smooth compactly supported test function equal to one near zero have $v\psi\notin L^2$. Thus an assertion that every operator domain equals $H^2$ would already fail for this example.
+
+A state is a positive trace-class operator $\Gamma$ on $\mathcal H$ with trace one. For nonnegative self-adjoint $A$ put $\mathcal E_A(\Gamma)=\sup_{m>0}\Tr(\min(A,m)\Gamma)$ by spectral calculus. If $\Gamma=\sum_j p_j|\psi_j\rangle\langle\psi_j|$ is its spectral resolution over positive eigenvalues, monotone convergence gives $\mathcal E_A(\Gamma)=\sum_jp_j\|A^{1/2}\psi_j\|^2$, with infinity allowed. For a semibounded form subtract a lower bound before using this definition and add it back. We abbreviate $\mathcal E_T(\Gamma)$ and $\mathcal E_W(\Gamma)$ to $T[\Gamma]$ and $W[\Gamma]$. For a normalized vector set
+\[
+ n_\psi(x)=N\sum_{\boldsymbol\sigma}\int_{\R^{3(N-1)}}|\psi(x,\sigma_1,x_2,\sigma_2,\ldots,x_N,\sigma_N)|^2\dd x_2\cdots\dd x_N,
+ \qquad n_\Gamma=\sum_j p_j n_{\psi_j}.
+\]
+These are measurable $L^1$ functions of mass $N$ by Tonelli. Permutation symmetry of the squared norm gives
+$\int b n_\Gamma=\Tr(V_b\Gamma)$ for every bounded measurable $b$, which also proves independence of the spectral resolution. Absolute integrability of $V_v$ at finite kinetic energy follows from the preceding form bounds applied to $|v|$.

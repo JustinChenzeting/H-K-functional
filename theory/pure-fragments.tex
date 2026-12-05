@@ -1,0 +1,142 @@
+\subsection{A strict pure--ensemble separation}
+Fix $N$. Write $\delta_N(n)=F_{\rm LL}^{(N)}(n)-F_{\rm L}^{(N)}(n)$.
+For a list of compact fragments write $d_N(\mathbf n)=B_{\rm p}(\mathbf n)-\mathfrak F_N(\mathbf n)$.
+These nonnegative differences quantify two separate constrained searches.
+
+\begin{theorem}[Isolated and fragment gaps \proved]\label{th:gaptransfer}
+The following three suprema coincide, allowing the value $+\infty$:
+\[
+ \sup_{n\in I_N}\delta_N(n)
+ =\sup_{\substack{n\in I_N\\ n\ {\rm compactly\ supported}}}\delta_N(n)
+ =\sup_{\substack{\text{two compact fragments}\\q_1,q_2>0,\ q_1+q_2=N}}
+                 d_N(n_1,n_2).
+\]
+Allowing any finite number of positively charged fragments in the last supremum gives the same value. In particular universal agreement of the two dissociation limits at fixed $N$ is equivalent to agreement of the two isolated searches at that $N$.
+\end{theorem}
+\begin{proof}
+Let $\Gamma$ attain $F_{\rm L}^{(N)}(n)$. Take a smooth cutoff $0\le\chi\le1$, equal to one on the unit ball, supported on the ball of radius two. Multiply each vector in a spectral representation of $\Gamma$ by $M_R(X)=\prod_i\chi(x_i/R)$ and divide the resulting positive operator $M_R\Gamma M_R$ by its trace. That trace tends to one by dominated convergence. Each vector converges in $H^1$ under multiplication: apply dominated convergence to it and to its gradient, and use $\|\nabla M_R\|_\infty\le C_N/R$. The squared gradient norms are bounded by $2\|\nabla\psi\|^2+C_N'\|\psi\|^2$ for $R\ge1$, summable with the spectral weights. The Coulomb costs converge by domination by the original nonnegative finite interaction expectation. The densities $n_R$ have compact support and converge in $L^1$ to $n$: before normalization their joint spatial measures are bounded above by the original and have mass tending to one. Thus $\limsup F_{\rm L}^{(N)}(n_R)\le F_{\rm L}^{(N)}(n)$. Conversely $\liminf F_{\rm LL}^{(N)}(n_R)\ge F_{\rm LL}^{(N)}(n)$: on a bounded-cost subsequence of pure minimizers the $L^1$ convergence gives tightness, and Lemma~\ref{lem:compact} gives a normalized pure limit of the right density with no greater cost. This proves the equality of the first two suprema.
+
+For any compact fragment list, the gap is the limit of $\delta_N(n^R)$ along dissociating placements by Corollary~\ref{cor:firstorder}, hence at most the compact isolated supremum. Conversely let $n$ be any compact density of mass $N$ and $\sigma$ a smooth probability bump with $H^1$ square root. At a fixed separated placement consider fragment densities $((1-t)n,tN\sigma)$ for $0<t<1$. The mixture of the all-first and all-second patterns gives
+\[
+ \mathfrak F_N((1-t)n,tN\sigma)
+ \le (1-t)F_{\rm L}^{(N)}(n)+t F_{\rm L}^{(N)}(N\sigma).
+\]
+Pure superposition of the corresponding pure trials gives the analogous upper bound on $B_{\rm p}$ with pure costs. As $t\downarrow0$ their prescribed total densities converge in $L^1$ to the first density alone. Minimizers of the deleted-interaction search have bounded kinetic energy by the trial bounds. The compactness and lower semicontinuity proof in Corollary~\ref{cor:firstorder} gives a limit of the same state type on each subsequence realizing a lower limit. Its second carrier is empty almost surely since its expected occupation is zero. Its energy is therefore at least the isolated cost of its type at $n$. Both separate costs converge to their isolated values. In particular $d_N((1-t)n,tN\sigma)\to\delta_N(n)$, using \emph{two positive charges} throughout the approximation.
+\end{proof}
+
+\begin{theorem}[A compact Coulomb counterexample \proved]\label{th:open-shell-gap}
+For $N=9$ the common supremum in Theorem~\ref{th:gaptransfer} is infinite. In particular two nonempty compact fragments can have different pure and ensemble dissociation limits.
+\end{theorem}
+\begin{proof}
+We first construct a kinetic-energy witness in the unit ball $B\subset\R^3$. Use its Dirichlet Laplacian $-\Delta/2$ as an auxiliary operator. For densities supported in $\overline B$ every admissible wave function vanishes outside $\overline B^N$ by its one-particle density. Such $H^1$ functions are in $H^1_0(B^N)$ under restriction: dilate their support by factors tending to one from below, which converges in $H^1$ by approximation by smooth functions, then mollify each dilate inside the open product of balls. Thus the auxiliary kinetic minimum bounds the actual whole-space search at these densities.
+
+Here are the required low shells. In a spherical harmonic of degree $\ell$ write the spatial radial factor $u(r)/r$, $0<r<1$. Polar coordinates give the radial form
+\[
+ h_\ell[u]=\tfrac12\int_0^1\!\left(|u'|^2+\ell(\ell+1)|u/r|^2\right)\dd r,
+ \qquad \|u\|_2=1,\quad u\in H^1_0(0,1).
+\]
+For clarity, restrictions of homogeneous harmonic polynomials of degree $\ell$ have angular eigenvalue $\ell(\ell+1)$ by the polar Laplacian. They span the angular space as $\ell$ varies: each homogeneous polynomial decomposes into terms $|x|^{2j}H_{\ell}(x)$ with $H_\ell$ harmonic, by induction on its degree applied to its Laplacian and the identity
+$\Delta(|x|^{2j}H_\ell)=2j(2\ell+2j+1)|x|^{2j-2}H_\ell$. Polynomials on the sphere are dense by Stone--Weierstrass; distinct angular eigenvalues are orthogonal by integration by parts. Separation on smooth functions supported away from the origin gives the displayed form by integration by parts. Such functions are dense in $H^1_0(B)$: a cutoff excising a ball of radius $\epsilon$ from a smooth function costs $O(\epsilon)$ in squared gradient norm. Angular expansion on each annulus converges in the form norm for smooth functions by Parseval applied to the radial derivative and to the angular Laplacian. In one dimension $\|u/r\|_2\le2\|u'\|_2$ follows by integration by parts against $(1/r)'$ and Cauchy--Schwarz, then closure from $C_c^\infty(0,1)$. This also identifies the closed radial domains from their common core.
+
+Each radial form has discrete spectrum by compact interval Sobolev embedding. Its eigenvalues are simple since any two eigenfunctions at the same eigenvalue solve the same regular second-order equation near $r=1$, vanish there, and are determined up to scale by their derivative there; uniqueness of the ODE continues this to each $r>0$. The radial lowest eigenvalue increases strictly with $\ell$, since $r^{-2}\ge1$. Each second radial eigenvalue is at least the second eigenvalue $2\pi^2$ of $h_0$ by the min--max principle and the sine basis. For $\ell=2$ the trial $u=r^3(1-r)$ has Rayleigh quotient $18<2\pi^2$. Thus the first three spatial shells are precisely the radial ground levels for $\ell=0,1,2$, of multiplicities $1,3,5$ (constant, linear and traceless quadratic harmonics). There is a spectral gap above and below the last of these shells.
+
+With spin multiplicity two, the nine-particle kinetic ground subspace fills all eight spin orbitals in the lower two shells, followed by a single arbitrary vector in the ten-dimensional spinful third shell. This follows by expanding the exterior power in determinants of a one-particle eigenbasis: its energies are sums of the occupied eigenvalues and the core exterior power is one-dimensional. Let $f_1,\ldots,f_5$ be a real orthonormal spatial basis of the last shell, with common radial factor times an orthonormal basis of quadratic harmonics. Write $n_c$ for the density of the filled core. The equal mixture of the five determinants using respectively $f_a$ with spin up has density and kinetic energy
+\[
+ n_0=n_c+\tfrac15\sum_{a=1}^5 f_a^2,\qquad T=E_0,
+\]
+where $E_0$ is the nine-fermion Dirichlet kinetic ground energy. In particular $n_0\in I_9$ by Lemma~\ref{lem:ho}. A pure vector anywhere in that ground subspace has valence spin amplitudes $z_\uparrow,z_\downarrow\in\C^5$. Its valence density is $\sum_{a,b}A_{ab}f_af_b$ with
+\[
+ A=\sum_{\sigma=\uparrow,\downarrow}
+    \big(\operatorname{Re}z_\sigma\,\operatorname{Re}z_\sigma^{\,t}
+        +\operatorname{Im}z_\sigma\,\operatorname{Im}z_\sigma^{\,t}\big),
+ \qquad \operatorname{rank}A\le4.
+\]
+
+The fifteen functions $f_af_b$, $a\le b$, are linearly independent. It suffices to check the angular products since the common radial eigenfunction has nonzero norm. In the traceless quadratics use $p=x^2-z^2$, $q=y^2-z^2$, $u=xy$, $v=xz$, $w=yz$. The six even products $p^2,q^2,pq,u^2,v^2,w^2$ are independent by successively comparing $x^4,y^4,z^4$ and the three mixed even monomials. In the parity class odd in $x,y$ the products $pu,qu,vw$ span $x^3y,xy^3,xyz^2$. Permuting the coordinates gives the other two odd-pair classes because the space of harmonic quadratics is invariant under these permutations. Thus the products span the entire 15-dimensional space of homogeneous quartics. Restricting such polynomials to the sphere is injective by homogeneity, and changing the basis of quadratics preserves the conclusion. A pure ground vector of density $n_0$ would consequently have $A=I_5/5$, impossible by the rank bound.
+
+Let $T_{\rm p}(n_0)$ denote the pure kinetic constrained minimum. Pure attainment holds with $W=0$ by the compactness proof of Theorem~\ref{th:attain}. Equality to $E_0$ would give precisely a pure ground vector at $n_0$ by the spectral principle for the Dirichlet operator. Hence $g=T_{\rm p}(n_0)-E_0>0$. The finite mixture above has finite Coulomb cost $w_0$ by the Hardy bound in Section~\ref{sec:attain}. For $n_\gamma=\gamma^3 n_0(\gamma\,\cdot)$, unitary dilation in all particle coordinates gives
+\[
+ \delta_9(n_\gamma)\ \ge\
+      \gamma^2 T_{\rm p}(n_0)-(\gamma^2 E_0+\gamma w_0)
+      =\gamma^2 g-\gamma w_0 .
+\]
+Here the lower bound uses only positivity of the physical interaction, and the upper bound uses the dilated ensemble as a trial state. Sending $\gamma$ to infinity and applying Theorem~\ref{th:gaptransfer} proves the assertion.
+\end{proof}
+
+The same mechanism works above every closed shell of the Dirichlet ball whose next level has degree $\ell\ge2$. Two lemmas make this precise. Write $\mathcal H_\ell$ for the $(2\ell+1)$-dimensional space of real spherical harmonics of degree $\ell$.
+
+\imported{Lindemann--Weierstrass theorem; DLMF \S\S10.47, 10.49.6, 10.50.1, 10.52.1; Adams' product formula for Legendre polynomials (e.g.\ Bailey, J.\ London Math.\ Soc.\ 8 (1933))}{(a) $e^\alpha$ is transcendental for every nonzero algebraic $\alpha$. (b) The regular and irregular solutions of the radial equation of degree $\ell$ at energy $z^2/2$ are $rj_\ell(zr)$ and $ry_\ell(zr)$. Moreover $j_\ell+iy_\ell=h^{(1)}_\ell(x)=e^{ix}P_\ell(1/x)$ with $P_\ell$ a polynomial with coefficients in $\Q(i)$; $j_\ell y_\ell'-j_\ell'y_\ell=x^{-2}$; and $j_\ell(x)\sim x^\ell/(2\ell+1)!!$, $y_\ell(x)\sim-(2\ell-1)!!/x^{\ell+1}$ as $x\to0^+$. (c) $P_\ell^2=\sum_{r=0}^{\ell}A_rP_{2\ell-2r}$ with every $A_r>0$.}
+
+\begin{lemma}[Single-shell levels of the Dirichlet ball \proved]\label{lem:ballshell}
+Each eigenspace of the Dirichlet operator $-\frac12\Delta$ on the unit ball is $\{R(|x|)H(x/|x|):H\in\mathcal H_\ell\}$ for one degree $\ell$ and one radial function $R$.
+\end{lemma}
+\begin{proof}
+By the separation in the proof of Theorem~\ref{th:open-shell-gap}, the spectrum is the union over $\ell$ of the simple spectra of the radial forms $h_\ell$, each eigenvalue of $h_\ell$ carrying the factor $\mathcal H_\ell$. An eigenfunction of $h_\ell$ at energy $z^2/2$ is a combination of $rj_\ell(zr)$ and $ry_\ell(zr)$. The second is excluded from $H^1_0(0,1)$: it does not vanish at $r=0$ when $\ell=0$, and it is not square integrable near $0$ when $\ell\ge1$. Hence the eigenvalues of $h_\ell$ are $z^2/2$ with $z>0$ a zero of $j_\ell$, and it suffices to show that $j_\ell$ and $j_{\ell'}$, $\ell<\ell'$, have no common positive zero.
+
+Write $P_\ell=p_\ell+iq_\ell$ with $p_\ell,q_\ell$ real polynomials with rational coefficients. Then $j_\ell=p_\ell\cos x-q_\ell\sin x$ and $y_\ell=p_\ell\sin x+q_\ell\cos x$, evaluated at $1/x$. Expanding gives $D(x)=j_\ell y_{\ell'}-j_{\ell'}y_\ell=p_\ell q_{\ell'}-q_\ell p_{\ell'}$, a polynomial in $1/x$ with rational coefficients. By the small-$x$ forms, $D(x)\sim-(2\ell'-1)!!\,x^{\ell-\ell'-1}/(2\ell+1)!!\ne0$, so $D$ is not the zero polynomial. If $x>0$ were a common zero, then $D(x)=0$ makes $x$ algebraic. Put $p=p_\ell(1/x)$ and $q=q_\ell(1/x)$, real algebraic numbers with $p^2+q^2=j_\ell^2+y_\ell^2>0$ by the Wronskian. The equation $j_\ell(x)=0$ reads $\operatorname{Re}\big((p+iq)e^{ix}\big)=0$, that is, $e^{2ix}=-(p-iq)/(p+iq)$. The right side is algebraic, contradicting (a) with $\alpha=2ix$.
+\end{proof}
+
+\begin{lemma}[Products of harmonics \proved]\label{lem:products}
+For every $\ell\ge0$ and every basis $(Y_a)$ of $\mathcal H_\ell$, the $(\ell+1)(2\ell+1)$ products $Y_aY_b$, $a\le b$, are linearly independent on the sphere.
+\end{lemma}
+\begin{proof}
+The products are restrictions of even polynomials of degree $2\ell$, so they lie in $\bigoplus_{L\in\{0,2,\dots,2\ell\}}\mathcal H_L$. That space has dimension $\sum_{j=0}^{\ell}(4j+1)=(\ell+1)(2\ell+1)$, so it suffices to show that the span $S$ of the products is all of it. The span $S$ is invariant under rotations, hence under the Laplace--Beltrami operator, the Casimir of the rotation action, which acts on $\mathcal H_L$ as $-L(L+1)$ with distinct values. Therefore $S=\bigoplus_L(S\cap\mathcal H_L)$. Each nonzero $S\cap\mathcal H_L$ is all of $\mathcal H_L$ by irreducibility. Finally $S$ contains the square of the zonal harmonic, $P_\ell(\cos\theta)^2$, whose component in every $\mathcal H_L$, $L$ even and at most $2\ell$, is $A_{(2\ell-L)/2}P_L(\cos\theta)\ne0$ by (c).
+\end{proof}
+
+\begin{theorem}[Pure and ensemble functionals differ for infinitely many $N$ \proved]\label{th:infinitelymany}
+Let $\lambda$ be a Dirichlet-ball eigenvalue whose shell has degree $\ell\ge2$, and let $M$ be twice the total dimension of the eigenspaces below $\lambda$. For $N=M+1$ and for $N=M+4\ell+1$ there are compactly supported densities $m_1,\dots,m_{2\ell+1}\in I_N$, with average $n_\gamma$, such that
+\[
+ \FLL(n_\gamma)-\FL(n_\gamma)\ \ge\ \FLL(n_\gamma)-\tfrac1{2\ell+1}\textstyle\sum_a\FLL(m_a)\ \ge\ \gamma^2g-\gamma w>0
+\]
+for positive constants $g,w$ and all $\gamma>w/g$. Thus $\FLL$ is not convex on $I_N$ and $\FLL-\FL$ is unbounded there. The first such particle numbers are $N=9,17,21,33,41,57,59,67,69,89$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:ballshell} the $N$-fermion Dirichlet kinetic ground space consists of the closed lower shells together with one electron, respectively one hole, in the $2(2\ell+1)$-dimensional spinful shell of $\lambda$. Every pure vector there is a single determinant: for one hole by the Hodge isomorphism, as in the case $N=17$. Its valence density is $\pm\sum_{a,b}A_{ab}f_af_b$ plus a fixed function, with $f_a=RY_a$ and $\operatorname{rank}A\le4<2\ell+1$. The equal mixture of the $2\ell+1$ determinants with valence (or hole) orbital $f_a{\uparrow}$ has $A=I/(2\ell+1)$. Lemma~\ref{lem:products} makes the products $f_af_b$ independent, since $R\ne0$. The proof of Theorem~\ref{th:open-shell-gap} and of the first inequality chain above then applies verbatim, with $m_a$ the dilated determinant densities and $w=\max_a\langle W\rangle$. The enumeration is verified below.
+\end{proof}
+
+\paragraph{Certificate for the first shells \proved.}
+For each triple $(\ell,a,b)$ in the following list, $j_\ell$ changes sign on $(a/10,b/10)$:
+\[
+\begin{gathered}
+(0,31,32),\ (1,44,45),\ (2,57,58),\ (0,62,63),\ (3,69,70),\\
+(1,77,78),\ (4,81,82),\ (2,90,91),\ (5,93,94),\ (0,94,95).
+\end{gathered}
+\]
+Here is a rational sign test and completeness check. Divide the spherical Bessel series by its positive prefactor $x^\ell/(2\ell+1)!!$. Its terms obey $t_0=1$ and $t_m/t_{m-1}=-x^2/[2m(2\ell+2m+1)]$ (DLMF \href{https://dlmf.nist.gov/10.53.E1}{10.53.1}). At the displayed endpoints the sums through $m=40$ and $41$ have the same nonzero sign and bound the series by its alternating tail. In the order above, the left endpoint signs are
+$+,+,+,-,+,-,+,-,+,+$, and the right endpoint signs are their opposites.
+At $x=19/2$ the same rational sign test gives $-,+,+,-,-,-,+,+,+,+$ for $\ell=0,\ldots,9$.
+For $\ell\ge9$ the radial form gives $z^2\ge\pi^2+\ell(\ell+1)>(19/2)^2$ at every root.
+Strict interlacing of adjacent orders (DLMF \href{https://dlmf.nist.gov/10.21.E2}{10.21.2}) implies that the number of roots below $19/2$ decreases by zero or one as $\ell$ increases. Since the roots are simple and $j_\ell$ starts positive, the count decreases exactly when adjacent signs at $19/2$ differ. The counts are therefore $3,2,2,1,1,1,0,0,0,0$ and the ten disjoint brackets exhaust the levels. Adding $2(2\ell+1)$ spin orbitals per shell gives $M=8,20,40,58,68$ before the five eligible shells.
+
+\paragraph{A computable lower bound on the kinetic gap \proved.}
+Write $d=2\ell+1>4$, let $Y$ be the column of real orthonormal shell harmonics, and normalize the common radial factor by $\int_0^1 r^2 R(r)^2\dd r=1$.
+Let $s^2$ be the least eigenvalue of the Gram matrix of $B\mapsto Y^t B Y$, from real symmetric matrices with the Frobenius inner product to $L^2(S^2)$. This matrix consists of integrals of four known harmonics. Lemma~\ref{lem:products} gives $s^2>0$. If $\Delta$ is the first excitation gap above the many-body Dirichlet kinetic ground space, then
+\[
+ b=\frac{4\pi s^2}{d}\left(\frac14-\frac1d\right),\qquad
+ g=T_{\rm p}(n_0)-E_0\ \ge\ \Delta\left(\frac{b}{2N}\right)^2 .
+\]
+Indeed, for a normalized vector in the ground space let $A$ be its electron or hole matrix above. It is positive, has trace one and rank at most four. Thus $B=A-I/d$ has $\|B\|_F^2\ge1/4-1/d$ and $\|B\|_{\rm op}\le1$.
+The sum $\sum_aY_a^2$ is rotation invariant and has integral $d$, hence equals $d/(4\pi)$. Consequently $\|Y^t B Y\|_\infty\le d/(4\pi)$ and
+$\|Y^t B Y\|_1\ge (4\pi/d)s^2\|B\|_F^2$.
+Integration over the radius gives a one-body $L^1$ distance at least $b$ from $n_0$, also for a hole, where the density difference changes sign.
+A pure trial of density $n_0$ with weight $p<1$ outside the ground space has overlap $\sqrt{1-p}$ with its normalized ground projection. The trace norm of the difference of the two rank-one projectors is $2\sqrt p$ (diagonalize on their span). Testing the one-body densities against $|f|\le1$ uses $\|\sum_i f(x_i)\|_{\rm op}\le N$, so $b\le 2N\sqrt p$. For $p=1$ the same bound follows from $b\le2N$, the maximum distance between two densities of mass $N$. The kinetic excess is at least $p\Delta$ by the spectral theorem. Taking the infimum proves the bound.
+
+\begin{corollary}[The pure-state functional is not convex \proved]\label{cor:nonconvex}
+For $N=9$, $17$, and every $N$ in Theorem~\ref{th:infinitelymany}, $\FLL$ is not convex on $I_N$ and $\FLL\ne\FL$, with unbounded difference on compactly supported densities.
+\end{corollary}
+
+\paragraph{Relation to earlier work.}
+Levy's degeneracy argument (\S V) and Lieb's Theorem~3.4 assert the separation of pure and ensemble ground densities.\ \cite{Levy1982,Lieb1983}
+For spin multiplicity two, Lieb's $N>2$ assertion includes three electrons.
+Penz and van Leeuwen showed that the symmetry step in Lieb's argument fails on a complete graph, and proved a strict gap for two spinless fermions on the cuboctahedron.\ \cite{PenzVanLeeuwen2021,PenzVanLeeuwen2023}
+The same cuboctahedron gives a gap for three spinless fermions. The lowest orbital is filled and the other two fermions occupy a three-dimensional shell. Each pure state in that shell is specified by its single missing orbital. If it had the equal-mixture density, the missing orbital would have one third of the full shell density. Filling that orbital alongside the core would realize their excluded two-particle density.
+Englisch and Englisch gave a different three-particle example in which a pure ground state requires several determinants (Ref.~\cite{EnglischEnglisch1984II}, as described in Ref.~\cite{PenzVanLeeuwen2021}, \S VI.E).
+
+The ball proof gives unbounded Coulomb gaps at the fillings of Theorem~\ref{th:infinitelymany}. The prescribed shells and the small-fragment construction in
+Section~\ref{sec:fx-classification} extend the Coulomb separation to every
+$N\ge3$, including the particle numbers below the first ball witness.
+The weighted-room construction uses Chen, Long and Zhang's spectral reduction.\ \cite{ChenLongZhang2026}
+The explicit spin-$\tfrac12$ continuum Coulomb witnesses may be original.
+
+At even $N$, equality for the kinetic searches is a functional corollary of Smith's paired-occupation criterion and Altunbulak and Klyachko's Theorem~4 on pure singlet occupations.\ \cite{Smith1966,AltunbulakKlyachko2008}
+Theorem~\ref{th:class-pairs} gives the countable construction at finite kinetic energy. At even $N>2$ the unrestricted pure kinetic functional is therefore convex. This qualifies the kinetic nonconvexity assertion in remark~(i) following Lieb's Theorem~3.4. Coulomb repulsion gives the separation at these particle numbers.

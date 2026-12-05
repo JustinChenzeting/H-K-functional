@@ -1,0 +1,66 @@
+% Phase 5, TA, round 0. Manuscript fragment.
+\subsection*{A scale-by-scale test for the second-neighbour moment}
+
+Let \(n\geq0\), \(\int_{\mathbb R^3}n=N\), \(f=\sqrt n\in H^1(\mathbb R^3)\),
+and \(I=\int n^{5/3}\). For a symmetric \(N\)-point law \(P\) of density
+\(n\), let \(A_P(r)=\mathbb E_P\sum_i{\bf1}_{\{d_{i,2}<r\}}\), where
+\(d_{i,2}\) is the distance to the second nearest other particle, taken as
+\(\infty\) for \(N<3\). Write \(v_r=|B(0,r)|=\omega_3 r^3\) and put
+\[
+ K_n(r)=\int n(x)\min\{1,v_r n(x)\}\,dx,\qquad
+ D_n(r)=\|(1-e^{r^2\Delta})f\|_2^2 .
+\]
+
+\begin{lemma}[Integrated allowance and product comparison {\normalfont[Proved here]}]
+\label{lem:p5-ta-r0}
+One has
+\[
+ 2\int_0^\infty\frac{K_n(r)+D_n(r)}{r^3}\,dr
+ =3\omega_3^{2/3} I+2\log(2)\|\nabla f\|_2^2 .
+\]
+If the ordered distinct-pair density satisfies
+\(\rho^{(2)}_P(x,y)\le L n(x)n(y)\) with \(L\ge1\), then
+\(A_P(r)\le 2L K_n(r)\) for every \(r>0\). In particular this holds with
+\(L=1\) for the independent law \((n/N)^{\otimes N}\) when \(N\ge1\).
+\end{lemma}
+
+\begin{proof}
+Splitting the integral at \(r=a^{-1/3}\) gives
+\(2\int_0^\infty r^{-3}\min\{1,ar^3\}\,dr=3a^{2/3}\) for \(a>0\),
+and both sides vanish at \(a=0\). Integrate with \(a=\omega_3 n(x)\)
+against \(n(x)\,dx\). For the second term use Plancherel and Tonelli.
+At frequency \(\xi\), set \(b=|\xi|^2\) in the Fourier convention
+where \(-\Delta\) has symbol \(b\). The change \(t=r^2\) gives multiplier
+\(\int_0^\infty(1-e^{-bt})^2t^{-2}\,dt=2b\log 2\).
+Indeed, integration by parts reduces it, for \(b>0\), to
+\(2b\int_0^\infty(e^{-s}-e^{-2s})\,ds/s\). Since
+\((e^{-s}-e^{-2s})/s=\int_1^2 e^{-us}\,du\), the integral equals
+\(\log 2\). The case \(b=0\) is immediate.
+
+For fixed \(r\) write \(h=n{\bf1}_{\{v_r n>1\}}\) and \(l=n-h\).
+High-density anchors contribute at most \(\int h\) by the one-body marginal.
+Bound the count of low-density anchors having two neighbours by their
+number of ordered incidences with any neighbour in the ball. The pair
+hypothesis bounds its expectation by
+\[
+ L\int l({\bf1}_{B(0,r)}*l)+L\int h({\bf1}_{B(0,r)}*l)
+ \le L v_r\int l^2 + L\int h .
+\]
+The first bound follows by Cauchy--Schwarz for each translate of \(l\);
+the second uses \(l\le 1/v_r\). Now \(K_n(r)=\int h+v_r\int l^2\).
+For the independent law the ordered pair density is \((1-1/N)n\otimes n\).
+\end{proof}
+
+\paragraph{Interacting comparison [Conjecture].}
+There is a universal \(C\) such that for every admissible \(n\) and
+\(\lambda\ge0\), some exact bosonic minimizing law \(P\) satisfies
+\(A_P(r)\le C(K_n(r)+D_n(r))\) simultaneously for all \(r>0\).
+The pair hypothesis in the lemma gives one sufficient condition for
+the interacting comparison.
+
+\paragraph{Implication [Proved here].}
+Tonelli gives \(\mathbb E_P\sum_i d_{i,2}^{-2}
+=2\int_0^\infty A_P(r)r^{-3}\,dr\), also for infinite values.
+Thus the conjectured comparison and Lemma~\ref{lem:p5-ta-r0} give
+the required moment on a single minimizing law. The spin lift
+(Lemma~\ref{lem:extensive-spin}) then gives the target.

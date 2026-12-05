@@ -1,0 +1,206 @@
+\section{Selecting a normalized word at the penalized minimum}
+\label{sec:tb-r5}
+Write $G_C(v)=e_B(v)+b_C(v)$, $J[m]=I[m]+T_W[m]$. Let $u\ge0$
+be a normalized symmetric penalized minimizer and $m$ its density.
+For a word write $c(X)=\prod_i\chi_{s_i}(x_i)$ with bounded
+nonnegative Lipschitz cutoffs. A good word uses each resolved label
+at most twice and distinct used cutoffs have disjoint positive sets.
+Only the cutoffs used by this word need be disjoint. They can be
+scaled by $1/2$ and supplemented with a Lipschitz remainder mark;
+this does not alter the normalized word. Put
+\[
+ w=\int c^2u^2>0,\quad a=c/\sqrt w,\quad
+ m_s=\hbox{summed density of }au,\qquad
+ K_s=\tfrac12\int u^2|\nabla a|^2 .
+\]
+Let $e_s$ be its normalized trap energy. Spin singlets on doubles
+and signed permutation extension preserve this energy and $m_s$
+by Lemma~\ref{lem:p5-ta-selection}.
+
+\begin{lemma}[Signed selection without a good-weight denominator
+\textnormal{[Proved here]}]\label{lem:tb-r5-signed}
+With $h=m_s/m$ on $\{m>0\}$, define
+\[
+ L_m(h)=\tfrac53\int m^{5/3}(h-1)
+ +\tfrac12\int(h-1)|\nabla\sqrt m|^2
+ +\tfrac12\int\sqrt m\,\nabla\sqrt m\cdot\nabla h .
+\]
+At any coupling the following is exact:
+\[
+ e_s-G_C(v)= K_s-C\{J[m]+L_m(h)\}.
+\tag{1}
+\]
+Thus any finite distribution $\pi$ on good positive-weight words,
+with no relation required between $\pi_s$ and $w_s$, certifies
+$e_F(v)-e_B(v)\le b_C(v)$ if
+$\sum_s\pi_s K_s\le C[J[m]+L_m(\sum_s\pi_s m_s/m)]$.
+One word suffices. If one fixes the scalar $\sum_s\pi_s L_m(m_s/m)$,
+minimizing the mean $K_s$ over the finite support requires at most
+two words (an extreme point of two linear equalities on a simplex).
+\end{lemma}
+\begin{proof}
+Let $H=\operatorname{Sym}(a^2)$ be the permutation average. Vary
+the law to $P_t=u^2[1+t(H-1)]$, whose density is
+$m_t=m[1+t(h-1)]$. Both multipliers are bounded, so both signs of
+$t$ are feasible near zero. For the density derivative, the weighted
+gradient $\sqrt m\nabla h$ is square integrable: on $\{m>0\}$ it
+equals $2\sqrt h\,(\nabla\sqrt{m_s}-\sqrt h\,\nabla\sqrt m)$,
+and $h\le\|a\|_\infty^2$. The formula follows by truncating the
+quotient off zero; equivalently the map
+$(x,y)\mapsto\sqrt{(1-t)x^2+ty^2}$ is Lipschitz on the cone
+$0\le y\le\|a\|_\infty x$ for all sufficiently small $|t|$,
+since the radicand is bounded below there by $x^2/2$. All weighted terms are
+taken as zero on the common zero set. Differentiating $J[m_t]$
+now gives $L_m(h)$. Expansion of $\nabla(au)$ and symmetry give
+$T[au]-T[u]=\left.\partial_t T[\sqrt{P_t}]\right|_0+K_s$.
+The potential and Coulomb differences equal their first derivatives
+since they are linear in the law. The two-sided first variation of
+the penalized energy vanishes, proving (1). Averaging and taking
+one word of energy at most the mean proves the criterion.
+\end{proof}
+
+For example, put $\bar h=\sum_s\pi_s m_s/m$. If
+$\|\bar h-1\|_\infty\le\delta$ on $\{m>0\}$ and
+$\int m|\nabla\bar h|^2\le\beta J[m]$, then
+$L_m(\bar h)\ge-[(5/3)\delta+\sqrt{\beta/2}]J[m]$ by Cauchy--Schwarz.
+Thus a mean word cost $\sum_s\pi_s K_s\le C J[m]/2$ suffices
+whenever $(5/3)\delta+\sqrt{\beta/2}\le1/2$.
+
+\begin{theorem}[One disjoint word at every product minimum
+\textnormal{[Proved here]}]\label{th:tb-r5-product}
+There is a universal $C_0$ such that, at $\lambda=0$ and any
+$C\ge C_0$, a product penalized optimizer admits one good word
+with $e_s\le G_C(v)$. A product optimizer can be chosen for every
+minimizing density. No lower bound on the original word probability
+or total good weight is required.
+\end{theorem}
+\begin{proof}
+In fact the construction works for the product of any prescribed
+density $m$ of mass $N$, with mean trial energy
+$T_W[m]+\int vm+C_0 I[m]$ or less. Apply the ball-cover construction
+of Theorem~\ref{th:t3-localization} to $m/\eta$ with fixed small
+$\eta>0$. Write $m_j=\int m\chi_j^2$ and drop zero-mass labels.
+The resulting partition has $m_j\le\eta$ and
+$\tfrac12\int m\sum_j|\nabla\chi_j|^2\le C_\eta I[m]$.
+Join vertices if the outer support balls intersect. This graph has
+universally bounded degree $D$: their radii are comparable on
+intersection by the Lipschitz radius bound, and their concentric
+balls at one fifth of the outer radius are disjoint. Take
+$\eta=1/(4(D+1))$, so every closed neighborhood has total mass at
+most $1/4$.
+
+There is a distribution on independent sets $S$ of exactly $N$
+vertices with inclusion probabilities $m_j$. For rational
+finite-support masses of sum $N$ and closed-neighborhood sums $<1$,
+choose common denominator $l$. Replace vertex $j$ by a clique of
+$l m_j$ vertices, completely joining cliques across each edge.
+Maximum degree is at most $l-1$. The Hajnal--Szemer\'edi equitable
+coloring theorem \textnormal{[Imported: H.~Kierstead and
+A.~Kostochka, \emph{Combin. Probab. Comput.} 17 (2008), 265--270]}
+gives $l$ color classes differing in size by at most one. All have
+size $N$ since the total is $lN$. A uniformly sampled class meets
+each original vertex with probability $m_j$. For countably many
+real masses, approximate in $\ell^1$ by finite rational masses of
+the same total; the slack preserves the neighborhood bound.
+The resulting laws are tight on the discrete space of size-$N$
+subsets: the probability of leaving a finite list is at most the
+sum of its omitted inclusion probabilities. A subsequential limit
+has the required marginals and is supported on independent sets.
+
+For a sampled set choose any ordering of its vertices. Against the
+product amplitude $u=\prod_i\sqrt{m(x_i)/N}$, the normalized word
+consists of the orbitals $\chi_j\sqrt{m/m_j}$, one per selected
+room. Thus its original probability is positive, whatever its
+size. Averaging these normalized words with the coloring law gives
+exactly $m$ as the mean density and mean kinetic energy
+$\sum_jT_W[m\chi_j^2]=T_W[m]+\tfrac12\int m\sum_j|\nabla\chi_j|^2$.
+The potential expectation averages to $\int vm$, using integrability
+of the two signs in the trap form domain. A selected word with
+energy no greater than this mean exists, also for the countable
+law. At zero coupling the product attains the minimum kinetic
+energy and $C_0=C_\eta$ suffices. This covers the original Gaussian
+traps of Section~\ref{sec:tb-r2} at the universal penalty $C$.
+If the Gaussian itself is to be the optimizer at that same $C$,
+take $v=(1+C)\Delta g/(2g)-(5/3)C(Ng^2)^{2/3}$. The exponential
+good-weight estimate of that section still applies for each fixed
+mark-cost budget. The coloring weights do not condition on that event.
+\end{proof}
+
+\paragraph{Using the discarded energy \textnormal{[Proved here]}.}
+For a common squared partition, write $w_s,e_s$ also for the scalar
+word weights and quotients before imposing statistics on any bad
+word. The IMS identity in Lemma~\ref{lem:p5-ta-selection} yields
+\[
+ \sum_{\rm good} w_s(e_s-G_C)
+ =L_\chi(m)-CJ[m]-\sum_{\rm bad}w_s(e_s-G_C).
+\]
+If the right side is nonpositive and the good mass is nonzero,
+one good word suffices. Thus a spectral lower bound on the bad
+words can be used at their actual weights without estimating a
+conditional quotient by the reciprocal of the total good mass.
+
+\paragraph{Two-cube test \textnormal{[Proved here]}.}
+Use the two equal-weight branches in the two-cube example following
+Lemma~\ref{lem:p5-ta-weak-short}.
+Each branch is one occupation per site and per reservoir room. Cutoffs
+constant on its central or shell components and zero on the others
+select it with zero gradient cost on the support (sum permutations
+for a sector). After antisymmetry, the two trial energies are
+$e_+(v),e_-(v)$. For every trap integrable against the given density,
+\[
+ \min(e_+,e_-)\le\tfrac12(e_++e_-)
+ =T(P_k)+U(P_k)+\int v n_k
+ \le B^1[n_k]+\int v n_k+O(k/\epsilon+1).
+\]
+In fact reflection gives equal internal energies, so the exact
+saving relative to the two-word mean is
+$\tfrac12|\int v(n_+-n_-)|$. The error above is $o(J[n_k])$
+at $\epsilon=k^{-1/12}$. Each word retains
+exactly $k$ particles in each cube. No order-$k^2$ variance of a
+whole-cube count is produced. Keeping the two with equal weights
+preserves even the original full spatial diagonal. The selected word can change the
+one-body density; the averaging proves the asserted energy bound
+even for a nonsymmetric $v$. This is a fixed-density near-minimum
+test. If $n_k$ minimizes the penalized search, the display is at
+most $G_C(v)$ for large $k$ and fixed $C>0$. No trap or identification
+of $P_k$ as its penalized optimizer is supplied by that example.
+
+\paragraph{Exact strong-loop test \textnormal{[Proved here]}.}
+In Theorem~\ref{th:tb-r4-strong-loop} either bosonic ground sector has
+one particle per occupied pocket. Signed extension on its disjoint
+labeled products yields $e_F=e_B$ exactly. One can also select from
+the actual penalized optimizer. At each fixed member's geometry and
+fixed $C$, take its final $\lambda$ sufficiently large. The bad
+(nonpreferred) sector bottoms exceed $e_B+\gamma\lambda$ for some
+geometry-dependent $\gamma>0$, by the discrete gap and tuning in
+that theorem. Meanwhile $b_C=o(\lambda)$ as $\lambda\to\infty$
+at this fixed geometry. Indeed on one preferred product the
+sector-constant shifts drop out. Its kinetic energy is $o(\lambda)$:
+test with fixed smooth packets where the pair potential is within
+an arbitrarily small tolerance of its infimum and then send
+$\lambda\to\infty$. The lower bound by kinetic plus $\lambda\inf U$
+gives the claim. For its density, $T_W\le T$ and
+$I\le C' N^{2/3}T_W$ by Sobolev interpolation. This ground sector
+is therefore a trial in the penalized search with penalty $o(\lambda)$.
+Hard-pocket resolution of a penalized optimizer has zero IMS cost.
+Every nonpreferred component has normalized energy above $G_C$;
+the mean energy of all components is $G_C-CJ[m]<G_C$.
+Some preferred good component has normalized energy below $G_C$.
+This argument does not divide by its weight.
+
+\paragraph{What can fail \textnormal{[Proved here]}.}
+For any fixed $C>0$ take the three-particle zero-coupling Gaussian
+trap above. Resolve one large central pocket and one far-tail pocket,
+with a remainder. Smooth the central cutoff to one on a growing ball;
+translate the tail pocket beyond that transition. The remainder mass
+and IMS cost can both tend to zero, and some good words always have
+positive weight by Gaussian positivity. Every good word must place at
+least one particle in the tail pocket, where $\inf v$ can be
+arbitrarily large. Its energy is at least that infimum plus
+$2\inf_{\mathbb R^3}v$. All good words for this marking can therefore
+exceed $G_C$ by an arbitrary amount. An adaptive selection or a
+signed density estimate in (1) is necessary. For correlated $u$ the
+conditional density and gradient of a word depend on its other
+labels. The coloring marginals alone no longer balance them;
+unconditional selection at positive coupling remains
+\textnormal{[Conjecture]}.

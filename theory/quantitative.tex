@@ -1,0 +1,46 @@
+For either $F=F_{\mathrm L}^{(2)},F_{\mathrm{LL}}^{(2)}$, consider the finite-point-order class of Theorem~\ref{th:finiteorder}, defined and finite on the smooth compactly supported admissible densities, denoted by $\mathcal S_2=I_2\cap C_c^\infty(\R^3)$. Positions, length scales and arbitrary fixed dependence on the coordinates are allowed in its kernels.
+\begin{theorem}[Absolute error and low-density relative error \proved]\label{th:quantitative}
+For every fixed order $m\ge1$ and every such $G$,
+\[
+ \sup_{n\in\mathcal S_2}|F[n]-G[n]|=\infty,\qquad
+ \sup_{\substack{n\in\mathcal S_2\\ \|n\|_\infty\le h}}
+ \frac{|F[n]-G[n]|}{F[n]}\ \ge\ 1 \quad(h>0).
+\]
+In particular the absolute-error supremum on $I_2$ is infinite whenever $G$ is defined there. The second bound is sharp as a worst-case bound over this approximation class: $G=0$ gives equality. In particular one can take $\epsilon_m=1/3$ for an explicit finite family at every sufficiently small dilation, even with its unscaled geometry fixed. The corner giving the error may depend on $G$ and the dilation.
+\end{theorem}
+\begin{proof}
+Use $k=m+1$, $M=2^k-1$, $a=1/10$, $q=2/(2k-1)$ and
+$B=(kq-1)/(k-1+2a)$ from Theorem~\ref{th:finiteorder}. For a completely specified shape take $\phi(x)$ proportional to $\exp[-1/(1-|x|^2/a^2)]$ on $|x|<a$, zero elsewhere, with positive $L^2$ normalization. Let $T_0=\|\nabla\phi\|_2^2>0$. Explicit bounds are
+\[
+ T_0\le\frac{1536}{5e^{4/3}a^2}<\frac{128}{a^2},
+ \qquad \|\phi\|_\infty^2\le\frac{6e^{2/3}}{\pi a^3}.
+\]
+Indeed on the unit ball the unnormalized profile $b(r)=e^{-u}$, $u=(1-r^2)^{-1}$, has $|b'(r)|=2r u^2 e^{-u}\le8r/e^2$. Its squared norm is at least $(\pi/6)e^{-8/3}$ by integration on the half-radius ball, and its squared gradient integral is at most $256\pi/(5e^4)$. Dividing and scaling gives both bounds, using $\max b^2=e^{-2}$. Every corner $n_A$ of that theorem has $\TW[n_A]=T_0$ since its blobs have total mass two. Put $n_{A,\gamma}(x)=\gamma^3 n_A(\gamma x)$, $\gamma>0$. The normalized two-particle unitary dilation is $\psi\mapsto\gamma^3\psi(\gamma x_1,\gamma x_2)$, with spin unchanged. It preserves the density constraint under this rescaling and multiplies kinetic energy by $\gamma^2$ and Coulomb expectation by $\gamma$, by change of variables. These statements extend to mixed states by their positive spectral expansions.
+
+Let $F_*$ denote the exact value at the all-near corner after dilation. The probability lower bound on a pair there and the proper-subset trial of Theorem~\ref{th:finiteorder} give
+\[
+ F_*\ge\gamma^2T_0+\gamma B,\qquad
+ 0\le F[n_{A,\gamma}]-\gamma^2T_0\le\gamma/(D-2a)\quad(A\text{ proper}).
+\]
+Indeed the pair-distance lower bound on the interaction at the exceptional corner is valid for every state and its inverse dilation. The finite-point cancellation $\Delta G=0$ holds at each scale, since the foreground supports and all alternatives remain disjoint. Constant kinetic contributions also cancel. If $D>2$ and $D-2a\ge2M/B$, then
+\[
+ \max_A |F[n_{A,\gamma}]-G[n_{A,\gamma}]|
+ \ \ge\ 2^{-k}|\Delta F|\ \ge\ \frac{\gamma B}{2^{k+1}}.
+\]
+Sending $\gamma$ to infinity proves the first assertion.
+
+For the relative bound fix $0<\eta<1$ and choose explicitly
+\[
+ D=2+2a+\frac{2M}{\eta B},\qquad
+ 0<\gamma\le \frac{\eta B}{2M T_0}.
+\]
+Then $S=\sum_{A\ {\rm proper}}F[n_{A,\gamma}]
+ \le M(\gamma^2 T_0+\gamma/(D-2a))\le\eta\gamma B\le\eta F_*$.
+Every corner energy is positive by its kinetic lower bound. If $e$ is the largest relative error on the corners, $\Delta G=0$ gives
+\[
+ e(F_*+S)\ \ge\ |\Delta(F-G)|=|\Delta F|\ \ge\ F_*-S,
+ \qquad e\ge (1-\eta)/(1+\eta).
+\]
+The purely rational condition $\gamma\le\eta B a^2/(256M)$ suffices. At $\eta=1/2$ this gives $1/3$ for every indicated $\gamma$ with fixed $D$. Also $\|n_{A,\gamma}\|_\infty\le\gamma^3\|\phi\|_\infty^2$ since every individual blob has charge at most one. For any $h>0$ one may further take $\gamma\le(h/\|\phi\|_\infty^2)^{1/3}$. Letting $\eta\downarrow0$ proves the supremum bound of one on that class. The argument asserts a supremum and does not require its attainment by any one density.
+\end{proof}
+At low density all these energies tend to zero for fixed geometry: for the exceptional corner, for instance, Theorem~\ref{th:harriman} and the Coulomb form bound supply a single finite-energy trial state which can be dilated. The relative bound detects the energetic cost of compulsory pair occupancy on the Coulomb scale even in that limit.

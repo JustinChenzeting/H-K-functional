@@ -1,0 +1,79 @@
+Use two electrons, hopping $t>0$, on-site repulsion $U\ge0$, $x=v_1-v_2$ with $v_1+v_2=0$, and $d=(n_1-n_2)/2$. Put $D=(\hat n_1-\hat n_2)/2$. The two double occupations $D_1,D_2$ and the normalized singly occupied singlet $S$ give, with consistent orbital phases,
+\[
+ H(x)=\begin{pmatrix} U+x&0&-\sqrt2t\\0&U-x&-\sqrt2t\\-\sqrt2t&-\sqrt2t&0\end{pmatrix},
+ \qquad D=\operatorname{diag}(1,-1,0).
+\]
+Indeed a hop from either double occupation produces the two oppositely signed spin configurations constituting $\sqrt2 S$, and there is no hop between double occupations. Spin independence preserves total spin; the three triplets have one electron on either site, with no spin-one double occupation to hop to, and both their internal energy and $D$ are zero.
+\begin{theorem}[Constrained search and Legendre form \proved]\label{th:dimer}
+The full pure and mixed searches agree on $[-1,1]$. Their common even convex value is
+\[
+ F(d)=\min_{|d|\le s\le1}\{Us-2t\sqrt{1-s}(\sqrt{s+d}+\sqrt{s-d})\}.
+\]
+Let $e(x)$ be the lowest singlet eigenvalue. Then
+\[
+ e(x)=\min_{|d|\le1}(F(d)+xd),\qquad F(d)=\sup_{x\in\R}(e(x)-xd),
+\]
+with a finite supporting $x$ at every interior density.
+\end{theorem}
+\begin{proof}
+For a full density matrix let $p_i$ be its diagonal double occupation weights, and $s=p_1+p_2$. Then $p_1-p_2=d$ and the singlet $S$ weight is at most $1-s$. Positivity of each two-by-two principal minor gives $|\Gamma_{iS}|\le\sqrt{p_i(1-s)}$. Thus the hopping expectation is at least $-2\sqrt2t\sqrt{1-s}(\sqrt{p_1}+\sqrt{p_2})$. For every admissible pair $s,d$, the pure singlet with real nonnegative coefficients $(\sqrt{p_1},\sqrt{p_2},\sqrt{1-s})$ attains the bound. Compactness gives a minimum. Mixing ensembles gives convexity and interchanging the sites gives evenness. For $e(x)$ the triplets cannot lower the singlet minimum; in fact the singlet trial $S+\epsilon D_1$ after normalization has energy $(\epsilon^2(U+x)-2\sqrt2t\epsilon)/(1+\epsilon^2)<0$ for sufficiently small positive $\epsilon$.
+
+The finite matrix Rayleigh principle now gives the energy identity. The scalar minimand is continuous on the compact feasible triangle, so $F$ is lower semicontinuous by subsequence extraction. At each interior $d$ a finite convex function has a supporting slope: secant slopes from the left and right are ordered and bounded near $d$ by secants to fixed further interior points. Choose $-x$ between the one-sided limits. The energy identity becomes $e(x)-xd=F(d)$, while it is an upper bound on $e(x)-xd$ for every $x$. At the endpoints use biconjugation on the line, extending $F$ by $+\infty$ outside the interval.
+\end{proof}
+The one-variable minimization and an algebraic equation for a hopping coordinate already appear in Carrascal, Ferrer, Smith and Burke, \emph{J.\ Phys.: Condens.\ Matter} 27 (2015), 393001, Eqs.~(103)--(105), (116), (118), (B1). Giraud and Karataglidis, \emph{Algebraic density functionals}, Eqs.~(5), (6) and (10), give the characteristic-polynomial and elimination method for a functional value. Here the unknown is the dimer energy at fixed density.\ \cite{CarrascalEtAl2015,GiraudKarataglidis2011}
+
+\begin{theorem}[Energy sextic and physical root \proved]\label{th:sextic}
+For all $|d|\le1$, $F(d)$ is the smallest real zero of the following monic sextic $P(Y;U,t,d)$. An explicit coefficient formula is
+\begin{align*}
+ 4P&=B^2C^2-4AC^3-4B^3D_0-27A^2D_0^2+18ABCD_0,\\
+ A&=d(1-d^2),\qquad B=(1-3d^2)Y+2Ud^2,\\
+ C&=d(-3Y^2+4UY-U^2+4t^2),\qquad
+ D_0=-Y(Y-U)^2+4t^2(Y-U).
+\end{align*}
+Equivalently, set $z=d^2$ and write $P=Y^6-2UY^5+\sum_{j=0}^4 c_jY^j$. Then
+\begin{align*}
+c_4&=U^2(1-2z)+4t^2(3z-1),\qquad
+c_3=4U[U^2z+t^2(1-13z)],\\
+c_2&=U^4z(z-2)+4U^2t^2z(5z+19)+16t^4z(3z-2),\\
+c_1&=-2U^5z^2-4U^3t^2z(11z+9)+16Ut^4z(9-11z),\\
+c_0&=U^6z^2+24U^4t^2z^2+4U^2t^4z(z^2+30z-27)+64t^6z^2(z-1).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Let $p(E,x)=\det(H(x)-EI)=-E(E-U)^2+4t^2(E-U)+Ex^2$. Substitution gives $q_Y(x)=p(Y+dx,x)=Ax^3+Bx^2+Cx+D_0$. For a supporting $x_0$ at $d$, $q_{F(d)}(x_0)=0$. All singlet eigenvalues are simple for real $x$: ordering the basis $D_1,S,D_2$ gives a tridiagonal matrix with both subdiagonal entries nonzero. The first component of an eigenvector determines the remaining two recursively, and real symmetry identifies algebraic and geometric multiplicities. Thus $p_E(e(x_0),x_0)\ne0$. The implicit function theorem and the continuous ordering of eigenvalues imply that $e$ is differentiable there. The maximum of $e(x)-dx$ at $x_0$ gives $e'(x_0)=d$ and hence $q'_{F(d)}(x_0)=p_x+dp_E=0$.
+
+For $0<|d|<1$, the Sylvester determinant for $q,q'$ is
+\[
+ \begin{vmatrix}A&B&C&D_0&0\\0&A&B&C&D_0\\
+ 3A&2B&C&0&0\\0&3A&2B&C&0\\0&0&3A&2B&C\end{vmatrix}=-4A P.
+\]
+Expansion yields the displayed formula. The leading $Y^6$ coefficient of the discriminant $4P$ is $4$: in its homogeneous top degree $q$ is $-(Y+dx)(Y+(d-1)x)(Y+(d+1)x)$, whose discriminant is the product of squared pair determinants, $4Y^6$. Each discriminant term has $Y$-degree at most six. The discarded resultant factor is $-4d(1-d^2)$ and records the change of degree; it is independent of energy. The cubic resultant vanishes precisely when $q$ has a repeated complex root: the displayed determinant is the matrix, up to transposition and ordering, of the coefficient map $(u,v)\mapsto uq+vq'$ for $\deg u<2$, $\deg v<3$, whose kernel is nonzero precisely when $q,q'$ have a common factor by polynomial division.
+
+To order its zeros, fix any real $Y<F(d)$ and the same supporting $x_0$. The matrix $M=H(x_0)-(Y+dx_0)I$ is positive definite since its lowest eigenvalue is $F(d)-Y$. Then
+\[
+ q_Y(x)=\det M\ \det\!\left(I+(x-x_0)M^{-1/2}(D-dI)M^{-1/2}\right).
+\]
+The conjugated slope is real symmetric and invertible for $0<|d|<1$. Every zero is therefore real and its multiplicity equals the kernel dimension of the pencil there, by orthogonal diagonalization. A multiple zero would give a multiple eigenvalue of $H(x)$, contradicting tridiagonal simplicity. Thus no $Y<F(d)$ is a zero of $P$, independently of collisions between any other roots.
+
+Geometrically, for $Y<F(d)$ the line $Y+dx$ crosses the lowest eigenvalue branch on both sides of $x_0$: its signed distance $e(x)-Y-dx$ is positive there and tends to $-\infty$ at both ends by $e(x)\le U-|x|$. The middle eigenvalue stays bounded because $H(x)=xD+H(0)$ and the middle eigenvalue of $xD$ is zero (Rayleigh's min--max inequalities bound the shift by $\|H(0)\|$). Hence for $d\ne0$ the line crosses the middle branch as well. Simplicity separates these three intersections, giving also a direct count of the three simple roots of the cubic.
+
+At $d=0$ the maximally symmetric ground state of $H(0)$ can be chosen even under site exchange: the odd state has energy $U$ and the even block in the normalized symmetric double occupation and $S$ has matrix $\left(\begin{smallmatrix}U&-2t\\-2t&0\end{smallmatrix}\right)$. Its lower eigenvalue $F(0)=(U-\sqrt{U^2+16t^2})/2<0$ has density zero imbalance and gives $F(0)$ by the energy principle. Substitution gives $P(Y;U,t,0)=Y^3(Y-U)(Y^2-UY-4t^2)$, establishing the same ordering. At $|d|=1$ the only feasible $s$ is one, giving $F=U$. Direct substitution gives
+\[
+ P(Y;U,t,\pm1)=(Y-U)^2\big[(Y^2-U^2-4t^2)^2+16t^2(Y-U)^2\big].
+\]
+The bracket is strictly positive on the real line: simultaneous vanishing would require $Y=U$ and $4t^2=0$. Thus $U$ is the sole real root at either endpoint.
+\end{proof}
+
+\begin{corollary}[Limits \proved]\label{cor:limits}
+With $a=|d|$, $F\to-2t\sqrt{1-d^2}$ as $U\downarrow0$, $F\to(U-\sqrt{U^2+16t^2})/2$ as $d\to0$, and $F\to U$ as $a\uparrow1$. At fixed $d,t$, as $U\to\infty$,
+\[
+ F(d)=Ua-2t\sqrt{2a(1-a)}+O(t^2/U).
+\]
+At $a=0$ one has $F(0)=-4t^2/U+O(t^4/U^3)$.
+\end{corollary}
+\begin{proof}
+The minimizing objective changes by at most $U$ from its value at zero repulsion. At $U=0$ either diagonalize the single-particle matrix with entries $\pm x/2$ and hopping $-t$, filling the lower orbital twice, or substitute $U=0$ in the sextic. The latter gives $(Y^2+4d^2t^2)^2(Y^2-4t^2(1-d^2))$ and the least root gives the assertion. Interior continuity follows from convexity and finiteness. At the endpoints all feasible $s\in[a,1]$ approach one and the hopping term tends uniformly to zero. For large $U$ denote the hopping term by $K(s)$. The bounds $|\sqrt u-\sqrt v|\le\sqrt{|u-v|}$, $s\pm d\le2$, $0\le1-s\le1$ yield $|K(s)-K(a)|\le 4t(1+\sqrt2)\sqrt{s-a}$. Taking $s=a$ gives the upper bound; minimizing $U(s-a)-4t(1+\sqrt2)\sqrt{s-a}$ over $s-a\ge0$ gives the claimed lower error. Expansion of the explicit balanced value gives the last formula.
+\end{proof}
+\paragraph{Numerical cross-check [Numerical only].}
+At $(U,t,d)=(1,1,1/3)$ the smallest root is approximately $-1.3733472573985771841$. In the experiment ledger's 130-point grid the largest observed discrepancy between either variational evaluation and independent real-root isolation was below $4.45\times10^{-71}$, including near-endpoint densities. The exact selection argument above applies to all parameters in its domain.
+\input{galois}

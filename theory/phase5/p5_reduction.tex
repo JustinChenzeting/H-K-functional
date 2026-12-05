@@ -1,0 +1,375 @@
+\section{Reducing the exchange bound to selection in a confining trap}\label{sec:p5_reduction}
+
+\proved\ A signed estimate for selecting a spatial configuration at a penalized bosonic minimum
+implies the spin-$\tfrac12$ exchange bound for every admissible density.
+The selected density may change. Its exact first variation pays part of the localization energy,
+and a screened room containing three particles costs at most its own Thomas--Fermi integral.
+We prove the estimate at zero coupling and, at small positive coupling and for $C>C_0$, in
+$X^*$-neighborhoods of the base traps $v_0=(1+C)V_0-\frac53 C(Ng^2)^{2/3}$ of Theorem~\ref{th:tb-r6-positive};
+Section~\ref{sec:p5_exact} adds strong coupling in traps whose classical minimizers concentrate on a null set.
+A fixed-density trial also yields exact mean density over countably many words at a regular optimizer if its excess energy and second-neighbour moment are controlled.
+The estimate for arbitrary traps and couplings remains \textnormal{[Conjecture]}.
+
+For a scalar amplitude $f$ let $n_f$ be the sum of all coordinate marginals of $|f|^2$, and set
+$T[f]=\frac12\int|\nabla f|^2$, $U[f]=\int |f(X)|^2\sum_{i<j}|x_i-x_j|^{-1}\dd X$,
+and $H_v^\lambda[f]=T[f]+\lambda U[f]+\int v n_f$.
+Write $I[m]=\int m^{5/3}$, $\TW[m]=\frac12\int|\nabla\sqrt m|^2$, $J[m]=I[m]+\TW[m]$.
+An admissible density has mass $N$, is nonnegative and has $\sqrt m\in H^1(\R^3)$.
+The search $B^\lambda$ uses normalized nonnegative symmetric spatial amplitudes, and $F^\lambda$
+uses spin-$\tfrac12$ fermionic ensembles. Denote the respective unpenalized trap infima by
+$e_B^\lambda(v),e_F^\lambda(v)$. For $C>0$ put
+\[
+ G_C^\lambda(v)=\inf_m\{B^\lambda[m]+\textstyle\int vm+CJ[m]\}
+               =\inf_u\{H_v^\lambda[u]+CJ[n_u]\},
+\]
+with $u$ as in the bosonic search. A trap is $v=w+h$, where $w\ge0$ is locally bounded,
+$w(x)\to\infty$ as $|x|\to\infty$, and $h\in X^*=L^{3/2}+L^\infty$.
+
+\begin{lemma}[Trap criterion \proved]\label{lem:tb-r0-matching}
+The penalized infimum has a minimizer. If $e_F^\lambda(v)\le G_C^\lambda(v)$ for every
+such trap, then $0\le F^\lambda[n]-B^\lambda[n]\le CJ[n]$ for every admissible $n$ at this $N,\lambda$.
+\end{lemma}
+\begin{proof}
+The slice form bound of Theorem~\ref{th:form} gives a uniform bound on kinetic energy and
+$\int w n_u$ along a minimizing sequence. Local compactness as in Theorem~\ref{th:attain}
+and $\int_{\{\max_i|x_i|>R\}}u^2\le\int_{|x|>R} n_u$ give strong $L^2$ compactness.
+The limit is symmetric, nonnegative and normalized, and the densities converge in $L^1$.
+The positive potentials and $I$ pass by Fatou along a subsequence. Weak gradient
+compactness for both $u$ and $\sqrt{n_u}$ gives lower semicontinuity of $T$ and $\TW$.
+Truncating the $L^{3/2}$ part of $h$ leaves a remainder with arbitrarily small form bound
+uniformly on this sequence, so $\int h n_u$ converges. This proves attainment.
+
+Given $n$ and $h\in X^*$ choose $R_j\uparrow\infty$ with $\int_{|x|>R_j}n\le2^{-j}$ and
+$w=\sum_{j\ge1}\one_{\{|x|>R_j\}}$. Then $\int wn\le1$. At $v=h+\epsilon w$ the hypothesis gives
+$e_F^\lambda(h)\le e_F^\lambda(v)\le B^\lambda[n]+\int hn+CJ[n]+\epsilon$.
+Send $\epsilon$ to zero and apply Theorem~\ref{th:dual} (its form and duality proof applies
+with $\lambda W$ for each $\lambda\ge0$). For the reverse ordering, the pointwise norm over
+spin and weighted ensemble components has the same spatial law and no greater kinetic
+energy, as in Theorem~\ref{th:extensive-weak}.
+\end{proof}
+
+Fix a penalized minimizer $u$ and put $m=n_u$. A word assigns each coordinate to one of
+finitely many bounded nonnegative Lipschitz cutoffs with mutually disjoint positive sets
+(rooms). The multiplier $c_s(X)$ is their product, one factor per coordinate, optionally
+times a bounded nonnegative Lipschitz function of $X$ invariant under permutations within
+each room. Discard words of weight $w_s=\|c_su\|_2^2=0$. For the other words set
+\[
+ a_s=c_s/\sqrt{w_s},\qquad e_s=H_v^\lambda[a_su],\qquad K_s=\tfrac12\int u^2|\nabla a_s|^2 .
+\]
+Write $m_s=n_{a_su}=\sum_j m_{s,j}$ and $h_s=m_s/m$ on $\{m>0\}$.
+Here $m_{s,j}$ sums the marginals of the coordinates assigned to room $j$.
+An ordinary word uses each room at most twice.
+
+\begin{lemma}[Signed selection identity \proved]\label{lem:tb-r5-signed}
+For every word $e_s-G_C^\lambda(v)=K_s-C\{J[m]+L_m(h_s)\}$, where
+\[
+ L_m(h)=\tfrac53\int m^{5/3}(h-1)+\tfrac12\int(h-1)|\nabla\sqrt m|^2
+             +\tfrac12\int\sqrt m\,\nabla\sqrt m\cdot\nabla h .
+\]
+Weighted terms on $\{m=0\}$ are taken as zero.
+\end{lemma}
+\begin{proof}
+Write $a=a_s$, $h=h_s$ and let $D$ be the permutation average of $a^2-1$.
+The laws $u^2(1+tD)$ are normalized and symmetric for both signs of sufficiently small $t$.
+Their density is $m_t=m+t(m_s-m)$ because the summed density is permutation invariant.
+Expanding the gradient gives
+\[
+ \left.\frac{d}{dt}T[u\sqrt{1+tD}]\right|_{0}
+ =\tfrac12\int D|\nabla u|^2+\tfrac12\int u\,\nabla u\cdot\nabla D
+ =T[au]-T[u]-K_s .
+\]
+The interaction and potential differences equal their derivatives by linearity and symmetry.
+For the density derivative, $x=\sqrt m$, $y=\sqrt{m_s}$ belong to $H^1$ by marginal
+contraction, and $y\le\|a\|_\infty x$. On $x>0$ use
+$x\nabla h=2\sqrt h(\nabla y-\sqrt h\,\nabla x)$.
+In differentiating $|\nabla\sqrt{(1-t)x^2+ty^2}|^2$, the coefficients of the quadratic
+form in $\nabla x,\nabla y$ and their $t$-derivatives are bounded on this cone near zero because
+they are rational in $y/x,t$ with denominator a power of $1+t(h-1)\ge1/2$.
+One may truncate the quotient away from $x=0$. Both gradients vanish almost everywhere on the common zero set.
+Dominated convergence gives the two gradient terms of $L_m$. The power term follows
+from bounded $h$ and $m^{5/3}\in L^1$. The total first derivative vanishes by minimality.
+Substitution of $G_C^\lambda(v)=H_v^\lambda[u]+CJ[m]$ gives the identity.
+\end{proof}
+
+At $\lambda>0$ also allow rooms of occupancy three, subject to the following screening
+condition. In some ordering of these rooms each lies in $B(z_j,b_j)$ with $b_j\le1/(256\lambda)$.
+Let $Y$ consist of coordinates in later triple rooms and all ordinary rooms, and let
+$V_Y(x)=\sum_{y\in Y}|x-y|^{-1}$. For almost every $Y$ under its word marginal, its points
+are at least $4/\lambda$ from $z_j$, and one function $f_j$ independent of $Y$ satisfies
+\[
+ \sup_{x\in B(z_j,b_j)}|V_Y(x)-V_Y(z_j)-f_j(x)|\le\lambda .
+\]
+Use measurable $f_j$ (the zero function suffices for an empty exterior). At $\lambda=0$
+only ordinary words are admitted.
+
+\begin{lemma}[Fermionic trial for a screened word \proved]\label{lem:p5-ta-merged-word}
+A word admits a fermionic ensemble of density $m_s$ and trap energy at most
+$e_s+C_*\sum_{j:\,\mathrm{triple}} I[m_{s,j}]$, with universal $C_*$.
+\end{lemma}
+\begin{proof}
+Starting with $(a_su)^2$, detach the triples in the prescribed order. At each step replace
+the joint law of the current triple and $Y$ by the product of their two marginals.
+The previously detached factors stay independent, and the joint marginal for subsequent
+steps is unchanged. Marginal contraction bounds the sum of the two marginal kinetic energies
+by the old kinetic energy. For each retained coordinate, differentiate the marginal square
+root viewed as the $L^2$ norm in the discarded variables and apply Cauchy--Schwarz.
+All within-block interactions are preserved. The two joint laws have the same expectations
+of $3V_Y(z_j)$ and of $\sum_{x\ {\rm in\ triple}}f_j(x)$. The remaining mixed terms
+therefore change by at most $6\lambda$ before coupling. Pairs to earlier independent
+factors keep their expectations. This counts each changing pair once.
+
+A detached scalar triple with density $m_{s,j}$ has internal energy at least $B^\lambda[m_{s,j}]$.
+Theorem~\ref{th:t4d-trimer} produces an exact-density trial within $O(I[m_{s,j}])$ of this
+infimum with second-neighbour moment $O(I[m_{s,j}])$. Lemma~\ref{lem:extensive-spin}
+lifts it at that cost to a fermionic ensemble. Its interaction with independent factors
+depends only on its density. Since $\int m_{s,j}=3$, H\"older gives
+$I[m_{s,j}]\ge3^{5/3}|B(z_j,b_j)|^{-2/3}$, which also pays the $6\lambda^2$ field error.
+
+The remaining scalar amplitude is symmetric within each double. Give each double a normalized
+spin singlet and each single a fixed spin. Tensor these with the triple ensembles, then extend
+each product vector by signed permutation to all assignments, dividing the sum by the
+square root of their number. Permutations within rooms already act by their sign.
+Distinct assignments have disjoint nonzero spatial sets since every marginal stays in its room.
+Their kinetic cross terms vanish by Sobolev locality as in Lemma~\ref{lem:sectors}.
+The summed one-body density and energy thus equal those before extension.
+\end{proof}
+
+\begin{proposition}[A field mark of zero cost after selection \proved]\label{prop:p5r-centres}
+For one triple in $B(z,b)$ assume that, on the word, its entire remaining exterior $Y$ has an assignment
+to groups $Y_i$ with $Y=\bigsqcup_iY_i$, $|Y_i|=k_i$, and every particle of $Y_i$ in $B(c_i,\rho_i)$ almost surely.
+Put $d_i=|c_i-z|$ and assume $d_i\ge4(b+\rho_i)$ and $d_i-\rho_i\ge4/\lambda$.
+A single constant mark suffices if $A b\sum_i k_i\rho_i/d_i^3\le\lambda$, with universal $A$.
+This holds under every tilt supported on that word.
+\end{proposition}
+\begin{proof}
+Take $f(x)=\sum_i k_i(|x-c_i|^{-1}-|z-c_i|^{-1})$. For a source $y$ in room $i$,
+subtract its centered potential from that of $c_i$. Integrating the mixed derivative of
+$|x-y|^{-1}$ along the segments $[z,x]$ and $[c_i,y]$ bounds the error by $A b\rho_i/d_i^3$
+since the segments stay at least $3d_i/4$ apart. Summation gives the claim pointwise. The constant
+multiplier $1$ has zero gradient. For example put $a=1/\lambda$. If $\rho_i\le a$,
+$d_i\ge8a$ and the number of charges with $2^la\le d_i<2^{l+1}a$ is at most $M2^{2l}$,
+then the sum is at most $(M/a^2)\sum_{l\ge3}2^{-l}$, so $b\le c a/M$ suffices.
+
+To see which cost the constant mark saves, let $b_0$ be a normalized packet multiplier and
+$\sum_\ell t_\ell^2=1$ a finite Lipschitz field partition. Let $p_\ell=\|t_\ell b_0u\|^2$ and
+$e_\ell$ be the normalized energy on that part when $p_\ell>0$. The product rule gives
+\[
+ \sum_{\ell:\,p_\ell>0}p_\ell e_\ell-H_v^\lambda[b_0u]
+ =\tfrac12\int b_0^2 u^2\sum_\ell|\nabla t_\ell|^2 ,
+\]
+since $\sum_\ell t_\ell\nabla t_\ell=0$ and all potentials are linear in the law.
+If this weighted mean mark cost fits the parent word's energy saving, at least one positive-weight
+child retains the saving up to that cost; a winning child may exist even when this average test fails.
+\end{proof}
+
+\begin{theorem}[Reduction to one signed estimate \proved]\label{th:p5-ta-word-reduction}
+Suppose there exists a universal $C>0$ such that for every $N\ge1$, $\lambda\ge0$ and
+confining trap $v$, some minimizer $u$ of $G_C^\lambda(v)$ satisfies the following estimate
+\textnormal{[Conjecture]}, with the constant $C_*$ fixed by Lemma~\ref{lem:p5-ta-merged-word}.
+\[
+ \boxed{\displaystyle\inf_s\left\{K_s+C_*\sum_{j:\,\mathrm{triple}} I[m_{s,j}]
+                                      -C L_m(h_s)\right\}\le CJ[m].}\tag{E}\label{eq:p5r-selection}
+\]
+Then $0\le F^\lambda[n]-B^\lambda[n]\le CJ[n]$ for every admissible density, with the same $C$.
+\end{theorem}
+\begin{proof}
+The available words include one of positive weight. Products of disjoint rational balls cover
+the configurations with distinct coordinates, which have full probability, and interior
+cutoffs exhaust such a product. By Lemma~\ref{lem:p5-ta-merged-word} the trap infimum
+$e_F^\lambda(v)$ is bounded by each word's energy plus its triple cost.
+Subtract $G_C^\lambda(v)$ and use Lemma~\ref{lem:tb-r5-signed}. Taking the infimum and
+applying \eqref{eq:p5r-selection} gives $e_F^\lambda(v)\le G_C^\lambda(v)$, even if no best word exists.
+Lemma~\ref{lem:tb-r0-matching} proves the density bound.
+\end{proof}
+
+\begin{theorem}[Selection at zero coupling \proved]\label{th:tb-r5-product}
+For a universal $C_0$, at $\lambda=0$ any $C\ge C_0$ admits a product penalized minimizer
+satisfying \eqref{eq:p5r-selection}. One compact ordinary word has $e_s\le\TW[m]+\int vm+C_0 I[m]$.
+\end{theorem}
+\begin{proof}
+At each density $m$ the product $u=\prod_i\sqrt{m(x_i)/N}$ attains the marginal lower bound
+$T\ge\TW[m]$. Use this product at a minimizing density. Apply Theorem~\ref{th:t3-localization}
+and its ball construction to $m/\eta$, choosing $1/\eta$ an integer below as a function
+of geometry only. It gives a squared partition $\sum_j\chi_j^2=1$, compact smooth cutoffs,
+$m_j=\int m\chi_j^2\le\eta$, and $\frac12\int m\sum_j|\nabla\chi_j|^2\le C_\eta I[m]$.
+Join labels with intersecting outer balls $B(x_j,R_j/4)$. Their degree has a universal integer
+bound $D$. On intersection the Lipschitz radii satisfy $|R_i-R_j|\le(R_i+R_j)/4$,
+so their ratio is at most $5/3$, and all $B(x_j,R_j/20)$ are disjoint.
+Packing these smaller balls around a fixed outer ball proves the bound independently of $\eta$.
+Choose $\eta=1/(4(D+1))$. Each closed neighborhood now has mass at most $1/4$.
+
+There is a law on independent sets of exactly $N$ labels with inclusion probabilities $m_j$.
+For finite rational weights of sum $N$ with every closed neighborhood of weight $<1$, let $L$
+be a common denominator. Replace vertex $j$ by a clique of $Lm_j$ clones and join cliques
+across edges. Every clone has degree $L\sum_{i\in N[j]}m_i-1\le L-1$.
+The equitable coloring theorem of Hajnal and Szemer\'edi
+(\href{https://doi.org/10.1017/S0963548307008619}{Kierstead and Kostochka, 2008})
+\textnormal{[Imported]} gives $L$ color classes differing in size by at most one. Their
+total size is $LN$, hence each has size $N$, and a uniformly chosen color gives the required
+inclusions. For real countable weights truncate and approximate by finite nonnegative rational
+weights of the same total in $\ell^1$ (place the discarded mass on one retained label before
+rounding). The strict neighborhood slack survives. The laws are tight on size-$N$ subsets because
+the probability of using an omitted label is at most the omitted marginal mass. A subsequential
+limit thus preserves size, independence and every one-label inclusion probability.
+
+Order each selected set once. Its normalized word has orbitals $\chi_j\sqrt{m/m_j}$ in the
+selected rooms. Zero-mass labels occur with probability zero. The mean density is $m$ and
+the mean kinetic energy is $\sum_j\TW[m\chi_j^2]=\TW[m]+\frac12\int m\sum_j|\nabla\chi_j|^2$,
+by the squared partition identity. The trap term averages to $\int vm$ by integrability.
+Some positive-weight word has energy at most this mean, proving the claim with $C_0=C_\eta$
+by Lemma~\ref{lem:tb-r5-signed}. Each selected product has compact support.
+\end{proof}
+
+\begin{theorem}[Gapped traps and stability under perturbation \proved]\label{th:tb-r6-positive}
+Fix $N$, $C>C_0$ and a smooth confining $V_0$ bounded below for which $K=-\Delta/2+V_0$
+has a simple ground energy zero, a positive bounded normalized ground orbital $g$ and gap
+$\gamma>0$. Put $m_0=Ng^2$, $v_0=(1+C)V_0-\frac53 C m_0^{2/3}$.
+There are one compact ordinary word, $\lambda_*,\epsilon_*,d>0$ such that every penalized
+minimizer in $v_0+r$ at $0\le\lambda\le\lambda_*$, $\|r\|_{X^*}\le\epsilon_*$, gives
+that word positive weight and $e_s\le G_C^\lambda(v_0+r)-d$. In particular \eqref{eq:p5r-selection} holds.
+\end{theorem}
+\begin{proof}
+Write $u_0=g^{\otimes N}$, $q[u]=\langle u,\sum_i K_i u\rangle$ in form sense, and
+$G_0=H_{v_0}^0[u_0]+CJ[m_0]$. For any normalized amplitude $u$ with $m=n_u$,
+the penalized objective at $(v_0,\lambda)$ minus $G_0$ equals
+\[
+ q[u]+C\{\TW[m]+\textstyle\int V_0m\}
+ +C\int\bigl(m^{5/3}-m_0^{5/3}-\tfrac53m_0^{2/3}(m-m_0)\bigr)+\lambda U[u].
+\]
+All terms are nonnegative by $K\ge0$ and convexity, and all vanish at $(u_0,0)$.
+For any unnormalized $f$ the slice estimate in Theorem~\ref{th:form} yields
+$|\int r n_f|\le A_N\|r\|_{X^*}(T[f]+\|f\|^2)$ by taking the infimum over decompositions
+of $r$. Since $V_0$ is bounded below, $T[u]\le q[u]+N\|(V_0)_-\|_\infty$.
+For $\epsilon=\|r\|_{X^*}$ small, testing at $u_0$ and absorbing $A_N\epsilon q[u]$
+therefore gives, uniformly over minimizers,
+\[
+ q[u]+\lambda U[u]\le A s,\qquad |G_C^\lambda(v_0+r)-G_0|\le A s,\qquad
+ s=\lambda U[u_0]+\epsilon .
+\]
+Here $U[u_0]<\infty$ by Theorem~\ref{th:form}. For the lower energy bound use the same
+decomposition with the perturbation bounded below by $-A\epsilon(1+q[u])$.
+The operator bound $K\ge\gamma(1-|g\rangle\langle g|)$ gives the gap $\gamma$ above $u_0$
+for the sum because the commuting coordinate projections have sum of complements at least the
+complement of their product. Since $u,u_0\ge0$, $\|u-u_0\|_2^2\le2q[u]/\gamma$.
+Also $q[u-u_0]=q[u]$, hence $\|u-u_0\|_{H^1}=O(\sqrt s)$.
+
+Theorem~\ref{th:tb-r5-product} at $m_0$ selects a compact multiplier $c$ of weight
+$w_0=\|cu_0\|^2>0$ whose energy lies below $G_0$ by at least
+$\delta=(C-C_0)I[m_0]+C\TW[m_0]>0$. Multiplication by $c$ preserves $H^1$ convergence and
+$v_0$ is bounded on the selected coordinate supports. The perturbation contributes $O_c(\epsilon)$
+by the slice estimate, and $\lambda U[cu]\le\|c\|_\infty^2\lambda U[u]=O_c(s)$.
+Consequently $H_{v_0+r}^\lambda[cu]-G_C^\lambda(v_0+r)\|cu\|^2
+\le-w_0\delta+O_c(\sqrt s+s)$ and $\|cu\|^2\to w_0$ uniformly.
+Choose the two thresholds small enough to obtain $d=\delta/2$ after division.
+Their values may depend on $N$, the trap, $C$ and the chosen word.
+\end{proof}
+
+\subsection{Comparison with the fixed-density route}\label{subsec:p5r-fixed-density}
+For a symmetric probability density $Q$ write $D(Q)=T[\sqrt Q]$, $U(Q)=U[\sqrt Q]$, and $S_2(Q)=\int Q\sum_i d_{i,2}^{-2}$,
+where $d_{i,2}$ is the distance to the second other particle. An exact barycentre is a countable probability law on words with $\sum_s\pi_s m_s=m$.
+For ordinary words, the barycentre estimate (E$'$) asks that $\sum_s\pi_sK_s\le CJ[m]$.
+
+\begin{lemma}[Exact packet barycentre \proved]\label{lem:p5r-packet-barycentre}
+For $N\ge3$ there are compact ordinary-word multipliers $b_s$ with $\sum_s b_s^2=1$ and $\frac12\sum_s|\nabla b_s|^2\le A\sum_i d_{i,2}^{-2}$ a.e.,
+with universal $A$. Their natural weights on $Q$ preserve its full law in the mean and give mean localization cost at most $A S_2(Q)$.
+\end{lemma}
+\begin{proof}
+Use dyadic squared cutoffs $\theta_k(d)^2$ at $h=2^k$, supported on $h/2<d<2h$, and spatial squared cutoffs $\chi_{kz}^2$ on balls of radius $h/256$.
+Normalize overlapping smooth bumps on the log axis and on a cubic grid, respectively, to get partitions with squared gradient sums $\le c/d^2$ and $\le c/h^2$.
+Each tag uses $f_{ikz}=\theta_k(d_{i,2})\chi_{kz}(x_i)$. The order statistic $d_{i,2}$ is $\sqrt2$-Lipschitz in the row.
+All products with one factor per tag square-sum to one. Cross terms in their summed gradient squares vanish since $\sum_{kz}f_{ikz}\nabla_X f_{ikz}=0$.
+The remaining terms sum to at most $2A\sum_i d_{i,2}^{-2}$. These sums are locally finite off coincidences.
+For a nonzero product join assigned balls meeting after enlargement to radius $h/64$. At any row where the product is positive an edge gives
+$|x_i-x_j|\le(5/128)(d_{i,2}+d_{j,2})$. The third distance to the full row is 1-Lipschitz in its test point, so $|d_{i,2}-d_{j,2}|\le|x_i-x_j|$.
+Thus every edge is shorter than both second distances and the graph is a matching. Give each component one cutoff equal to one on its original balls and supported in its enlarged balls.
+Replace each product by its root mean square over flips within its doubles. Swapping the assigned marks preserves the matching on labels, so averaging within each finite orbit preserves the sum of squares.
+The Hilbert-norm gradient inequality preserves the summed bound. The resulting compact Lipschitz mark is invariant in each room and multiplying by the room cutoffs leaves it unchanged.
+Integrating the squared partition against $Q$ proves the barycentre and cost assertions after normalization and omission of zero weights.
+\end{proof}
+
+\begin{theorem}[Transfer to an exact barycentre \proved]\label{th:p5r-barycentre-transfer}
+Let $N\ge3$ and $u$ be a penalized minimizer in a trap of Lemma~\ref{lem:tb-r0-matching}. Assume $u$ is positive and locally Lipschitz off binary diagonals,
+and $\sqrt m$, $m=n_u$, is positive and locally Lipschitz on $\R^3$. Every symmetric $Q\mapsto m$ with $\sqrt Q\in H^1$ and every $\epsilon>0$ admit an exact ordinary-word barycentre at $u$ with
+\[
+ \sum_s\pi_s K_s\le D(Q)+\lambda U(Q)-B^\lambda[m]+A S_2(Q)+\epsilon .
+\]
+\end{theorem}
+\begin{proof}
+Set $p=m/N$. Let $k_t$ be a smooth even probability bump supported on $B(0,t)$, positive in its interior, $P_t=k_t*p$, $H_t f=k_t^{\otimes N}*f$, and $S=H_t Q$.
+After displacing each coordinate independently by $k_t$, return it from $y$ with kernel $p(x)k_t(y-x)/P_t(y)$. The resulting law is $R=p^{\otimes N}H_t(S/P_t^{\otimes N})$ with marginals $p$.
+For a joint law $F$ with common marginal $g$, expanding the gradient and integrating each cross term at its marginal gives
+$D(F)-N\TW[g]=\frac12\int g^{\otimes N}|\nabla\sqrt{F/g^{\otimes N}}|^2$.
+As in \eqref{eq:t3c-fisher}, Cauchy--Schwarz gives $|\nabla\sqrt{H_t f^2}|^2\le H_t|\nabla f|^2$ by differentiating the convolution.
+Apply this to $f=\sqrt{S/P_t^{\otimes N}}$, integrate against $p^{\otimes N}$ and use the relative identity and $D(S)\le D(Q)$.
+Thus $D(R)\le D(Q)+N(\TW[p]-\TW[P_t])$, where $\TW[P_t]\to\TW[p]$ by convolution contraction and lower semicontinuity.
+All quotient differentiations are local on compact sets with positive marginal lower bounds. Mixing $R$ with weight $t$ of $p^{\otimes N}$ gives $Q_t$ with positive locally Lipschitz square root, since the return convolution is smooth locally.
+Displacements are at most $2t$ before mixing, so $Q_t$ converges weakly to $Q$. Fisher convexity gives $\limsup D(Q_t)\le D(Q)$.
+Fixed-marginal tightness and local compactness give strong $L^2$ convergence of square roots, then convergence of gradient norms gives strong $H^1$ convergence.
+The slice bound $\|f/|x_i-x_j|\|_2\le2\|\nabla_i f\|_2$ follows by integrating $\operatorname{div}_{x_i}((x_i-x_j)/|x_i-x_j|^2)=|x_i-x_j|^{-2}$ and applying Cauchy--Schwarz.
+Since $d_{i,2}^{-2}\le\sum_{j\ne i}|x_i-x_j|^{-2}$, this implies convergence of $S_2$ and $U$ at fixed $N$.
+Use Lemma~\ref{lem:p5r-packet-barycentre} on $Q_t$. Further partition by the smallest pair distance $d$, using a squared plateau for $d\ge2\delta$ and dyadic squared bands down to zero.
+The added cost is at most $c\int_{\{d<2\delta\}}Q_t/d^2=o(1)$ by the slice bound. Write $b$ for a refined multiplier and $\pi_s=\|b\sqrt{Q_t}\|^2>0$.
+The compact support of $b$ avoids all diagonals. Hence $b\sqrt{Q_t}/u$, extended by zero, is a bounded Lipschitz mark invariant within rooms, and realizes the chosen component exactly.
+The squared partition gives $\sum_s\pi_s m_s=m$. Expanding kinetic energies gives $\sum_s\pi_s e_s\le D(Q_t)+\lambda U(Q_t)+\int vm+A S_2(Q_t)+o_\delta(1)$.
+Marginal contraction gives $\sum_s\pi_s\|\nabla\sqrt{m_s}\|_2^2<\infty$. Thus $\sum_s\pi_s\nabla m_s=\nabla m$ in $L^1$ by Cauchy--Schwarz and weak differentiation.
+In summing $L_m(h_s)$, the absolute mixed integrals involving $\nabla m_s/\sqrt m$ are summable against $|\nabla\sqrt m|$ by Cauchy--Schwarz and $\sum_s\pi_s m_s/m=1$.
+Hence $\sum_s\pi_s L_m(h_s)=0$. Lemma~\ref{lem:tb-r5-signed} gives $\sum_s\pi_s K_s=\sum_s\pi_s e_s-H_v^\lambda[u]$.
+The optimizer attains $B^\lambda[m]$ since the remaining terms depend only on $m$. Choose $t$ small and then $\delta$ small to obtain the assertion.
+\end{proof}
+
+\begin{corollary}[Comparison of the two routes \proved]\label{cor:p5r-two-routes}
+The target follows from \eqref{eq:p5r-selection}. In turn, \eqref{eq:p5r-selection} follows if there is a universal $C>0$ such that, for every $N\ge3$, every $\lambda\ge0$
+and every trap $v$ of Lemma~\ref{lem:tb-r0-matching}, some minimizer $u$ of $G_C^\lambda(v)$ is positive and locally Lipschitz off the
+binary diagonals and admits a symmetric finite-Fisher trial $Q\mapsto m=n_u$ with $D(Q)+\lambda U(Q)-B^\lambda[m]+A S_2(Q)\le CJ[m]$.
+For $N=1,2$, \eqref{eq:p5r-selection} holds with the constant ordinary word.
+\end{corollary}
+\begin{proof}
+For $N\le2$ a single constant room gives $K_s=0$, $m_s=m$. Under the full transfer hypotheses, averaging the signed identity bounds the signed infimum by $CJ[m]+\epsilon$.
+For the signed implication alone, apply Lemma~\ref{lem:p5r-packet-barycentre} directly to $Q$. Some normalized component has physical energy at most the mean, hence at most $G_C^\lambda(v)$.
+Its compact support lies inside its room product. Mollify its amplitude there preserving within-room symmetry, then cut off pair distances below $\delta$.
+For a fixed smooth amplitude each cutoff costs $O(\delta)$ in squared gradient by three-dimensional relative volume, giving convergence in $H^1$ by a diagonal choice.
+Theorem~\ref{th:form} and local boundedness of the confinement give form convergence. Choose room cutoffs equal to one on the approximant's compact support projections, then divide the approximant by $u$ to obtain its mark.
+Lemma~\ref{lem:tb-r5-signed} gives \eqref{eq:p5r-selection} by taking the infimum, as does $\epsilon\downarrow0$ in the barycentre argument. Apply Theorem~\ref{th:p5-ta-word-reduction}. The general trial estimate remains \textnormal{[Conjecture]}.
+\end{proof}
+\begin{corollary}[Cases of the barycentre estimate \proved]\label{cor:p5r-barycentre-cases}
+Under the transfer hypotheses, (E$'$) holds for a sufficiently large universal $C$ at every coupling when $3\le N\le5$, and at every $N\ge3$ when $\lambda\int m^{4/3}\le J[m]$.
+It also holds at all $N\ge3,\lambda\ge0$ if $s=\sqrt{N/J[m]}$, $m(y)\le M m(x)$ for $|y-x|\le s$, and $s^3\int m^2\le MN$, with $C$ depending only on $M$.
+The inverse harmonic traps constructed in Proposition~\ref{prop:p5r-frozen-slice} give actual examples for $3\le N\le5$ at every coupling.
+Independently of optimizer regularity, it holds when $m$ is smooth, positive, has finite second moment and $\|\nabla^2\log m\|_\infty N^{5/3}/I[m]\le1$, choosing a product optimizer at $\lambda=0$.
+\end{corollary}
+\begin{proof}
+At $3\le N\le5$, $\lambda>0$, Theorem~\ref{th:t4d-trimer} bounds both trial excess and $S_2$ by $cI[m]$.
+The product $p^{\otimes N}$ attains $\TW[m]$, costs at most Hartree before coupling and has $S_2\le cI[m]$ by the product estimate following Theorem~\ref{th:t3-localization}.
+The Lieb--Oxford bound used in Theorem~\ref{th:extensive-weak} therefore bounds its excess by $c\lambda\int m^{4/3}$, including zero coupling.
+For the contrast case, \eqref{eq:t3c-conclusion} bounds excess and the larger first-neighbour moment by $c_M(\TW[m]+N/s^2)$.
+Apply Theorem~\ref{th:p5r-barycentre-transfer} with $\epsilon=I[m]$. In the curvature case the integration of \eqref{eq:whole-count} in Theorem~\ref{th:inhom-whole}
+bounds the exact optimizer's first-neighbour moment by $cI[m]$ at $\lambda>0$. At zero coupling choose the product. Apply Lemma~\ref{lem:p5r-packet-barycentre} directly.
+For the harmonic examples a dilation reduces the physical potential to $V(x)=|x|^2/2$ with rescaled coupling $\kappa$; both $S_2$ and $I$ scale as inverse length squared.
+A fixed smooth product bounds its ground energy by $c(1+\kappa)$ uniformly for $3\le N\le5$. At $\kappa\ge1$ Corollary~\ref{cor:t4d-submean} gives $S_2(u^2)\le cI[m]$.
+At $\kappa\le1$ the slice bound in the transfer proof gives $S_2(u^2)\le cT[u]\le c'$, while $\int |x|^2m\le2c'$ puts half the mass in a fixed ball and H\"older gives $I[m]\ge c''>0$.
+Lemma~\ref{lem:p5r-packet-barycentre} again gives the barycentre.
+\end{proof}
+
+\begin{proposition}[Obstructions to finite support \proved]\label{prop:p5r-finite-rooms}
+For unbounded density support, finitely many bounded-room words cannot preserve the mean density. For $N\ge3$ even unbounded ordinary rooms cannot give a finite admitted partition of a full-support joint law.
+\end{proposition}
+\begin{proof}
+The finite union of bounded rooms misses a density tail. For the joint assertion go outside all bounded triple rooms and take an open ball avoiding
+the finitely many boundaries of the open rooms, each closed and nowhere dense. Every word has at most one room meeting that ball, of capacity at most two.
+Thus every word vanishes when all particles occupy the ball, an event of positive probability. Finite marginal balance with unbounded rooms remains a separate question.
+\end{proof}
+
+\begin{proposition}[A frozen slice of a penalized ground state \proved]\label{prop:p5r-frozen-slice}
+For a bosonic harmonic ground amplitude $u$ in $V(x)=\omega^2|x|^2/2$, $\omega>0$, the trap $v=V-\frac53 C m^{2/3}+C\Delta\sqrt m/(2\sqrt m)$ has penalized optimizer $u$.
+Even in this family the frozen one-coordinate eigenvalue equation needed for a conditional Harnack argument can fail.
+\end{proposition}
+\begin{proof}
+For general $N,\lambda$, the center-of-mass oscillator separates, leaving a nondegenerate Gaussian convolved with a relative-coordinate probability measure as $m/N$.
+Thus $m$ is positive, smooth and bounded. For Gaussian variance $\sigma^2$, differentiation gives $\nabla^2\log m\ge-\sigma^{-2}{\rm Id}$ since the other term is a covariance divided by $\sigma^4$.
+For $g=\sqrt m$ this bounds $\Delta g/g$ below, so $v$ confines. Integration by parts gives $\TW[n]+\int(\Delta g/2g)n=\frac12\int g^2|\nabla(\sqrt n/g)|^2\ge0$
+on compact tests and the inequality extends by form closure. Cutoffs of $g$ give equality at $m$. Add this inequality and the tangent inequality for $I$ at $m$ to physical minimality in $V$.
+Now set $N=2$, $\lambda=1$, $V(x)=|x|^2/8$, and $u(x,y)=c\,e^{-(|x|^2+|y|^2)/4}(1+|x-y|/2)$, normalized.
+Differentiation using $\Delta|x-y|=2/|x-y|$ in either coordinate gives $(-\Delta_X/2+V(x)+V(y)+|x-y|^{-1})u=2u$ weakly. The ground-state identity for this positive $u$ proves minimality.
+Yet at fixed $y$, $(-\Delta_x/2+V(x)+|x-y|^{-1})u/u=1/(2|x-y|)+O_y(1)$ as $x\to y$.
+The spectator Laplacian cancels this singularity in the full equation. The slice therefore has no frozen eigenvalue depending only on $y$.
+\end{proof}

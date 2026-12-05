@@ -1,0 +1,207 @@
+\section{Strong local coupling, coherent spectators and the moment}
+\label{sec:tb-r4}
+Use either $\ell=n^{-1/3}$ or $\ell=(\mathcal M n)^{-1/3}$,
+$S=\{\lambda\ell>1\}$, and $I=\int n^{5/3}$. Write $d_i=d_{i,2}$
+in this section. Independently of minimality,
+\[
+ \mathbb E\sum_{x_i\in S}d_i^{-2}
+ \le C I+
+ 2\int_0^\infty r^{-3}\mathbb E\sum_i
+ {\bf1}_{\{x_i\in S,\ d_i<r<\ell(x_i)\}}\,dr .
+\tag{1}
+\]
+Indeed $d^{-2}\le \ell^{-2}+(d^{-2}-\ell^{-2})_+$, and
+$\int n\ell^{-2}\le C I$ by \eqref{eq:extensive-maximal} and its
+maximal-function bound. The integral includes $r<1/\lambda$ even on
+$S$. A bound for one occupation event cannot simply be summed using
+the whole $I$ on every scale.
+
+\begin{lemma}[Paired spectator pockets at all radii
+\textnormal{[Proved here]}]\label{lem:tb-r4-dipoles}
+In Lemma~\ref{lem:tb-r1-field}, suppose that each branch has one
+spectator in each of the same disjoint balls $B(c_j,s_j)$, and that
+all active tags stay outside every $B(c_j,2s_j)$. Their positions
+and correlations in each ball may differ arbitrarily between
+branches. Take $p\le1/2$. At an exact minimum, either
+\[
+ I[n]\ge c_M p k^{5/3}/R^2
+ \quad\hbox{or}\quad
+ \kappa\ge c_M\lambda p k^2/R .
+\tag{2}
+\]
+Here $M/R^3$ bounds the normalized active marginal in the crowded
+branch as in that lemma. There is no condition on $N$ or on the
+number of occupied radial scales. When the donor and core supports
+are separated by more than $8R$, the marginal cap is unnecessary
+and the constants are absolute.
+\end{lemma}
+\begin{proof}
+Put $E=\sum_j s_j^{-2}$. H\"older in each ball of one-body mass at
+least one gives $E\le C I[n]$. For $E>0$ put $a=E^{-1/2}$, so all
+$s_j\ge a$. For each $x$, group indices by
+$t\le |x-c_j|+s_j<2t$, $t=2^b a$, $b\ge0$. The balls in such
+a group are disjoint in $B(x,2t)$. Consequently
+\[
+ \sum_{\rm group}s_j\le
+ (\sum_j s_j^{-2})^{2/5}(\sum_{\rm group}s_j^3)^{3/5}
+ \le C E^{2/5}t^{9/5}.
+\]
+Divide by $t^2$ and sum the geometric series:
+$\sum_j s_j/(|x-c_j|+s_j)^2\le C\sqrt E$.
+At an active tag $x$ the potential difference made by two
+placements of the spectator in its ball is at most
+$C s_j/(|x-c_j|+s_j)^2$ by the mean value theorem. The two signed
+field differences at exchanged coordinates thus sum to at most
+$C\sqrt I$ per transferred tag, pointwise in both rows.
+
+Exchange uniform subsets of size $h=\lfloor k/2\rfloor$ between
+the active groups of independent rows, keeping the spectators in
+place. The same density and Fisher bookkeeping as in
+Lemma~\ref{lem:tb-r1-field} gives an interaction change at least
+$-\kappa/(\lambda p)$ in the two rows. Per transferred tag the new
+active cross terms have mean $2(k-h)D(\mu_A,\mu_B)$. The deleted
+pairs in $A$ alone contribute at least $(k-h)/(2R)$ by its diameter.
+Therefore
+\[
+ (k-h)/(2R)\le 2(k-h)D(\mu_A,\mu_B)+C\sqrt I+
+                                  \kappa/(\lambda p h).
+\]
+If $D(\mu_A,\mu_B)\ge 1/(8R)$, the donor-mass argument in
+Lemma~\ref{lem:tb-r1-field} puts mass at least $c_M k$ in $B(0,17R)$
+in coordinates centered on the chamber, paying $I\ge c_M k^{5/3}/R^2$.
+Otherwise $\sqrt I\ge ck/R$ or the Fisher alternative of (2) holds.
+Support separation greater than $8R$ ensures this latter case.
+\end{proof}
+
+\begin{theorem}[Both number tests can fail throughout the strong region
+\textnormal{[Proved here]}]\label{th:tb-r4-strong-loop}
+There exists a sequence of exact bosonic constrained minima with
+$N\to\infty$, $k=3$, $p=N^{-1/10}$ and a fixed test ball of radius
+$R>0$, on which the count is three with probability $q=p$ and zero
+otherwise. These count probabilities hold at every exact minimum of
+each density. One can have $\lambda R\to\infty$ and
+$\lambda/\|\mathcal M n\|_\infty^{1/3}\to\infty$. Nevertheless
+\[
+ \frac{N}{q k^{7/3}}\to\infty,\qquad
+ \frac{N}{p^{-16/3}k^{7/3}}\to\infty .
+\]
+There is an empty buffer to the remote cloud. No fixed dilation
+of its inner radius contains a fixed fraction of donor mass.
+All the spectator choices are tied to the chamber occupation.
+\end{theorem}
+\begin{proof}
+Use the finite Coulomb loop of Theorem~\ref{th:t5-marked}, with a
+fixed small triangle side $s$ and fixed upper and lower triangles
+at heights $1,-1$. Fix a core ball about the upper center of radius
+$R=2s<1/4$. We record how to extend that construction beyond the
+unit disk. Keep a smooth coiled planar arc of sufficient length in
+the disk, and complete it to a smooth simple closed curve by a
+detour reaching distance $D\to\infty$. For example retain a long
+polar-graph loop except for a short exposed outer arc, and replace
+that arc by two outward parallel segments with a rounded far end
+and smooth joins. For each fixed $A$, arc length within distance
+$A$ of the core is bounded independently of $D$; total length is
+at least $D$.
+
+For each fixed curve put down the $m$ pairs of the cited proof at
+uniform arc spacing $a=L/m$, using its tangent plus the small
+vertical component. The short-arc dipole and defect estimates use
+local smoothness and simplicity; the remaining bounds have finite
+curve-dependent constants. The triangles stay at distance at least
+$1/2$ from all pairs. The only field lower bound using the unit disk
+there is obtained from the coherent field
+$t\eta x_3\int_\gamma |x-z|^{-3}\,du/2$ at each triangle site.
+The retained arc alone can be chosen long enough for magnitude
+$>20/s$; the rest adds with the same sign. Thus for each curve
+and all sufficiently large $m$, the two complementary occupations
+are still the only canonical minima of the centered discrete
+energy, with a finite gap $g_D>0$ (possibly depending also on $m$).
+Choose $m\to\infty$ sufficiently large that the arc counts in balls
+of successively more fixed integer radii approximate their arc
+fractions to $o(1)$. This follows directly for the straight detour
+segments; the total number on the retained bounded-length part
+is $O(1/a)$. Hence the fraction near the core tends to zero for
+every fixed radius. The nearest cloud distance stays bounded above
+and away from zero.
+
+Make each site a disjoint Dirichlet ball of radius $\rho$ and give
+it the constant external potential $-\lambda\ell_u$ of the centered
+energy in that theorem. For fixed geometry, on binary rows the
+centered Coulomb energy differs from its site value by at most
+$\omega(\rho)\to0$ uniformly. Repeated occupation costs
+$1/(2\rho)$ before the bounded linear correction, hence lies above
+the discrete minimum plus $g_D$ for small $\rho$. Each preferred
+count sector has a product trial of kinetic energy $K_\rho<\infty$.
+Its lowest scalar energy, including the common centering constant,
+lies between $\lambda(H_*-\omega)$ and
+$\lambda(H_*+\omega)+K_\rho$. Add a constant per particle in the
+three upper pockets so as to equalize the two sector ground
+energies: the shift is $(E_B-E_A)/3$. Every other sector shifts by
+at most $N(2\lambda\omega+K_\rho)/3$ and originally lies above
+$\lambda(H_*+g_D-\omega)$. Choose $\omega\ll g_D/(N+1)$ first.
+Then all sufficiently large $\lambda$ give exactly the two ground
+occupations, as in Section~\ref{sec:t5b}. On each bounded labeled
+product the scalar ground state exists, and the symmetric sector
+ground is obtained by permutation. Let $n_A,n_B$ be their densities
+and $n=p n_A+(1-p)n_B$. Disjointness makes their mixed squared law
+an exact constrained minimum. Conversely each minimum has the same
+trapped energy, by the fixed density and zero trace at the pocket
+boundaries. It must be supported on the two ground sectors. Upper
+mass $3p$ fixes the probability of the crowded one to $p$. All
+$m=N-3$ spectator pairs flip between the two sectors; neither branch
+has spectator mass at the alternate sites.
+
+The density of this trap depends on $\lambda$, so the strong-region
+claim needs an estimate. On either preferred labeled product let
+$V$ denote the full potential and $\psi$ the normalized ground
+amplitude with eigenvalue $e$. At fixed geometry
+$e-\inf V\le C_{N,\rho}(1+\lambda)$ by the same product trial
+(the occupation-dependent shifts are constant on this product).
+Dirichlet heat domination by the free heat kernel gives
+$|\psi|\le e^{t(e-\inf V)}e^{t\Delta_X/2}|\psi|$
+\textnormal{[Imported, Feynman--Kac]}. For its right-hand heat
+factor take the $L^2$ norm in the other $N-1$ positions, use heat
+contraction in those variables and $L^2\to L^\infty$ in one
+three-dimensional position. The bound is $C t^{-3/4}$. Take
+$t=(1+C_{N,\rho}(1+\lambda))^{-1}$, square and sum the $N$ marginals:
+$\|n\|_\infty\le C'_{N,\rho}(1+\lambda)^{3/2}$.
+Since $\|\mathcal M n\|_\infty\le\|n\|_\infty$, we may choose
+$\lambda$ last to make both local couplings and $\lambda R$
+arbitrarily large. The claimed number ratios follow from $k=3$
+and $p=N^{-1/10}$. The nearest populated donor distance is of order
+one, so the arc fractions exclude case 2 of Lemma~\ref{lem:tb-r3-remote}
+as well (for any admissible inner radius $d$).
+
+This is a method limit. If $b$ is the minimum distance between
+distinct sites, choose $\rho/b\to0$ in the preceding construction.
+Every ground row has at most one particle per pocket, hence
+$S_2\le N/(b-2\rho)^2$. Each of the $N$ occupied $B$ pockets
+has marginal mass at least $1-p$, so H\"older gives
+$I[n]\ge cN(1-p)^{5/3}/\rho^2$. In fact $S_2/J[n]\to0$,
+where $J[n]=I[n]+T_W[n]$.
+\end{proof}
+
+\paragraph{Short separations inside $S$ \textnormal{[Proved here]}.}
+In a single fixed Dirichlet ball take the normalized scalar
+three-particle Coulomb ground state at its own density. Its free
+product trial gives $e-\inf V\le C(1+\lambda)$, so the one-coordinate
+heat estimate just proved again gives $\|n\|_\infty\le C(1+\lambda)^{3/2}$.
+Choose one large finite $\lambda$ to put the whole ball in $S$
+for either length. For any $r>0$, the scalar ground state is
+positive on a product of three disjoint tiny interior balls with
+union of diameter less than $r$ (interior strong maximum principle
+off the diagonals \textnormal{[Imported]}). It is an exact minimum
+at its density and gives positive probability of $d_i<r$.
+Thus $\lambda\ell>1$ does not even imply $\lambda d_i\ge c$ almost
+surely for any $c>0$. This example supplies no divergent moment.
+
+\paragraph{Scope.}
+The collective test of Lemmas~\ref{lem:tb-r2-collective}
+and~\ref{lem:p5-ta-two-branch} controls a Coulomb variance against
+a global indirect-energy allowance even at $\kappa=0$; its resulting
+number restriction has no coupling factor. In the remote-cloud
+transfer, increasing $\lambda$ reduces $\kappa/(\lambda p)$ but not
+the indirect-energy part of the field. Bound (2) removes the number
+restriction for paired pockets, one chamber at a time. A uniform
+bound for the short-distance integral in (1) at general exact
+minima remains \textnormal{[Conjecture]}.

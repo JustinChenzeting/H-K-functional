@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl,hyperref}
+\geometry{margin=1in}
+\hypersetup{hidelinks,pdftitle={The universal functional in the second Hohenberg--Kohn theorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\proved}{\textnormal{[Proved here]}}
+\newcommand{\known}{\textnormal{[Known]}}
+\newcommand{\imp}{\textnormal{[Imported]}}
+\newcommand{\imported}[2]{\par\medskip\noindent\fbox{\begin{minipage}{.95\linewidth}\raggedright\textbf{Imported Theorem (#1).} \imp\ #2\end{minipage}}\par\medskip}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\FL}{F_{\mathrm L}}\newcommand{\FLL}{F_{\mathrm{LL}}}
+\newcommand{\TW}{T_{\mathrm W}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\one}{\mathbf1}
+\title{The universal functional in the second Hohenberg--Kohn theorem}
+\author{Mathematical core}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+For spin-$\tfrac12$ Coulomb electrons at every admissible density, the
+ensemble constrained minimum equals the potential supremum and an attained
+minimum of Fisher kinetic energy plus Coulomb repulsion over spatial
+probabilities satisfying an explicit exchange constraint.
+Two convex minima over the full spatial probability bound the functional,
+with an inverse-square pair term in the upper cost whose coefficient is
+below $23$ for every $N$. At every coupling strength $\lambda$ of the repulsion, the fermionic minimum exceeds the bosonic one by at most an explicit multiple of $\|n\|_3$, so exchange is a bounded correction to an unconstrained Fisher transport, strictly positive for $N\ge3$ at continuous densities with connected positivity set. At unit coupling and for compact fragments at support distance $\rho$, the functional differs from an attained minimization over integer occupations and conditional fragment densities by at most $\binom N2/\rho$. We identify the leading Coulomb coefficient for linearly receding centers and distinguish charge relaxation from interpolation of prescribed shapes. For two electrons, every sum of fixed integrals involving local density derivatives at a bounded number of points has unbounded absolute error and worst-case relative error at least one at every positive density ceiling. The pure and ensemble functionals agree on all densities for $N=1,2$,
+and their gap is unbounded on compactly supported densities for every
+fixed $N\ge3$, which also settles when their dissociation limits agree
+for all fragment data. A ground density determines its potential up to a constant throughout
+$L^{3/2}+L^\infty$ for at most two electrons and for bosons, and at every
+$N$ if its square root is quasi-everywhere positive or one representing
+potential is $h+b+\tfrac12\Delta f$ with $h\in L^p_{\rm loc}$ for some
+$p>2$, $b$ locally bounded and $f$ locally Lipschitz. The two-site Hubbard functional is the least real root of a sextic with Galois group $S_6$ over $\mathbb Q(U,t,d)$. Polynomial-time evaluation would give classical certificates for QMA-hard energy problems on a spin Hubbard lattice and, conditional on the estimates of a 2026 unit-charge preprint, on an explicit orbital encoding of scalar continuum densities.
+\end{abstract}
+\tableofcontents
+\section{Hamiltonian and density spaces}\label{sec:setting}\input{setting}
+\section{Fermionic density representability}\label{sec:represent}\input{represent}
+\section{Attainment, closure and bounds}\label{sec:attain}\input{attainment}
+\section{The energy principle and its dual}\label{sec:duality}\input{duality}
+\section{Uniqueness of the external potential}\label{sec:uniqueness}\input{uniqueness}
+\section{Exact kinetic functionals}\label{sec:kinetic}\input{kinetic}
+\section{Two electrons on two sites}\label{sec:dimer}\input{dimer}
+\section{Obstructions from separated densities}\label{sec:structure}\input{structure}
+\section{An exact dissociation law at fixed particle number}\label{sec:fragment}\input{fragment}
+\section{Absolute and relative approximation errors}\label{sec:quantitative}\input{quantitative}
+\section{Complexity of evaluating the universal functional}\label{sec:complexity}\input{complexity}
+\input{phase4/transport}
+\input{phase4/classification}
+\input{phase4/representability}
+\input{phase4/hk1-gauge}
+\input{phase4/strong}
+\input{phase4/extensive}
+\input{phase4/strict}
+\input{phase4/next}
+\input{phase4/inhom}
+\input{phase4/inhom2}
+\input{phase4/inhom3}
+\input{phase4/inhom4}
+\input{phase4/inhom5}
+\input{phase4/inhom6}
+\input{phase4/inhom7}
+\input{phase4/inhom8}
+\input{phase4/inhom9}
+\input{phase4/inhom10}
+\input{phase4/inhom11}
+\input{phase4/inhom12}
+\input{phase4/inhom13}
+\input{phase4/inhom14}
+\input{phase4/inhom15}
+\input{phase4/inhom16}
+\input{phase4/inhom17}
+\input{phase4/inhom18}
+\input{phase4/inhom19}
+\input{phase4/inhom20}
+\input{phase4/inhom21}
+\input{phase5/p5_reduction}
+\input{phase5/p5_exact}
+\input{phase4/gapnum}
+\section{The universal functional and remaining questions}\label{sec:conclusion}\input{conclusion}
+\bibliographystyle{unsrtnat}
+\bibliography{../research/refs}
+\end{document}

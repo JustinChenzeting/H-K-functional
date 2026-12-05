@@ -1,0 +1,229 @@
+\section{Exact word barycentres from second-neighbour control}\label{sec:p5-ta-r8}
+
+Use the ordinary words of Section~\ref{sec:p5_reduction}, including their bounded Lipschitz
+configuration multipliers. Write $D(Q)=\frac12\int|\nabla\sqrt Q|^2$, $U(Q)=\int WQ$,
+and $S_2(Q)=\int Q\sum_i d_{i,2}^{-2}$. Below a barycentre is an actual probability law
+on countably many words, as in the colouring proof of Theorem~\ref{th:tb-r5-product}.
+The identities below justify its use in (E), including at the gradient part of the pressure.
+Finite support is a separate issue.
+
+\begin{lemma}[An ordinary-word partition at the second neighbour \proved]\label{lem:p5-ta-r8-packets}
+For $N\ge3$ there are countably many compactly supported word multipliers $b_s$, each using
+only disjoint single and double rooms, such that off the collision diagonals
+\[
+ \sum_s b_s^2=1,\qquad \sum_s|\nabla b_s|^2\le A\sum_i d_{i,2}^{-2}\quad\hbox{a.e.}
+\]
+The constant $A$ is independent of $N$. In particular, if $S_2(u^2)<\infty$, the natural
+weights on these words have exact mean density $m=n_u$ and mean $K_s\le A S_2(u^2)/2$.
+\end{lemma}
+\begin{proof}
+Choose a smooth squared partition $\sum_k\theta_k(t)^2=1$ on $t>0$, by normalizing dyadic
+dilates supported on $2^{k-1}<t<2^{k+1}$. Then $\sum_k|\theta'_k(t)|^2\le A/t^2$.
+At $h=2^k$ take a translated cubic grid of smooth bumps normalized to a squared partition
+$\chi_{k,l}$ in $\R^3$, with supports in balls of radius $h/256$ and summed squared gradients
+at most $A/h^2$. Each coordinate uses the marks
+$f_{i,k,l}=\theta_k(d_{i,2})\chi_{k,l}(x_i)$. They are individually bounded Lipschitz
+since $d_{i,2}$ is $\sqrt2$-Lipschitz in the full row. Each indexed product $b$ is compactly
+supported and $\sum b^2=1$. On differentiating products, cross terms between two coordinates'
+marks vanish in the sum by $\sum_{k,l} f_{i,k,l}\nabla_X f_{i,k,l}=0$, even though the
+scales depend on the full row. Thus $\sum_b|\nabla b|^2\le A\sum_i d_{i,2}^{-2}$.
+The sums are locally finite away from the diagonals.
+
+For each nonzero product join labels whose balls enlarged to radius $h/64$ meet.
+At a row in its positive set an edge $ij$ implies
+$|x_i-x_j|\le(5/128)(d_{i,2}+d_{j,2})$. The third-smallest of the distances from a
+test point to all positions is 1-Lipschitz in the test point and equals $d_{i,2}$ at
+$x_i$. Hence an edge has length strictly below both second-neighbour distances, and
+the graph is a matching. Each graph component gets a one-body cutoff equal to one on
+its assigned support balls and supported in the union of its enlarged balls.
+For the within-component permutation group $H$, replace the product by
+$b_s=(|H|^{-1}\sum_{\sigma\in H} b(\sigma X)^2)^{1/2}$. This is Lipschitz and
+invariant within doubles. It is a permitted configuration multiplier times the room
+cutoffs, which are one on its support. Permuting marks within components leaves the
+components on the coordinate labels unchanged. On each resulting finite orbit of products
+the new squares have the original sum, including when two marks coincide.
+The gradient bound survives because the squared gradient of a Hilbert norm is at most
+the sum of the squared component gradients. The last assertion follows by integrating
+the partition against $u^2$ before normalizing each word.
+\end{proof}
+
+\begin{lemma}[Exact-marginal regularization \proved]\label{lem:p5-ta-r8-smooth}
+Suppose $p=m/N$ is strictly positive and $\sqrt p$ is locally Lipschitz. Every symmetric
+density $Q$ with marginal $p$ and finite $D(Q)$ is a limit of symmetric laws $Q_t$ with
+that same marginal, with positive locally Lipschitz square roots converging to $\sqrt Q$
+strongly in $H^1$. In particular $U(Q_t)\to U(Q)$ and $S_2(Q_t)\to S_2(Q)$ at fixed $N$.
+\end{lemma}
+\begin{proof}
+Let $k_t$ be a smooth symmetric probability bump supported in $B(0,t)$ and positive in
+its interior. Draw $Z$ with law $Q$, then $Y_i$ independently with density $k_t(Y_i-Z_i)$.
+Write $p_t=k_t*p$ and $\bar Q=k_t^{\otimes N}*Q$. Given $Y$, return the coordinates
+independently with density $p(x_i)k_t(y_i-x_i)/p_t(y_i)$. The output $X$ has exactly the
+original one-body marginals. Its law $R_t$ is $p^{\otimes N}$ times the convolution
+of $\bar Q/p_t^{\otimes N}$ with $k_t^{\otimes N}$, which is smooth on compact sets.
+Use $Q_t=(1-t)R_t+t p^{\otimes N}$, $0<t<1$, to make its square root positive and locally Lipschitz.
+
+Here are the kinetic details of the return. For a law $q$ write $s_q=\nabla q/q$ on $q>0$,
+zero elsewhere, so $\int |s_q|^2q=8D(q)$. Differentiating the convolution above by
+integration by parts gives, coordinate by coordinate under the joint sampling law,
+\[
+ s_{R_t,i}(X)=s_p(X_i)+
+ \mathbb E[s_{\bar Q,i}(Y)-s_{p_t}(Y_i)\mid X] .
+\]
+All derivatives inside the convolution are local weak derivatives, $p_t$ is bounded
+below on compact sets, and $s_{\bar Q,i}(Y)=\mathbb E[s_{Q,i}(Z)\mid Y]$ by convolution.
+Also $s_{p_t}(Y_i)=\mathbb E[s_p(X_i)\mid Y_i]$. The conditional variance of $s_p(X_i)$
+given $Y_i$ tends to zero: approximate $s_p$ in $L^2(p)$ by a smooth compactly supported
+function $g$, and compare with the estimator $g(Y_i)$ using $|Y_i-X_i|\le t$.
+Conditional Jensen and the triangle inequality now give $\limsup D(R_t)\le D(Q)$.
+Fisher convexity gives the same for $Q_t$. Since $|Z_i-X_i|\le2t$, the laws converge
+weakly to $Q$. The uniform $H^1$ bound and fixed-marginal tightness give strong $L^2$
+compactness of square roots. Lower semicontinuity and the upper bound give convergence
+of gradient norms and hence strong $H^1$ convergence. Finally
+$\|f/|x_i-x_j|\|_2\le2\|\nabla_i f\|_2$ follows by integrating
+$\operatorname{div}_{x_i}((x_i-x_j)/|x_i-x_j|^2)=|x_i-x_j|^{-2}$ and applying
+Cauchy--Schwarz. At fixed $N$ this controls convergence for every inverse-square pair
+weight and for $d_{i,2}^{-2}\le\sum_{j\ne i}|x_i-x_j|^{-2}$. Cauchy--Schwarz also
+gives convergence of $U$. No constant from this continuity argument enters the final bound.
+\end{proof}
+
+\begin{theorem}[Transfer from an exact-density trial to words \proved]\label{th:p5-ta-r8-transfer}
+Let $u$ be a nonnegative penalized minimizer, $m=n_u$, and assume $u>0$, $\sqrt m>0$
+are locally Lipschitz. For every symmetric $Q\mapsto m$ of finite Fisher energy and every
+$\epsilon>0$ there exists an exact ordinary-word barycentre at $u$ with
+\[
+ \sum_s\pi_sK_s\le D(Q)+\lambda U(Q)-B^\lambda[m]+A S_2(Q)+\epsilon .
+\]
+Here and below $A$ denotes a numerical constant. The law uses no screened triples.
+\end{theorem}
+\begin{proof}
+The optimizer attains $B^\lambda[m]$ since its other objective terms depend only on $m$.
+Apply Lemma~\ref{lem:p5-ta-r8-packets} to $Q_t$ of Lemma~\ref{lem:p5-ta-r8-smooth}.
+Use $\pi_s=\|b_s\sqrt{Q_t}\|^2$, omitting zeros. On the support of $b_s$ the ratio
+$\sqrt{Q_t}/u$ is bounded and locally Lipschitz, so $b_s\sqrt{Q_t}/u$ extended by zero
+is a bounded Lipschitz, within-room invariant word multiplier. The normalized physical
+amplitude is exactly $b_s\sqrt{Q_t}/\sqrt{\pi_s}$. Its mean density is $m$, and direct
+expansion of squares gives
+\[
+ \sum_s\pi_s e_s
+ =D(Q_t)+\lambda U(Q_t)+\int vm
+   +\tfrac12\int Q_t\sum_s|\nabla b_s|^2 .
+\]
+The kinetic identity is pointwise off the collision diagonals followed by nonnegative
+integration. Both signs of the trap potential are integrable at the fixed density.
+
+Apply the ground-state first variation, Lemma~\ref{lem:tb-r5-signed}, to each normalized
+word. To justify exact cancellation for a countable barycentre, let $x=\sqrt m$,
+$y_s=\sqrt{m_s}$ and $h_s=m_s/m$. We have $\sum\pi_s y_s^2=x^2$ and
+$\sum\pi_s\|\nabla y_s\|_2^2<\infty$ by marginal contraction and the kinetic identity.
+Thus $\sum\pi_s y_s\nabla y_s=x\nabla x$ in $L^1$ by Cauchy--Schwarz and weak differentiation.
+Using $x\nabla h_s=2\sqrt{h_s}(\nabla y_s-\sqrt{h_s}\nabla x)$ and $\sum\pi_s h_s=1$
+shows $\sum\pi_s x\nabla h_s=0$ a.e. Its terms are absolutely summable against
+$|\nabla x|$ by the same Cauchy--Schwarz estimate. Both remaining pressure terms average to zero.
+Consequently $\sum_s\pi_s K_s=\sum_s\pi_s e_s-H_v^\lambda[u]$. This is the averaged
+ground-state transform on actual multipliers. Let $t$ be small using strong convergence
+in Lemma~\ref{lem:p5-ta-r8-smooth}. This proves the asserted estimate.
+\end{proof}
+
+\begin{corollary}[Interacting classes for the barycentre estimate \proved]\label{cor:p5-ta-r8-classes}
+With the regularity of Theorem~\ref{th:p5-ta-r8-transfer}, ordinary words satisfy
+{\rm(E$'$)} at every coupling for $3\le N\le5$. At arbitrary $N\ge3$ the same holds
+whenever $\lambda\int m^{4/3}\le J[m]$. A single universal penalty constant large
+enough suffices in both statements. At every $N,\lambda$ the bound also holds if
+\eqref{eq:t3c-hyp} holds at $s=(N/J[m])^{1/2}$, with constant depending only
+on its contrast bound.
+\end{corollary}
+\begin{proof}
+For $3\le N\le5$ and $\lambda>0$, Theorem~\ref{th:t4d-trimer} gives a trial whose excess
+over $B^\lambda[m]$ and $S_2$ are each at most $A I[m]$. For the other regime, including
+$\lambda=0$, take the product $p^{\otimes N}$. Its kinetic energy is $\TW[m]$, the
+marginal lower bound. Its Coulomb cost is at most Hartree. The Lieb--Oxford estimate
+used in Theorem~\ref{th:extensive-weak} bounds its internal excess by $A\lambda\int m^{4/3}$.
+The product nearest-neighbour estimate following Theorem~\ref{th:t3-localization}
+gives $S_2\le S_1\le A I[m]$. Use $\epsilon=I[m]>0$ in the transfer theorem.
+In both cases the proof works for any penalized minimizer with the specified regularity,
+and the resulting constants do not depend on the value of its penalty.
+For the last assertion, the trial in Theorem~\ref{th:t3c-contrast} has internal
+energy excess and $S_1\ge S_2$ each bounded by $A_{\rm contrast}(\TW[m]+N/s^2)$.
+Apply the same transfer at this spacing.
+\end{proof}
+
+There is also a direct all-$N$, all-coupling class \proved. Under the hypotheses of
+Theorem~\ref{th:inhom-whole}, if $\|\nabla^2\log m\|_\infty R_m^2\le1$ where
+$R_m^2=N^{5/3}/I[m]$, its tagged count estimate and the integration in its proof
+give $S_2(u^2)\le S_1(u^2)\le A I[m]$ at positive coupling. Apply
+Lemma~\ref{lem:p5-ta-r8-packets} directly to $u^2$. At zero coupling choose the product.
+This case requires no regularity of the quotient of a trial by $u$.
+
+\begin{proposition}[Finite truncation of spatial rooms \proved]\label{prop:p5-ta-r8-finite}
+If $m$ has unbounded support, finitely many words taken from the ball cover of
+Theorem~\ref{th:t3-localization} cannot have mean density $m$. Even with unbounded ordinary
+rooms, no finite admitted partition can preserve a full-support input law when $N\ge3$.
+\end{proposition}
+\begin{proof}
+The density in the first assertion vanishes outside the finite union of the selected balls.
+For the second, go outside all the bounded triple rooms. The finitely many boundaries of
+the open positive sets of the room cutoffs are closed and nowhere dense. There is an open
+ball avoiding all of them in this exterior. Each word then has at most one room meeting
+the ball, of capacity at most two. Every multiplier vanishes when all $N$ positions lie in
+that ball, an open event of positive input probability. This obstruction concerns preservation
+of the joint law. With unbounded rooms a finite law may still preserve a one-body marginal.
+\end{proof}
+
+\begin{proposition}[Actual penalized harmonic families \proved]\label{prop:p5-ta-r8-harmonic}
+For $3\le N\le5$ take the bosonic ground amplitude of a harmonic trap $V(x)=|x|^2$
+with bare Coulomb coupling $\lambda\ge0$. For every $C>0$ it is an actual penalized
+optimizer in the confining trap
+\[
+ v=V-\tfrac53 C m^{2/3}+\tfrac C2\,\Delta\sqrt m/\sqrt m,\qquad m=n_u .
+\]
+Thus Corollary~\ref{cor:p5-ta-r8-classes} applies throughout this interacting family,
+including intermediate couplings.
+\end{proposition}
+\begin{proof}
+In orthogonal center-of-mass and relative coordinates the center-of-mass oscillator
+separates. Choose the product of its positive Gaussian ground orbital and a nonnegative
+bosonic relative ground orbital. A tagged marginal is then a nondegenerate Gaussian of
+some variance $\sigma^2$ convolved with a probability measure. In particular $m$ is smooth,
+bounded and positive, and $\nabla^2\log m\ge-\sigma^{-2}{\rm Id}$ by differentiating the
+convolution (the other term is a conditional covariance divided by $\sigma^4$).
+Hence $\Delta\sqrt m/\sqrt m$ is bounded below and $v$ is locally bounded and confining.
+The ground amplitude is positive and locally Lipschitz even at collision. Indeed write
+$u=e^F g$, $F=(\lambda/2)\sum_{i<j}|x_i-x_j|$. Distributionally
+$\Delta F/2=\lambda W$, so the equation for $g$ has Laplacian principal part and locally
+bounded drift and zeroth-order coefficients. Interior $W^{2,p}$ estimates, Sobolev
+bootstrapping from $H^1$, and the interior Harnack inequality give local $C^1$ regularity
+of $g$ and strict positivity \textnormal{[Imported, Gilbarg and Trudinger, 2001, Chs.~8--9]}.
+The substitution is valid weakly by the product rule and local integrability of $\Delta F$.
+
+Put $h=\sqrt m$. For any competing density $n$,
+$\TW[n]+\int(\Delta h/2h)n\ge0$ by the ground-state identity
+$\frac12\int h^2|\nabla(\sqrt n/h)|^2$, first on compact test amplitudes and then by
+form closure since the potential is locally bounded and bounded below. Equality holds
+at $m$: testing on cutoff multiples of $h$ gives an error tending to zero (and $h\in H^1$).
+The remaining penalty increment is $C$ times the nonnegative convexity remainder of
+$\int n^{5/3}$ at $m$. The physical energy in $V$ is already minimized by $u$.
+Adding these inequalities proves penalized optimality.
+\end{proof}
+
+\begin{proposition}[Frozen slices of a Coulomb ground state \proved]\label{prop:p5-ta-r8-slice}
+Even for a smooth confining penalized trap, freezing all other positions need not give
+a one-electron eigenfunction in the effective trap plus the frozen Coulomb field.
+\end{proposition}
+\begin{proof}
+For $N=2,\lambda=1$ take $V(x)=|x|^2/8$ and
+$u(x,y)=c\exp[-(|x|^2+|y|^2)/4](1+|x-y|/2)$. Differentiation in center and relative
+coordinates gives $( -\Delta_X/2+V(x)+V(y)+|x-y|^{-1})u=2u$ weakly (there is no
+point mass in $\Delta |x-y|$). Positivity and the ground-state identity prove optimality.
+The harmonic inversion just proved works equally for this $N,V$ and every penalty $C$.
+For fixed $y$, as $x\to y$ the proposed one-coordinate eigenvalue quotient is
+\[
+ \frac{(-\Delta_x/2+V(x)+|x-y|^{-1})u(x,y)}{u(x,y)}
+       =\frac1{2|x-y|}+O_y(1).
+\]
+It cannot equal a scalar depending only on $y$. The missing term is the spectator
+kinetic quotient $-\Delta_y u/(2u)$ (and the spectator potential), which cancels the
+singularity in the full equation. Dilation $u_s=s^{-3}u(x/s,y/s)$ gives the same
+failure at $\lambda_s=1/s$ with $V_s(x)=s^{-2}V(x/s)$. Thus positivity in the full
+configuration equation supplies no such frozen one-coordinate eigenvalue relation.
+The universal barycentre estimate at unrestricted $N,m,\lambda$ remains \textnormal{[Conjecture]}.
+\end{proof}

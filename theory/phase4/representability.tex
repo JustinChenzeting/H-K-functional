@@ -1,0 +1,416 @@
+\section{Fisher transport bounds from the physical spatial probability}
+\label{sec:diag-lift}
+
+Let $P$ denote the full spatial probability of an $N$-electron state, with
+the spin labels summed out. For an ensemble this is the weighted mean of
+the pure spatial probabilities. Write $\mathcal P_n$ for the permutation-
+symmetric probability densities on $(\R^3)^N$ with first marginal $n/N$
+and $\sqrt P\in H^1$. Put
+\[
+ D(P)=\tfrac12\int|\nabla\sqrt P|^2,\qquad
+ H(P)=\int P(X)\sum_{i<j}|x_i-x_j|^{-2}\dd X,\qquad
+ U(P)=\int W P .
+\]
+Unlike the one-sided components of Theorem~\ref{th:fx-ensemble}, $P$ is
+the probability of observing the positions themselves. Here \emph{fully
+polarized} means that every occupied state has the same fixed all-up
+spin factor $|\uparrow\rangle^{\otimes N}$ for a common choice of spin axis.
+
+\begin{theorem}[Two-sided Fisher transport bounds \proved]\label{th:diag-sandwich}
+For all $n\in I_N$ and every $N$,
+\begin{equation}\label{eq:diag-sandwich}
+ \boxed{\quad \min_{P\in\mathcal P_n}\{D(P)+U(P)\}
+ \ \le\ \FL(n)\ \le\
+ \min_{P\in\mathcal P_n}\{D(P)+C_N H(P)+U(P)\}.\quad}
+\end{equation}
+Here are explicit constants. Set $m_b=\binom b2$ for $b\ge2$, $m_0=m_1=0$,
+$c_0=c_1=0$, and
+\begin{align}
+ K&=\tfrac{35}3\pi^2+\tfrac12-\sqrt{49\pi^4+(80/9)^2},
+ \qquad c_b=\min\{b(m_b+1)/2,K\}\quad(b\ge2),\label{eq:diag-cb}\\
+ C_1&=0,\qquad
+ C_N=\min_{0\le b\le N}
+       \frac{m_bc_b+m_{N-b}c_{N-b}}{m_N}\quad(N\ge2).\label{eq:diag-cn}
+\end{align}
+In particular $C_2=0$, $C_3=C_4=2/3$, and $C_N\le K/2<23$.
+Because $H(P)\le2ND(P)$, the upper bound also holds with
+$(1+2NC_N)D(P)+U(P)$ as cost.
+Any coefficient valid in \eqref{eq:diag-sandwich} for every $n\in I_N$
+is at least $(N-2)/m_N$ when $N\ge3$.
+\end{theorem}
+
+\begin{theorem}[Representability of the full diagonal \proved]\label{th:diag-rep}
+A normalized spatial probability density is the spin-summed diagonal of a
+finite-kinetic-energy spin-$\tfrac12$ ensemble if and only if it is symmetric
+and $\sqrt P\in H^1$. Every such $P$ has the following realizations.
+\begin{itemize}
+\item An ensemble with kinetic energy at most $D(P)+C_N H(P)$, or a
+fully polarized ensemble with kinetic energy at most $D(P)+c_N H(P)$.
+Both bounds allow rank at most $4096$, independently of $N$.
+\item For any integer $q\ge3$, the same two bounds with the overhead
+multiplied by $(q-1)/(q-2)$ and ensemble rank at most $\lceil q/2\rceil$.
+In particular the fully polarized lift can have rank two and overhead
+at most $\tfrac32 c_N H(P)$. It can also be encoded in one unrestricted
+pure spinor at the same cost.
+\end{itemize}
+For a strictly positive smooth Gaussian $P$, fully polarized rank one
+is impossible when $N\ge2$. Thus two is the smallest universal polarized
+rank allowing complex wave functions. At $N=2$ the polarized overhead
+coefficient $c_2=2$ is sharp at fixed $P$. These are representability results
+at the displayed costs. Minimizing the energy at a prescribed one-body
+density has the distinct rank obstruction of Corollary~\ref{cor:class-rank}.
+\end{theorem}
+
+\begin{proof}[Proof of the constructions and bounds]
+For an ensemble take the Hilbert norm of its spin and ensemble amplitudes,
+including the square roots of the weights. That norm is $\sqrt P$.
+The Hilbert-valued Sobolev norm inequality of Lemma~\ref{lem:ho} proves
+necessity and $D(P)\le T$. Particle permutations give symmetry.
+For $s=\sqrt P$, applying the three-dimensional Hardy inequality in
+$r=x_i-x_j$ at fixed center $(x_i+x_j)/2$ gives
+\[
+ \int P/|r|^2\le\|(\nabla_i-\nabla_j)s\|_2^2.
+\]
+The inequality follows by expanding
+$\int|\nabla_r s+(r/2|r|^2)s|^2\ge0$ on smooth tests and then by density.
+Summing and using $\sum_{i<j}|a_i-a_j|^2=N\sum_i|a_i|^2-|\sum_i a_i|^2$
+gives the stated bound on $H$. In particular $U(P)$ is finite by
+Cauchy--Schwarz.
+
+\emph{Alternating unit vectors.} For a block of $b$ identical spins,
+we construct a real Hilbert-space-valued unit vector $V(X)$ changing by
+the sign under permutations within the block. In an orthonormal basis the
+components of $sV$ are unnormalized real antisymmetric amplitudes. Their
+rank-one projectors sum in trace norm to a state, since their squared norms
+sum to one. Pointwise $\sum_\alpha |sV_\alpha|^2=P$ and the kinetic cost is
+\begin{equation}\label{eq:diag-overhead}
+ \tfrac12\int\|\nabla(sV)\|^2=D(P)+\tfrac12\int P\|\nabla V\|^2.
+\end{equation}
+Here and below squared gradient norms sum over spatial derivative
+directions. The cross term vanishes because $\langle V,\partial V\rangle=0$.
+For blocks of size zero or one take the constant $V=1$.
+
+We will construct the fields off the collision sets, with
+$\|\nabla V\|^2\le C\sum_{i<j}|x_i-x_j|^{-2}$ there. These computations
+give global $H^1$ amplitudes even when $s$ has rough zeros. Indeed multiply
+by a symmetric cutoff vanishing whenever a pair distance is below $\epsilon$
+and equal to one when all exceed $2\epsilon$. A product of radial cutoffs
+has squared gradient bounded by a constant depending on $N$ times the sum
+of $\mathbf1_{\{\epsilon<|x_i-x_j|<2\epsilon\}}/|x_i-x_j|^2$.
+Hardy's bound and dominated convergence make the extra cutoff energy tend
+to zero. Off the diagonals the fields below are locally Lipschitz, so the
+product rule applies there. Passing to the limit gives \eqref{eq:diag-overhead}.
+The same argument applies to a finite tensor product of block fields.
+
+\emph{A finite angular construction.} Write $m=m_b$ and
+$e_{ij}=(x_i-x_j)/|x_i-x_j|$. In the real symmetric tensor power of
+$\R^3$ with the tensor-product inner product, symmetrize the tensor product
+of the $m$ directions to obtain $A$, and set $V=A/\|A\|$. Its polynomial
+is $\prod_{i<j}(e_{ij}\cdot u)$. Relabeling permutes factors and reverses
+an odd number of signs for an odd permutation. To quantify normalization
+let $S$ be a symmetric tensor of degree $m-1$, and write $M_e S$ for
+symmetrized multiplication by a unit vector $e$. Then
+\begin{equation}\label{eq:diag-tensor}
+ \|M_e S\|^2=\{\|S\|^2+(m-1)\|\iota_e S\|^2\}/m ,
+\end{equation}
+where $\iota_e$ contracts one index with $e$ (omit this term for $m=1$).
+Indeed $M_e S$ is the orthogonal projection of $e\otimes S$ onto symmetric
+tensors. Pair it with $e\otimes S$ and average over the $m$ possible
+positions of the inserted vector: one term gives $\|S\|^2$ and the others
+give $\|\iota_e S\|^2$. Iteration gives $\|A\|\ge1/\sqrt{m!}$, uniformly
+over all unit directions.
+
+Hold all factors except $e$ fixed and take orthonormal tangents $t_1,t_2$
+to its sphere. The derivative of normalization is orthogonal projection
+divided by $\|M_e S\|$. Since
+$\sum_{v=e,t_1,t_2}\|\iota_v S\|^2=\|S\|^2$ for $m\ge2$,
+\eqref{eq:diag-tensor} gives
+\[
+ \sum_{\nu=1}^2\|\partial_{t_\nu} V\|^2
+ \le \frac{\sum_\nu\|M_{t_\nu}S\|^2}{\|M_eS\|^2}\le m+1 .
+\]
+At $m=1$ the left side is exactly two. Differentiating with respect to
+the edge vector $x_i-x_j$ introduces a tangential projection divided by
+its length. To pass from edges to particles use an oriented incidence
+matrix $L$ of the complete graph on $b$ vertices. With rows indexed by
+vertices, $LL^t=bI-\one\one^t$; hence the sum of squared norms of the
+particle derivatives is at most $b$ times the sum for edge derivatives.
+This estimate applies componentwise to Hilbert-valued derivatives.
+Consequently the angular construction has overhead at most
+$b(m+1)/2$ times the sum of the pair integrals within the block.
+It uses $\binom{m+2}{2}$ real amplitudes, or at most
+$\lceil\binom{m+2}{2}/2\rceil$ complex amplitudes by pairing real and
+imaginary parts. At $b=2$ it gives $V=e_{12}$ and overhead exactly
+$2\int P/|x_1-x_2|^2$.
+
+\emph{A bound independent of block size.} Let $g$ be a normalized real
+radial function in $H^1_0$ of the unit ball in $\R^3$, extended by zero.
+For $i$ in the block put $d_i=\min_{j\ne i}|x_i-x_j|$,
+$\rho_i=d_i/2$, and form vectors in an auxiliary copy of $L^2(\R^3)$,
+\[
+ b_i(y)=\rho_i^{-3/2}g((y-x_i)/\rho_i),\qquad
+ V(X)=b_1\wedge\cdots\wedge b_b .
+\]
+The exterior product uses the convention that the wedge of orthonormal
+vectors has norm one. Lewin also uses wedges of disjoint translated
+packets in his regularization of a transport plan.\ \cite{Lewin2018Semiclassical}
+The interiors of the supporting balls are disjoint
+because $\rho_i+\rho_j\le|x_i-x_j|$. Thus $V$ is unit and alternating.
+The nearest-neighbor distances are locally Lipschitz and
+$|\nabla_X\rho_i|^2=1/2$ almost everywhere: outside the finitely many
+tie surfaces the closest index is fixed. Translation and dilation of the
+compactly supported $H^1$ function $g$ are differentiable in $L^2$ on
+positive scales, by approximation in $H^1$ with support in a fixed ball.
+This gives the required local Lipschitz property, including across ties.
+
+Write $A_g=\|\nabla g\|_2^2$ and $B_g=\|(3/2+y\cdot\nabla)g\|_2^2$.
+A derivative of $b_i$ is orthogonal to $b_i$ by normalization, and to
+each other $b_j$ by disjoint support. In the wedge differentiation rule,
+terms changing different slots are therefore orthogonal by the determinant
+inner product. Translation and scale derivatives of $g$ are mutually
+orthogonal by radial parity. Consequently
+\[
+ \|\nabla V\|^2=\sum_i\|\nabla_X b_i\|^2
+ =\sum_i\rho_i^{-2}(A_g+B_g|\nabla_X\rho_i|^2)
+ =(4A_g+2B_g)\sum_i d_i^{-2}.
+\]
+Each nearest-neighbor term is bounded by the sum over all its incident
+pairs. Thus $\tfrac12\|\nabla V\|^2\le(4A_g+2B_g)\sum_{i<j}|x_i-x_j|^{-2}$.
+To improve the coefficient choose the radial profile by its reduced
+function $u(r)=\sqrt{4\pi}\,r g(r)$. For normalized
+$u\in H^1_0(0,1)$ integration by parts gives
+$A_g=\int_0^1|u'|^2$ and $B_g=\int_0^1r^2|u'|^2-1/4$
+(first take smooth compactly supported $u$ and then pass in $H^1$).
+Thus the best packet coefficient for this estimate is the lowest
+Dirichlet eigenvalue of $-((4+2r^2)u')'-u/2$ on $(0,1)$.
+For the closed-form bound in \eqref{eq:diag-cb} restrict this quadratic
+form to $\sqrt2\sin(\pi r),\sqrt2\sin(2\pi r)$. Its matrix is
+\[
+ \begin{pmatrix}14\pi^2/3+1/2 & -80/9\\
+                 -80/9 & 56\pi^2/3+1/2\end{pmatrix}.
+\]
+The entries follow by product-to-sum and two integrations by parts in
+$\int_0^1r^2\cos(k\pi r)\dd r$. Its lower eigenvalue is $K$
+(approximately $45.9887$). Taking the corresponding unit eigenvector
+specifies $g$. The auxiliary exterior
+power is separable, so its amplitudes give at most countable rank.
+
+\emph{Use of electron spin.} One block of size $N$ gives the fully polarized
+bound. For $b$ up spins and $N-b$ down spins use the tensor product of the
+two block fields, choosing the cheaper construction in each block. This
+field alternates within each spin group. Its squared gradient is the sum
+of the block costs because the groups have disjoint particle coordinates.
+Lift each component into a physical spinor by the spin-sector isometry in
+Theorem~\ref{th:fx-ensemble}. Summing the squared amplitudes over spin now
+averages $P$ over the choices of the up-spin positions and therefore
+returns $P$ itself, by full permutation symmetry. The isometry preserves
+the kinetic energy. Every labeled pair has the same inverse-square integral
+under $P$, so the fractions of the total contributed by the two blocks
+are $m_b/m_N$ and $m_{N-b}/m_N$. This proves \eqref{eq:diag-cn}.
+A balanced split contains at most half of all pairs in its two blocks,
+which proves the stated uniform bound. When both blocks use the angular
+construction, their product uses at most $d_b d_{N-b}$ real amplitudes,
+where $d_j=\binom{m_j+2}{2}$ (also $d_0=d_1=1$).
+
+\emph{Rank reduction at controlled cost.} Here is a projection argument
+for either block choice, including an infinite-dimensional real auxiliary
+space $\mathcal K$. Let $V$ be the corresponding unit vector before
+the spin-sector isometry. Select $q\ge3$ independent sequences of
+independent standard real Gaussians in a real orthonormal basis of
+$\mathcal K$. Pair each sequence with $V$ and collect the resulting $q$
+scalars into $Y$. On each relatively compact open set $O$ in the
+collision-free region, the partial sums converge in $L^2(\Omega;H^1(O))$
+and their first derivatives converge in $L^2(\Omega;L^2(O))$, where
+$\Omega$ is the Gaussian probability space. Indeed the squared norms
+of their tails are sums of squared coordinates
+of $V$ and $\nabla V$, tending to zero under the integral by Parseval.
+A countable exhaustion yields a jointly measurable $H^1_{\rm loc}$ field
+almost surely. The weak derivatives are the corresponding Gaussian
+pairings with $\partial V$. The sign under each permutation persists
+in these limits. No bounded Gaussian linear operator on $\mathcal K$
+is needed.
+
+At almost every configuration, $Y$ is a standard $q$-dimensional Gaussian,
+and each $\partial Y$ is independent of $Y$, since
+$\langle V,\partial V\rangle=0$. Its covariance is
+$\|\partial V\|^2 I_q$. For $Z=Y/|Y|$ the differentiation formula thus
+gives
+\[
+ \mathbb E\,\|\partial Z\|^2
+ = (q-1)\mathbb E(|Y|^{-2})\,\|\partial V\|^2
+ =\frac{q-1}{q-2}\|\partial V\|^2.
+\]
+The last equality follows by integrating the derivative of
+$r^{q-2}e^{-r^2/2}$ from zero to infinity to relate the Gaussian radial
+moments of orders $q-1$ and $q-3$.
+For the Sobolev justification use $Y/(|Y|^2+t^2)^{1/2}$ and let $t\downarrow0$.
+Almost surely $Y\ne0$ almost everywhere by Fubini. The derivative is
+bounded by $\|\partial Y\|/|Y|$, whose square integrated against $P$
+has finite expectation by independence, Hardy's inequality and the
+preceding bounds on $\nabla V$. On relatively compact sets away from
+collisions the same statement holds with unit weight. The Sobolev chain
+rule, dominated convergence and the product rule (first truncate $s$
+at a constant) give $\nabla(sZ)=Z\nabla s+s\nabla Z$. The collision
+cutoffs above still apply since $|Z|=1$ and $\int P\|\nabla Z\|^2$ is
+finite almost surely. In particular \eqref{eq:diag-overhead} holds for
+$Z$. By integration there exists a deterministic choice whose overhead
+is no larger than its mean. Pairing the resulting $q$ real amplitudes
+as real and imaginary parts gives rank at most $\lceil q/2\rceil$ and
+preserves their diagonal and kinetic sum. With $q=4$ in the fully
+polarized construction, put the first complex amplitude in the all-up
+spin string and the second in the all-down string. Their superposition
+is one normalized antisymmetric spinor, with diagonal and energy sums
+unchanged because the spin strings are orthogonal.
+
+\emph{Finite rank at the constants of \eqref{eq:diag-cn}.}
+The angular coefficient is at most $K$ for blocks of size at most five.
+If all blocks are this small the product construction has at most
+$\binom{12}{2}^2=4356$ real components. Otherwise improve the packet
+bound before projection. Take the normalized linear combination of the
+first three radial sine modes with coefficients $(1,1/16,-1/170)$ and
+call its Rayleigh quotient $K'$. Directly,
+$K'<45.9761$ and $45.9886<K<45.989$. To check the bounds, the third
+diagonal entry is $42\pi^2+1/2$ and the entries $(1,3),(2,3)$ are
+$15/4,-624/25$. Substitution in the quotient and in
+\eqref{eq:diag-cb} with $3.1415926<\pi<3.1415927$ gives these strict
+inequalities.
+
+For the chosen partition let $S=\sum m_b c_b$, summed over its one or
+two blocks, and $M$ be the sum of $m_b$ over blocks with $b\ge6$.
+Then $S\le2KM$: if there is a smaller second block it has fewer pairs
+than the large one. Using the improved packets reduces the numerator
+$S$ by at least $(K-K')M$. Thus projection of the whole tensor field
+with $q=8192$ costs at most the original bound, since
+\[
+ \frac{8191}{8190}\left(1-\frac{K-K'}{2K}\right)<1 .
+\]
+Here the integrated edge terms have equal weight by symmetry of $P$.
+Pairing the real amplitudes gives the asserted complex rank for the
+polarized and the spin-sector constructions alike. More generally the
+lowest radial Dirichlet eigenvalue above may replace $K$ for the
+countable construction or with the stated projection factor at rank
+$\lceil q/2\rceil$.
+
+Every lift has Coulomb energy $U(P)$ by the definition of the diagonal.
+Minimization gives \eqref{eq:diag-sandwich}; the lower bound is also
+Corollary~\ref{cor:fx-bosons}. Both transport problems attain their minima.
+The density product $\prod_{i=1}^N[n(x_i)/N]$
+is a finite-cost trial by Hardy. The square roots of a minimizing sequence
+are bounded in $H^1$ and tight in $L^2$ since the one-body marginal is
+fixed. The compactness argument of Lemma~\ref{lem:compact} gives strong
+$L^2$ and weak $H^1$ convergence on a subsequence. The densities converge
+in $L^1$, preserving symmetry and marginals. Lower semicontinuity of $D$
+and Fatou for both nonnegative multiplication costs give the conclusion.
+
+For the necessary lower bound on the coefficient, use the product Gaussian
+and density $n_s$ from Theorem~\ref{th:fx-gap}. Each pair displacement
+is centered normal with covariance $s^{-2}I_3$. Its inverse-square mean
+is $s^2$ by radial integration, hence $H(P)=m_Ns^2$. The trial has
+$D(P)=3Ns^2/4$ and $U(P)=O(s)$, while oscillator filling gives
+$\FL(n_s)\ge(3N/4+N-2)s^2$. Any proposed upper coefficient must therefore
+satisfy $N-2\le C_Nm_N$ on division by $s^2$ and passage to the limit.
+\end{proof}
+
+\paragraph{Remark on the three-electron coefficient \proved.}
+\label{rem:diag-three-gaussian}
+For $N=3$ any coefficient $c$ valid in the upper bound of
+\eqref{eq:diag-sandwich} satisfies $c\ge251/720$.
+Keep the Gaussian density $n_s$ of Theorem~\ref{th:fx-gap}. As a trial
+diagonal take a centered Gaussian $P_s$ with independent Cartesian axes.
+On each axis the three particle coordinates have covariance matrix
+$\Sigma=((1+a)I_3-a\mathbf1\mathbf1^{\mathsf T})/(2s^2)$,
+where $a=1/12$ and $\mathbf1=(1,1,1)^{\mathsf T}$. This gives a symmetric
+plan with the required marginals. The covariance eigenvalues are
+$(1-2a)/(2s^2)$ once and $(1+a)/(2s^2)$ twice.
+Differentiating the Gaussian square root gives
+\[
+ D(P_s)=\tfrac38\operatorname{tr}(\Sigma^{-1})
+ =\tfrac{3s^2}{4}\left(\frac1{1-2a}+\frac2{1+a}\right)
+ =\tfrac{297}{130}s^2.
+\]
+Each pair displacement has covariance $(1+a)s^{-2}I_3$, so radial
+integration gives $H(P_s)=3s^2/(1+a)=36s^2/13$ and $U(P_s)=O(s)$.
+The oscillator estimate in the proof of Theorem~\ref{th:fx-gap} gives
+$13s^2/4\le\FL(n_s)\le D(P_s)+cH(P_s)+U(P_s)$.
+Divide by $s^2$ and send $s\to\infty$ to get
+$c\ge(13/4-297/130)/(36/13)=251/720$.
+Optimizing $a$ in this Gaussian family (observed in refereeing) gives the
+marginally larger value $(5-\sqrt{13})/4=0.348612\ldots$ at
+$a=(1-3/\sqrt{13})/2$; the optimal coefficient remains open.
+
+\begin{proof}[Sharpness]
+Take any smooth strictly positive permutation-symmetric Gaussian probability
+on all of $(\R^3)^N$. If a polarized pure state $\psi$ realized it,
+$v=\psi/\sqrt P$ would be an alternating $H^1_{\rm loc}$ function
+of modulus one on the full Euclidean space. Such a function admits
+a real $H^1_{\rm loc}$ phase. For completeness, write $v=a+ib$ and
+$j=a\nabla b-b\nabla a$. From $a^2+b^2=1$ one obtains
+$\nabla a=-b j$, $\nabla b=a j$. The distributional curl of $j$ is
+zero: its components are twice the antisymmetric products of the
+derivatives of $a,b$, which vanish by these identities. The distributional
+product computation follows by local mollification, with gradient products
+converging in $L^1_{\rm loc}$. On any concentric ball the mollified
+curl-free field has a smooth primitive by line integration. Subtract its
+mean and use Poincar\'e's inequality to obtain an $H^1$ primitive in the
+limit. Adjust constants on nested balls to obtain a global
+$\nabla\theta=j$. Then $\nabla(ve^{-i\theta})=0$, so $v$ is a constant
+phase times $e^{i\theta}$. For a transposition $\tau$,
+$\theta\circ\tau-\theta$ takes values in $\pi+2\pi\mathbb Z$ almost
+everywhere. Its weak gradient is zero by the Sobolev zero-set identity on
+each of these countably many levels. It is therefore constant, and applying
+$\tau$ twice forces that constant to be zero. This contradicts the odd
+phase and proves the rank assertion.
+
+At $N=2$ the polarized constant $c_2=2$ is also optimal. Choose a positive
+Gaussian proportional to $\exp(-|x_1|^2-|x_2|^2)$. At fixed center and
+relative radius, every polarized ensemble amplitude is odd on the relative
+unit sphere. Its angular Dirichlet integral is at least twice its squared
+norm, by expansion in spherical harmonics (the first odd degree is one).
+In the coordinates $R=(x_1+x_2)/2$, $r=x_1-x_2$, the kinetic integrand is
+$\tfrac14|\nabla_R\psi|^2+|\nabla_r\psi|^2$. Sum the angular bound over
+weighted amplitudes and integrate in $R$ and $|r|$ to obtain $2H(P)$.
+The center and radial derivatives contribute at least $D(P)$ by the
+Hilbert-norm inequality, since $\sqrt P$ has no angular derivative.
+Sobolev slicing on annuli followed by exhaustion justifies the sphere
+estimate. The two-particle angular construction attains the resulting
+lower bound. In the unrestricted spin problem the singlet gives $C_2=0$.
+\end{proof}
+
+\paragraph{Relation to prior constructions.}
+\imp\ \href{https://arxiv.org/pdf/2311.05064v1}{Chen and Lu (Lemmas~2.4--2.5)}
+construct alternating products of projected pair differences.
+\href{https://arxiv.org/html/2402.15167v2}{Ye et al.\ (Lemma~1 and Eq.~(4))}
+normalize a vector of these products.
+\href{https://arxiv.org/html/2503.04263v2}{Dym, Lu and Mizrachi (Thm.~2)}
+give a bi-Lipschitz embedding modulo even permutations with $2N+1$
+alternating coordinates in three dimensions.
+\proved\ These constructions already imply full-diagonal lifts of finite
+kinetic energy. For example, write $Q$ for the alternating coordinates of
+the embedding. A transposition fixes its symmetric coordinates and
+changes the sign of $Q$. The distance between the two even-permutation
+orbits is $\sqrt2\min_{i<j}|x_i-x_j|$ for $N\ge2$. The inverse Lipschitz
+bound thus bounds $|Q|$ below by a positive $N$-dependent multiple of
+this minimum. Since $Q$ is Lipschitz, the squared gradient of $Q/|Q|$
+is bounded by an $N$-dependent multiple of $\sum_{i<j}|x_i-x_j|^{-2}$.
+The cutoff argument for \eqref{eq:diag-overhead} applies to $\sqrt P\,Q/|Q|$.
+Pairing its real components gives at most $N+1$ complex amplitudes.
+Assigning these to orthonormal symmetric spin vectors gives one pure
+spin-$\tfrac12$ lift of the same $P$.
+
+\imp\ Bindini and De Pascale preserve the prescribed full diagonal for
+$N=2,3$ in dimensions three and four when the input vanishes in a
+collision tube.\ \cite[Prop.~3.19]{BindiniDePascale2017}
+For plans supported away from collisions, Lewin's mixed state has the
+original one-body density and the regularized full diagonal $P_\varepsilon$
+at each admissible scale. The joint measure converges to the input as
+$\varepsilon\downarrow0$.\ \cite[Thm.~1 and Eq.~(1.5)]{Lewin2018Semiclassical}
+The bound $H(P)\le2ND(P)$ is a many-particle Hardy inequality of
+\href{https://arxiv.org/pdf/math/0608299}{Hoffmann-Ostenhof et al.\
+(Thm.~2.1 and \S4.1A)}. The normalized Gaussian projection factor
+$(q-1)/(q-2)$ is the derivative at unit inner product of the correlation
+formula of \href{https://theoryofcomputing.org/articles/v010a004/v010a004.pdf}{Bri\"et,
+de Oliveira Filho and Vallentin (Lemma~2.1)}.
+\proved\ For the unsmoothed $P$, Theorem~\ref{th:diag-rep} gives explicit
+inverse-square coefficients bounded independently of $N$, rank at most
+$4096$ at those coefficients, and overhead at most $\tfrac32 c_N H(P)$
+at the optimal universal polarized rank of two for $N\ge2$.

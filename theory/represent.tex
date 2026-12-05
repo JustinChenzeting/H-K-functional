@@ -1,0 +1,21 @@
+Define $I_N=\{n\ge0:\int n=N,\ \sqrt n\in H^1(\R^3)\}$ and $\TW[n]=\frac12\|\nabla\sqrt n\|_2^2$.
+\begin{lemma}[Hoffmann--Ostenhof bound \known]\label{lem:ho}
+If $T[\Gamma]<\infty$, then $n_\Gamma\in I_N\subset X$ and $\TW[n_\Gamma]\le T[\Gamma]$.
+\end{lemma}
+\begin{proof}
+For a function $u\in H^1(\R^m;\mathcal K)$ with values in a separable Hilbert space, $h=\|u(\cdot)\|_{\mathcal K}$ belongs to $H^1$ and $\|\partial_i h\|_2\le\|\partial_i u\|_2$. Indeed norm differences are bounded pointwise by vector differences. The difference quotient of $u$ is bounded in $L^2$ by $\|\partial_i u\|_2$ by the Fourier multiplier $|(e^{it\xi_i}-1)/t|\le|\xi_i|$. Weak compactness on any sequence $t\to0$ and testing against translated smooth test functions identify the scalar weak derivative, with the asserted norm bound. Apply this to the direct sum of the fibers $\sqrt{Np_j}\psi_j(x,\cdot)$ over $j$, the first spin, and the remaining coordinates and spins. Fubini and distributional differentiation give a Hilbert-valued $H^1$ function because $\sum_jNp_j\|\nabla_1\psi_j\|^2=2T[\Gamma]$ by antisymmetry. Its norm is $\sqrt{n_\Gamma}$. Sobolev gives $\|n_\Gamma\|_3\le S\|\nabla\sqrt{n_\Gamma}\|_2^2$. The trace identity gives the mass.
+\end{proof}
+
+\begin{theorem}[Harriman--Lieb construction \known]\label{th:harriman}
+Every $n\in I_N$ is the density of a determinant $\Phi$ with
+\[
+ T[\Phi]\le A_N\TW[n],\qquad A_N=1+\tfrac{4\pi^2}{3}(N^2-1).
+\]
+\end{theorem}
+\begin{proof}
+Let $r=\sqrt{n/N}$, $f(z)=\int_{\R^2}r(z,y)^2\dd y$, and $g(z)=\int_{-\infty}^zf(u)\dd u$. The Hilbert-valued norm estimate of Lemma~\ref{lem:ho} gives $h=\sqrt f\in H^1(\R)$, $\|h\|_2=1$, $\|h'\|_2\le\|\partial_1 r\|_2$. The absolutely continuous representative of $h^2$ has derivative $2hh'\in L^1$ and zero limit at $-\infty$ by integrability. Thus $\|f\|_\infty\le2\|h'\|_2$ and $\int f^3\le4\|\partial_1 r\|_2^2$. In particular $g$ is Lipschitz. For $k_j=j-(N-1)/2$, $j=0,\ldots,N-1$, take spin-up orbitals $\phi_j=r\,e^{2\pi i k_j g(x_1)}$. Their pairwise overlaps are $\int f(z)e^{2\pi i(k_j-k_\ell)g(z)}\dd z=\int_0^1e^{2\pi i(j-\ell)s}\dd s$. To see the equality, compose an antiderivative of the exponential with $g$, integrate its derivative on bounded intervals, and pass to the two limits of $g$. The orbitals are orthonormal, including when $f$ vanishes on intervals.
+
+The Lipschitz multiplier product rule yields
+$\|\nabla\phi_j\|^2=\|\nabla r\|^2+(2\pi k_j)^2\int f^3$; the real and imaginary parts of the factored gradient are orthogonal in the squared modulus. In the normalized antisymmetrized product, expansion in permutations and integration in the other $N-1$ variables kills the cross terms by orthonormality. This gives both $n_\Phi=\sum_j|\phi_j|^2=n$ and $2T[\Phi]=\sum_j\|\nabla\phi_j\|^2$ (the same expansion with a derivative in the distinguished slot). Substitution of $\sum_j k_j^2=N(N^2-1)/12$ gives the bound.
+\end{proof}
+The orbitals use the common cumulative-distribution phase of Harriman (\emph{Phys.\ Rev.\ A} 24 (1981), 680--682) and Lieb (\emph{Int.\ J.\ Quantum Chem.} 24 (1983), 243--277, Thm.~1.2).\ \cite{Harriman1981,Lieb1983}

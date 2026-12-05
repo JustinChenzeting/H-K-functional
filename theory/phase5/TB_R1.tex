@@ -1,0 +1,103 @@
+\section{The exterior field needed to sustain a rare flat chamber}
+\label{sec:tb-r1}
+Use $A_P(r),K_n(r),D_n(r)$ from Lemma~\ref{lem:p5-ta-r0}.
+Write $\mathcal I(P)=\tfrac12\int|\nabla\sqrt P|^2$,
+$J[n]=\int n^{5/3}+T_W[n]$, and
+$D(\mu,\nu)=\iint |x-y|^{-1}\,d\mu(x)\,d\nu(y)$.
+
+\begin{lemma}[Donor mass or a signed spectator field
+\textnormal{[Proved here]}]\label{lem:tb-r1-field}
+Let $0<p<1$, $\lambda>0$, and let $P$ attain $B^\lambda[n]$.
+Suppose $P$ is the symmetrization of $pP_A+(1-p)P_B$, where
+$P_A,P_B$ are labeled laws of finite energy, symmetric in
+their first $k\ge3$ active coordinates. Put $\delta=\min(p,1-p)$ and
+\[
+ \kappa=p\mathcal I(P_A)+(1-p)\mathcal I(P_B)-\mathcal I(P)\ge0 .
+\]
+Convexity gives the sign. For components and distinct label
+assignments on disjoint supports with zero boundary traces, the
+mixing costs $\kappa=0$ if coincident assignments have the same law.
+In independent rows from $P_A,P_B$ let $X,Y$ be their respective
+first coordinates, with laws $\mu_A,\mu_B$. Let $V_A,V_B$ be the
+Coulomb potentials of their respective last $N-k$ coordinates. Put
+\[
+ L_{\rm ext}=\mathbb E[V_A(Y)-V_A(X)+V_B(X)-V_B(Y)] .
+\]
+If $\mu_A$ is supported in $B(z,R)$ and has density at most
+$M R^{-3}$, then either
+\[
+ L_{\rm ext}+\kappa/(\lambda\delta)\ge (k-1)/(4R)
+ \quad\text{or}\quad
+ K_n(r)\ge c_M k\min\{1,kr^3/R^3\}\quad\text{for every }r>0 .
+\]
+The second alternative holds whenever $k=N$ and $\kappa=0$.
+\end{lemma}
+
+\begin{proof}
+Swap $X,Y$ between the two rows. Remove weight
+$\delta$ from each original component, add weight
+$\delta$ of each output-row law, and symmetrize. Every coordinate
+is kept once, so this is an exact-density competitor. The sum of the
+two marginal Fisher energies after the swap is bounded by the joint
+Fisher energy (marginal contraction applied to each coordinate
+block). The latter is unchanged by the permutation and was initially
+the sum by independence. Convexity bounds the competitor's kinetic
+energy by $\mathcal I(P)+\kappa$. All cross-row expectations are
+finite, for example by relative-coordinate Hardy on the product law.
+Let $U^a_A,U^a_B$ denote the mean active--active pair sums. The
+deleted active interactions have mean $2(U^a_A+U^a_B)/k$. The new
+ones have mean $2(k-1)D(\mu_A,\mu_B)$ by independence between rows.
+All other changes sum to $L_{\rm ext}$. Thus exact minimality implies
+\[
+ 2(k-1)D(\mu_A,\mu_B)+L_{\rm ext}+\kappa/(\lambda\delta)
+ \ge 2(U^a_A+U^a_B)/k\ge(k-1)/(2R).
+\]
+The last step uses the diameter bound for the active $A$ pairs.
+If the first alternative fails, $D(\mu_A,\mu_B)\ge1/(8R)$.
+The potential of $\mu_A$ is at most $(2\pi M+1)/R$ everywhere
+(split the integral at distance $R$) and at most $1/(16R)$ outside
+$B(z,17R)$. Hence $\mu_B(B(z,17R))\ge1/[16(2\pi M+1)]$.
+The total one-body mass $m$ of that ball is at least $c_M k$ for
+every mixing weight. Writing $v_r=4\pi r^3/3$, the function
+$s\min(1,v_rs)$ dominates the convex function $v_rs^2/(1+v_rs)$.
+Jensen in the ball of volume $V$ gives $K_n(r)\ge v_rm^2/(V+v_rm)$,
+which yields the stated lower bound. When $k=N$ the exterior is empty.
+\end{proof}
+
+\paragraph{An explicit attempted counterfamily \textnormal{[Proved here]}.}
+Take $N=k$, $R=1$, $p=1/k$. Fix a nonnegative normalized smooth
+orbital on the unit ball, constant and positive on its inner half.
+Let $g_s$ be its squared modulus scaled to radius $s$. Use disjoint
+translates: $\mu_A=g_1$ centered at the origin, and
+$\mu_B=(1-k^{-2})g_k+k^{-2}g_{k^{-5/6}}$ with centers $3k e_1$ and
+$6k e_1$, respectively. Set
+$P=p\mu_A^{\otimes k}+(1-p)\mu_B^{\otimes k}$. Its density is
+$n=pk\mu_A+(1-p)k\mu_B$. At $r=k^{-1/3}$ one has
+\[
+ A_P(r)\ge c,\qquad K_n(r)+D_n(r)\le C/k,\qquad S_2(P)\le C J[n]
+ \qquad (k\text{ sufficiently large}).
+\]
+Indeed, on branch $A$ a tag in the inner quarter ball has each other
+tag within $r$ with probability $c_0/k$; the binomial probability
+of at least two such neighbors is bounded below. Multiply by $pk=1$.
+For $K_n$, use $v_r\int n^2$ on the first two bumps, of sizes
+$O(k^{-1})$ and $O(k^{-2})$, and the entire $O(k^{-1})$ mass on the
+third. For $D_n$, the square root is the sum of the three amplitudes
+with their mass factors. On each of the first two use
+$\|(1-e^{r^2\Delta})f\|_2\le r^2\|\Delta f\|_2$, giving squared
+bounds $O(r^4)$ and $O(kr^4/k^4)$. Use $L^2$ contraction of
+$1-e^{r^2\Delta}$ on the third, and the squared triangle inequality.
+The product bound \eqref{eq:extensive-maximal} applied branch by branch
+gives $S_2(P)\le C[p k^{5/3}+ k^{5/3}/k^2+
+(k^{-1})^{5/3}(k^{-5/6})^{-2}]=O(k^{2/3})$.
+The third bump contributes at least $c k^{-1}(k^{-5/6})^{-2}$
+to $T_W[n]$. Its sole purpose is to keep the integrated ratio bounded.
+
+Disjoint branches and product amplitudes give
+$\mathcal I(P)=T_W[n]$ with the convention $T_W[n]=
+\tfrac12\int|\nabla\sqrt n|^2$. Thus this is one exact zero-coupling
+minimum, while the independent law of the same density is another
+and satisfies TA's estimate. At every positive coupling the displayed
+$K_n(r)=O(k^{-1})$ contradicts the necessary second alternative of
+Lemma~\ref{lem:tb-r1-field} for $k=N$. The rare branch cannot belong
+to an exact minimum of the proposed form there.

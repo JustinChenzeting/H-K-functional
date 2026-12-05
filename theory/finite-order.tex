@@ -1,0 +1,39 @@
+\subsection*{Every fixed finite order}
+The distinction between charges below and above one in a small region gives an obstruction at arbitrarily high order. A jet in the statement below can include the density itself.
+\begin{theorem}[Finite-point obstruction \proved]\label{th:finiteorder}
+Fix integers $m\ge1$ and $r\ge0$. No functional of the form
+\[
+ c_0+\sum_{\ell=1}^m\int_{(\R^3)^\ell}
+ h_\ell(x_1,\ldots,x_\ell,j^r_{x_1}n,\ldots,j^r_{x_\ell}n)
+ \dd x_1\cdots\dd x_\ell
+\]
+agrees with either $\FL$ or $\FLL$ on $I_2$. The kernels may depend arbitrarily on all indicated arguments, subject to measurability and finiteness of the integrals at the smooth test densities below. The conclusion also holds for sums or limits of functionals of uniformly bounded point order when they converge pointwise on the tests.
+\end{theorem}
+\begin{proof}
+Set $k=m+1\ge2$, $q=2/(2k-1)$, $c=2-kq$, $a=1/10$. Each of $k$ independent bits places a blob of charge $q$ either at its own near center $j$ or at its own remote center $k+jD$ on the first axis, $1\le j\le k$. A fixed spectator of charge $c$ has center $k+(k+1)D$. Choose $D>2$ for now. The $2k+1$ candidate balls are pairwise disjoint. Let $A$ be the set of labels placed near and $n_A$ the resulting density. Write
+\[
+ \Delta H=\sum_{A\subseteq\{1,\ldots,k\}}(-1)^{k-|A|}H[n_A].
+\]
+For each $\ell$-tuple the integrand of order $\ell\le m$ sees at most $\ell$ changing labels, because any point belongs to at most one candidate ball. Summation over any missing bit gives zero. Integration, finite addition, or passage to a pointwise limit on this finite family preserves zero mixed difference. Also $\TW[n_A]$ is constant.
+
+When every bit is near, the mean electron count in the near cluster is $kq>1$. For an integer-valued count $Z\in\{0,1,2\}$ we have $\mathbb E Z\le1+\Pr(Z=2)$. Thus the expected Coulomb interaction, for every state realizing this density, is at least
+\[
+ B=\frac{kq-1}{k-1+2a}>0 .
+\]
+The numerator bounds below the probability that both particles lie near, and their distance on that event is at most the cluster diameter $k-1+2a$.
+
+Suppose now $A$ is a proper subset. Make each occupied remote site and the spectator its own group, and make the entire near cluster one further group if nonempty. The respective group charges $h_i$ satisfy $0<h_i\le1$ and $\sum h_i=2$: the near charge is at most $(k-1)q<1$. For each group with density $n_i$ take $u_i=\sqrt{n_i/h_i}$, a normalized smooth orbital because on disjoint blobs the square root is a sum of nonnegative bumps. Distinct groups have support distance at least $D-2a$.
+
+Partition $[0,2)$ into successive half-open intervals of lengths $h_i$. Draw $z$ uniformly on $[0,1)$ and read the groups containing $z,z+1$. These are distinct because no interval has length exceeding one. The unordered pair probabilities $p_{ij}$, $i<j$, satisfy $\sum p_{ij}=1$ and $\sum_{j\ne i}p_{\min(i,j),\max(i,j)}=h_i$: the expected group count is the sum of the lengths of its intersections with the two half intervals. Form the single pure state
+\[
+ \Psi_A=\sum_{i<j}\sqrt{p_{ij}}\,S(u_i,u_j).
+\]
+Distinct unordered pairs occupy disjoint configuration rectangles and their exchanged copies, at positive separation. All norm, density, kinetic and Coulomb cross terms therefore vanish. The density is $\sum_i h_i u_i^2=n_A$. Its kinetic energy is $\frac12\sum_i h_i\|\nabla u_i\|^2=\TW[n_A]$, and every occupied pair has separation at least $D-2a$. Hence $0\le F[n_A]-\TW[n_A]\le1/(D-2a)$ for either search.
+
+The exceptional all-near corner has positive sign. All other corrections lie in the last interval. Consequently
+\[
+ \Delta F\ \ge\ B-\frac{2^k-1}{D-2a}.
+\]
+Choose $D>2+(2^k-1)/B$. The strict positivity contradicts the cancellation proved for every candidate. In fact $2^k\max_A|F[n_A]-G[n_A]|\ge B-(2^k-1)/(D-2a)$ on these very same densities. This choice may grow with $m$; each fixed $m$ already gives a finite family of densities in the original domain.
+\end{proof}
+The conclusion concerns bounded point order in the density arguments. It allows position dependence, nonlinear dependence on the jets, and arbitrary distances between the integration variables. An unrestricted density-dependent orbital, global scalar parameter, or infinite expansion of unbounded point order lies outside these hypotheses. For context, Lieb (1983), \S5C, studies separated fractional lumps, and Savin, \emph{Chem.\ Phys.} 356 (2009), 91--97, studies additivity on disjoint fragments. We make no priority assertion.\ \cite{Lieb1983,Savin2009}

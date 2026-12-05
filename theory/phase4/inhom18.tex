@@ -1,0 +1,308 @@
+\section{The Fisher cost of replicating a conditional interior}
+\label{sec:t4c-conditional}
+This section shows that the common-exterior comparison of Lemma~\ref{lem:t4b-common} can have a
+Fisher cost growing like $\sqrt\lambda$, even for a fixed density with zero exchange gap.
+
+\begin{theorem}[A fixed density with conditional Fisher cost of order
+$\sqrt\lambda$ \textnormal{[Proved here]}]\label{th:t4c-lock}
+There is a fixed smooth compactly supported density $n$ of mass three
+with smooth square root and three separated unit-mass fragments.
+Use the first two fragments as the interior and the third as the
+exterior. Every exact bosonic minimizer at $\lambda>0$ has one
+particle in each fragment. Label by fragment and write its density as
+$P_\lambda(x_1,x_2,z)=\rho(z)p_z(x_1,x_2)$.
+The exterior density $\rho$ is fixed. The term in
+Lemma~\ref{lem:t4b-common} satisfies
+\begin{equation}\label{eq:t4c-fisher}
+ J_z=\tfrac12\int\rho|\nabla_z\sqrt{p_z}|^2
+                 \,dx_1\,dx_2\,dz\asymp\sqrt\lambda
+                 \qquad (\lambda\to\infty).
+\end{equation}
+This also holds as a lower bound after averaging over the exterior
+for most choices of the interior data. Let $X=(x_1,x_2)$,
+$\mu_\lambda$ be its law and
+\[
+ j_\lambda(X)=\tfrac18\,\mathbb E\big[
+       |\nabla_z\log p_z(X)|^2\mid X\big] .
+\]
+For each $0<\eta<1$ and all sufficiently large $\lambda$ there is a
+set of $\mu_\lambda$-mass at least $1-\eta$ on which
+$j_\lambda(X)\ge c_\eta\sqrt\lambda$.
+
+Draw a second interior $X'$ independently at the same $z$, repartition
+the four interior points uniformly into two groups of size two, and
+take a uniformly chosen output group with $z$. Its law $Q_\lambda$,
+after symmetrization, has density $n$ and satisfies
+\begin{equation}\label{eq:t4c-shuffle}
+ U(Q_\lambda)-U(P_\lambda)\asymp\lambda^{1/4},\qquad
+ \mathbb E_{Q_\lambda}\sum_i d_i^{-2}\asymp\sqrt\lambda .
+\end{equation}
+The input nearest moment is bounded uniformly by fragment separation.
+The lower bounds for the new interior pair energy and nearest moment
+also hold conditionally on $X$ on a set of $\mu_\lambda$-mass
+at least $1-\eta$, with constants depending on $\eta$.
+\end{theorem}
+
+\begin{proof}
+\emph{A Coulomb cost with a prescribed graph of minimizing triples.}
+Choose centers $c_1=-e_1,c_2=0,c_3=e_1$ and disjoint closed balls
+of a common radius $a$ about them, small enough for
+Theorem~\ref{th:t3-fragments}. Throughout
+their product the three-particle Coulomb cost
+\[
+ W(x_1,x_2,z)=w(x_1-x_2)+w(x_1-z)+w(x_2-z),
+ \qquad w(v)=|v|^{-1},
+\]
+has bounded derivatives. Put $c=(c_1,c_2,c_3)$ and, for $i=1,2$,
+\[
+ u_i(v)=\nabla_i W(c)\cdot(v-c_i)-\tfrac {K_i}2|v-c_i|^2,\qquad
+ H(x,z)=W(x_1,x_2,z)-u_1(x_1)-u_2(x_2).
+\]
+Take $K_2=M$ sufficiently large and fixed, and $K_1=K\ge M$.
+The freedom in $K$ will also give a lower bound on the actual
+kinetic increment in Proposition~\ref{prop:t4c-net}.
+The function $H$ is strongly convex in $x=(x_1,x_2)$.
+Its minimizer at $z=c_3$ is $(c_1,c_2)$. On a smaller ball about
+$c_3$ its smooth interior minimizer $T(z)$ solves
+\[
+ T_i(z)=c_i-K_i^{-1}[\nabla_iW(T(z),z)-\nabla_iW(c)] .
+\]
+The implicit function theorem applied at $K_1^{-1}=K_2^{-1}=0$
+gives smooth dependence on both parameters and $z$ in a fixed
+neighborhood. Differentiation shows that $K_i D_zT_i$ is uniformly
+close to $-W_{iz}(c)$ when both inverse parameters and $|z-c_3|$
+are small. The limiting blocks are invertible since the Hessian of
+$1/|v|$ has eigenvalues $2/|v|^3,-1/|v|^3,-1/|v|^3$.
+Fix $M$ and the smaller exterior ball accordingly. Integrating the
+derivatives along segments shows that $K_i|T_i(z)-T_i(z')|$ lies
+between fixed positive multiples of $|z-z'|$. These constants are
+independent of $K$. Set $u_3(z)=H(T(z),z)$. Taylor's formula and
+the bounded Hessian of $W$ on the convex interior product give
+\begin{equation}\label{eq:t4c-quadratic}
+ c_0\sum_{i=1}^2K_i|x_i-T_i(z)|^2\le
+ \Phi(x,z):= W(x_1,x_2,z)-u_1(x_1)-u_2(x_2)-u_3(z)
+ \le C_0\sum_{i=1}^2K_i|x_i-T_i(z)|^2 .
+\end{equation}
+Here and below $c_0,C_0,c,C$ may depend on $M$ and the fixed
+geometry, independently of $K$ unless indicated.
+
+Choose a probability density $\rho$ with nonnegative smooth square
+root compactly supported in the smaller exterior ball. Set
+$n_i=(T_i)_\#\rho$ for $i=1,2$ and $n=n_1+n_2+\rho$.
+Both pushforwards have smooth compactly supported square roots by
+the diffeomorphisms on a neighborhood of the support.
+The separated-fragment theorem gives the stated occupancy for
+\emph{every} exact minimizer. Sorting by fragment costs zero Fisher
+energy since the permutation sectors have separated supports. Write
+$U_*=\int u_1n_1+\int u_2n_2+\int u_3\rho$. For every law with
+these labeled marginals, $U-U_*=\mathbb E\Phi$. The graph law
+$(T_1(z),T_2(z),z)$ attains $U_*$ among such laws.
+
+\emph{A finite-Fisher comparison at the same density.}
+Choose a smooth square partition $\sum_j\chi_j^2=1$ with
+support diameters at most $Ch$ and $\sum_j|\nabla\chi_j|^2\le Ch^{-2}$,
+by normalizing overlapping translates of a bump on the mesh $h\mathbb Z^3$.
+Start on the graph. For each of the three positions $v$ of marginal
+$f$, select a label with probabilities $\chi_j(v)^2$ and independently
+redraw from $f_j=f\chi_j^2/m_j$, $m_j=\int f\chi_j^2$, for $m_j>0$.
+Each marginal is preserved, each position moves at most $Ch$, and
+the draws are independent given the three labels. By the
+square-partition identity $\sum_jm_jT_W[f_j]\le T_W[f]+Ch^{-2}$.
+Convexity then bounds the joint trial kinetic energy by
+$T_W[n]+Ch^{-2}$. The Lipschitz estimates and \eqref{eq:t4c-quadratic}
+bound its mean $\Phi$ by $CKh^2$. Take $h=(K\lambda)^{-1/4}$ and
+compare with a minimizer after symmetrization. For all sufficiently
+large $\lambda$ depending on $K$, this yields
+\begin{equation}\label{eq:t4c-width}
+ D(P_\lambda)+c_0\lambda\sum_{i=1}^2K_i s_i^2\le C\sqrt{K\lambda},
+ \qquad s_i^2=\mathbb E|x_i-T_i(z)|^2 .
+\end{equation}
+The fixed $T_W[n]$ for the chosen $K$ is absorbed by increasing
+the threshold on $\lambda$. In particular
+$s_1\le C K^{-1/4}\lambda^{-1/4}$ and
+$s_2\le CK^{1/4}\lambda^{-1/4}$. In the remainder of this theorem's
+proof the constants in fixed-density conclusions may depend on $K$.
+
+\emph{Exterior information at fixed interior data.}
+Let $S$ be the inverse of $T_1$ on its image. Bi-Lipschitz continuity
+and \eqref{eq:t4c-width} imply
+$\mathbb E|z-S(x_1)|^2\le C\lambda^{-1/2}$.
+Write $r_X$ for the conditional exterior density given $X$.
+For almost every $X$ it has square root in $H^1$ by slicing.
+Integration by parts against $z-S(x_1)$ and Cauchy--Schwarz give
+\begin{equation}\label{eq:t4c-uncert}
+ T_W[r_X]\,\mathbb E[|z-S(x_1)|^2\mid X]\ge 9/8.
+\end{equation}
+The identity behind this bound is
+$\int(z-S(x_1))\cdot\nabla_z r_X=-3$, with $X$ fixed.
+By Markov's inequality, outside a set of $\mu_\lambda$-mass at
+most $\eta/3$ the conditional second moment is at most
+$C_\eta\lambda^{-1/2}$. Also
+$\mathbb E|\nabla\log\rho(z)|^2=8T_W[\rho]$ is fixed, so its
+conditional expectation given $X$ is at most $C_\eta$ outside a
+second set of mass at most $\eta/3$. In the $L^2(r_X)$ score norm use
+\[
+ \nabla_z\log p_z(X)=\nabla_z\log r_X(z)-\nabla\log\rho(z).
+\]
+Together with \eqref{eq:t4c-uncert}, the triangle inequality gives
+$j_\lambda(X)\ge c_\eta\sqrt\lambda$ on the remaining set for
+large $\lambda$. The score identities are on positive-density sets,
+with squared norms understood by square-root differentiation.
+The exterior part of the joint kinetic energy is
+$T_W[\rho]+J_z$ by conditional normalization, so
+$J_z\le D(P_\lambda)\le C\sqrt\lambda$. Integrating the lower
+bound for $j_\lambda$ proves \eqref{eq:t4c-fisher}.
+
+\emph{What the conditional donor supplies.}
+Since $X,X'$ have the same law at each $z$, \eqref{eq:t4c-width}
+gives $\mathbb E|x'_1-x_1|^2\le C\lambda^{-1/2}$.
+Consequently $\mathbb E[|x'_1-x_1|^2\mid X]\le
+C_\eta\lambda^{-1/2}$ outside a third exceptional set of mass
+at most $\eta/3$. This conditioning averages over the exterior at
+the prescribed $X$. With probability $1/6$ the chosen output group
+contains precisely $x_1,x'_1$. Jensen's inequality for their
+squared distance yields a conditional expected interior pair energy
+of at least $c_\eta\lambda^{1/4}$ and a conditional nearest moment
+of at least $c_\eta\sqrt\lambda$ on the remaining set.
+The original interior pair energy is bounded by separation on every
+row. The common exterior cancels from the mean interaction difference,
+as in Lemma~\ref{lem:t4b-common}.
+The same lemma's kinetic comparison with a constant gate gives
+$D(Q_\lambda)\le D(P_\lambda)+J_z\le C\sqrt\lambda$.
+The three-dimensional Hardy inequality in a pair coordinate
+\textnormal{[Imported]} bounds the sum of the three inverse-square
+pair expectations by $C D(Q_\lambda)$, which also bounds the nearest
+moment up to a factor of two. Cauchy--Schwarz then gives the matching
+$O(\lambda^{1/4})$ upper bound on $U(Q_\lambda)$.
+This proves \eqref{eq:t4c-shuffle}.
+\end{proof}
+
+\begin{proposition}[Actual kinetic cost with fragment occupancies preserved
+\textnormal{[Proved here]}]\label{prop:t4c-net}
+Fix $K$ sufficiently large in the preceding construction. Keep
+$x_1$ as the common exterior and use the other two fragments as
+the interior. Exchange just the $z$ coordinates of two conditional
+replicas. The resulting exact-density trial $Q^{(1)}$ still has
+one particle per fragment and satisfies
+\[
+                D(Q^{(1)})-D(P_\lambda)\asymp\sqrt\lambda .
+\]
+Uniformly repartitioning this same interior also raises its actual
+total kinetic energy by order $\sqrt\lambda$.
+\end{proposition}
+
+\begin{proof}
+Use $P=P_\lambda$ and denote its labeled two-coordinate marginals
+by $P_{ij}$, with label $3$ for $z$. Write $D_i$ for kinetic energy
+in coordinate $i$. We keep constants independent of large $K$ and
+allow the threshold on $\lambda$ to depend on $K$.
+
+\emph{Upper bounds for the two less costly derivatives.}
+Redraw only coordinate $i=2$ or $3$ of $P$ using the square
+partition above with mesh $t$. Its new partial energy is bounded
+by $T_W[n_i]+Ct^{-2}$, where $n_3=\rho$. The other partial
+energies cannot increase: the label depends only on the erased
+coordinate, and projecting each labeled branch contracts Fisher
+energy in the retained coordinates.
+For either redraw $|\nabla_i\Phi|\le
+C(|x_1-T_1(z)|+|x_2-T_2(z)|)$ and $|\nabla^2_{ii}\Phi|\le C$.
+For $i=2$ use $K_2=M$ and $\nabla_2\Phi(T(z),z)=0$.
+For $i=3$ use $\nabla u_3=W_z(T(z),z)$ and the uniform derivative
+bounds for $T$. Since all marginals are unchanged, the increase
+in mean $W$ is at most $C[t(s_1+s_2)+t^2]$ by Taylor's formula
+for $\Phi$. Exact minimality gives
+\[
+ D_i(P)\le T_W[n_i]+Ct^{-2}+C\lambda[t(s_1+s_2)+t^2].
+\]
+With $t=K^{-1/12}\lambda^{-1/4}$ and \eqref{eq:t4c-width},
+\begin{equation}\label{eq:t4c-less}
+                 D_2(P)+D_3(P)\le C K^{1/6}\sqrt\lambda .
+\end{equation}
+The fixed marginal energies are absorbed at large $\lambda$.
+
+\emph{A bound on the kinetic energy lost by deleting $x_2$.}
+First keep $z$ as exterior and exchange only $x_2$ between the
+two conditional replicas. The output density is
+$Q^{(3)}=P_{13}P_{23}/\rho$ on its support. Its $x_1$ energy is
+$D_1(P_{13})$, its $x_2$ energy is at most $D_2(P)$, and its
+$z$ energy is $D_3(P_{13})+D_3(P_{23})-T_W[\rho]\le2D_3(P)$.
+These identities follow by differentiating conditional products:
+the conditional scores have mean zero at each shared coordinate.
+For a shared marginal $f$ the product rule can first be applied
+locally where $f>0$. To extend by zero, cut off the amplitude by
+$\min(1,\sqrt f/\varepsilon)$. The extra squared-gradient integral
+is at most $\int_{0<\sqrt f<\varepsilon}|\nabla\sqrt f|^2\to0$
+because the common marginal is $f$.
+Only the $x_1,x_2$ interaction changes. At fixed $z$ subtract from
+$w(x_1-x_2)$ its two single-coordinate terms evaluated at $T(z)$
+and add back $w(T_1-T_2)$. Those terms cancel between the two laws.
+The remaining double difference has absolute value at most
+$C|x_1-T_1||x_2-T_2|$ by the bounded mixed Hessian. Both laws have
+the same $(x_i,z)$ marginals, so the absolute interaction increment
+is at most $C s_1s_2$. Comparison at the exact minimum now gives
+\begin{equation}\label{eq:t4c-lost}
+ 0\le D_1(P)-D_1(P_{13})\le D_3(P)+C\lambda s_1s_2
+                         \le C K^{1/6}\sqrt\lambda .
+\end{equation}
+
+\emph{Changing the common exterior.}
+The map $T_1\circ T_2^{-1}$ has Lipschitz constant at most $C/K$.
+It predicts $x_1$ from $x_2$ with root mean square error at most
+$s_1+(C/K)s_2\le CK^{-1/4}\lambda^{-1/4}$.
+The integration by parts of \eqref{eq:t4c-uncert}, now in $x_1$
+under $P_{12}$, gives $D_1(P_{12})\ge c\sqrt{K\lambda}$.
+With $x_1$ shared, the proposed output is exactly
+$Q^{(1)}=P_{12}P_{13}/n_1$. Its total kinetic energy equals
+$D(P_{12})+D(P_{13})-T_W[n_1]$. Subtracting $D(P)$ and retaining
+the two partial energies in $x_1$ therefore gives
+\[
+ D(Q^{(1)})-D(P)\ge c\sqrt{K\lambda}
+       -[D_1(P)-D_1(P_{13})]-D_2(P)-D_3(P)-T_W[n_1].
+\]
+By \eqref{eq:t4c-less} and \eqref{eq:t4c-lost} the three partial
+energy losses sum to at most $C K^{1/6}\sqrt\lambda$.
+Choose $K$ once so $CK^{1/6}<c\sqrt K/2$, then take $\lambda$
+large enough to absorb the fixed $T_W[n_1]$. This proves the
+positive lower bound on the actual net kinetic increment.
+The matching upper bound follows from
+$D(Q^{(1)})\le 2D(P)\le C\sqrt{K\lambda}$ for this fixed $K$.
+
+For the uniform repartition let $Q_{\rm unif}$ be the chosen
+output row. It receives one point from each of fragments $2,3$ with
+probability $2/3$, and a double occupancy in either specified one
+with probability $1/6$. These three sectors have separated supports.
+In the mixed sector the $(x_1,z)$ marginal is $P_{13}$.
+In the sector doubling fragment $i$ the two points are independent
+given $x_1$, so the exterior partial energy equals
+$2D_1(P_{1i})-T_W[n_1]$. Averaging gives
+\[
+ D_1(Q_{\rm unif})\ge D_1(P_{13})
+                     +\tfrac13[D_1(P_{12})-T_W[n_1]] .
+\]
+The same subtraction using \eqref{eq:t4c-less} and
+\eqref{eq:t4c-lost} proves the lower bound after enlarging the fixed
+$K$ if necessary. The common-exterior kinetic comparison gives
+$D(Q_{\rm unif})\le2D(P)$.
+
+The typical-data and collision conclusions of
+Theorem~\ref{th:t4c-lock} also apply with $x_1$ as exterior.
+Indeed $T_1(z)$ predicts $x_1$ with mean square error $s_1^2$,
+and $T_1^{-1}(x_1)$ predicts $z$ with mean square error at most
+$CK^2s_1^2$. For fixed $K$ these are $O_K(\lambda^{-1/2})$.
+Use the first estimate for the exterior score conditioned on
+$(x_2,z)$, and the second for the two donor copies of $z$.
+\end{proof}
+
+\paragraph{Scope.}
+\textnormal{[Proved here]} The positive term $J_z$ in the
+common-exterior comparison exceeds any constant times $I+T_W[n]$
+on this single fixed two-fragment interior as $\lambda\to\infty$.
+Summing such positive costs over a cover cannot yield the proposed
+budget on covers containing this cluster. Proposition~\ref{prop:t4c-net}
+shows that charging the exact net kinetic increment can have the
+same loss with all three fragment counts preserved. The exact input already
+has separated particles and its exchange gap is zero by
+Theorem~\ref{th:t3-fragments}.
+\textnormal{[Conjecture]} The sharp bound for general $n$ remains
+open. A comparison gated on true contacts, or one that pays the kinetic
+increment from a Coulomb saving, requires a separate estimate.

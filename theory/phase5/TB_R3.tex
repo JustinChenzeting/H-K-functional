@@ -1,0 +1,189 @@
+\section{Transferring half a chamber into a correlated remote cloud}
+\label{sec:tb-r3}
+The count-preserving product comparison keeps the law of the count
+and both conditional block marginals. If the blocks are independent
+given that count, the comparison is an identity, even if the
+exterior law changes completely with the count and has large negative
+indirect energy. To test this adversary we change the counts.
+
+\begin{lemma}[Remote-cloud test \textnormal{[Proved here]}]
+\label{lem:tb-r3-remote}
+Use the two finite-Fisher branches of Lemma~\ref{lem:tb-r1-field}
+with $0<p\le1/2$, $\lambda>0$, exact minimizing mixture at $n$,
+$I=\int n^{5/3}$, and total labeled splitting cost $\kappa$.
+Branch $A$ has exactly $k\ge3$ particles in $B(0,R)$ and the other
+$N-k$ outside $B(0,d)$; all $N$ particles in branch $B$ are outside
+$B(0,d)$, $d\ge2R$. The subscripts refer to branches, not spatial
+antisymmetry. Label the groups, symmetrically within each; all
+correlations within and between groups are allowed. Write
+$s=\kappa/(\lambda p)$. At least one of
+\[
+ I\ge c\,p k^{5/3}/R^2,\qquad s\ge c\, k^2/R
+\tag{1}
+\]
+holds under either of the following conditions:
+\begin{enumerate}
+\item $N\le p^{-16/3}k^{7/3}$, with an absolute $c$;
+\item a fixed fraction $\beta>0$ of the donor marginal in branch
+$B$ lies in $B(0,Ad)$ for fixed $A>1$. Here $c$ may depend on
+$\beta,A$, but there is no bound on $N$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Denote the two remote number densities by $\nu_A,\nu_B$ of masses
+$N-k,N$, the normalized core density by $\mu$, and put $b=\nu_B/N$,
+$\sigma=k\mu+\nu_A-\nu_B$, $E=D(\sigma,\sigma)$,
+$u=N^{-5/6}\sqrt I$. Since $\nu_B\le2n$, splitting its potential at
+distance $\ell$ bounds it by $C I^{3/5}\ell^{1/5}+N/\ell$.
+Taking $\ell=1/u$ gives $\||\cdot|^{-1}*b\|_\infty\le Cu$.
+The full-row comparison in Lemma~\ref{lem:tb-r2-collective} gives
+\[
+ E\le C(p^{-5/6}\sqrt{NI}+s).
+\tag{2}
+\]
+
+From independent $A,B$ rows swap $h=\lfloor k/2\rfloor$ uniformly
+selected core particles for $h$ uniformly selected particles in $B$.
+The operation is position-independent on the resolved labels. As in
+Lemma~\ref{lem:tb-r1-field}, its expected interaction change for
+both rows is at least $-s$: the competitor includes weight $p$ of
+each output and has kinetic increase at most $\kappa$.
+All changes below are divided by $h$. Dividing the core loses at
+least $(k-h)/(2R)$ from pairs now in different rows.
+For remote--remote pairs the change is exactly
+\[
+ D(b,\nu_A)-(N-h)\frac{2U_B}{N(N-1)} .
+\]
+Apply Lieb--Oxford to $B$ alone
+\textnormal{[Imported, as in Theorem~\ref{th:extensive-weak}]}.
+The change is at most
+$D(b,\sigma)+C h u+C\sqrt{I/N}$:
+indeed the leftover self coefficient of $D(b,b)$ is
+$N(h-1)/(N-1)$, the term $-kD(b,\mu)$ is nonpositive, and
+$N^{-1}\int\nu_B^{4/3}\le C\sqrt{I/N}$.
+Also $D(b,\sigma)\le C\sqrt{uE}$ by Coulomb Cauchy--Schwarz.
+In particular the indirect energy due to the untouched $A$ cloud
+does not appear in this transfer calculation.
+
+Let $C_A$ be the actual mean core--remote interaction in branch $A$.
+The change from mixed pairs per transferred particle is exactly
+\[
+ D(\mu,\nu_B)-C_A/k+(k-2h)D(\mu,b).
+\]
+The last term is at most $Cu$. No independence within $A$ was used:
+for any placement of its core, $C_A/k\ge\int\nu_A(y)/(|y|+R)\,dy$.
+Similarly $D(\mu,\nu_B)\le\int\nu_B(y)/(|y|-R)\,dy$.
+For $L\ge2R$ set $f_L(y)=(\max\{|y|,L\}+R)^{-1}$. It is a lower
+bound for the former kernel, is constant throughout the core, and
+$\|\nabla f_L\|_2^2\le C/L$. Thus
+\[
+ D(\mu,\nu_B)-C_A/k\le C\sqrt{E/L}+k/L+H_L,
+ \qquad
+ H_L=\int\nu_B(y)\big[(|y|-R)^{-1}-f_L(y)\big]\,dy .
+\]
+Here $\int f_L(\nu_B-\nu_A)=-\int f_L\sigma+k/(L+R)$;
+the Coulomb dual gradient bound follows as in (2) of
+Section~\ref{sec:tb-r2}, by approximation in homogeneous $H^1$.
+For $2R\le |y|<L$ the integrand kernel in $H_L$ is at most $2/|y|$;
+for $|y|\ge L$ it is at most $C R/|y|^2$. H\"older therefore gives
+$H_L\le C I^{3/5} L^{1/5}$. When $L=d$ the first piece is absent
+and $H_d\le C R I^{3/5}d^{-4/5}$.
+Combining all three types of pairs proves
+\[
+ \frac{k-h}{2R}\le
+ C\big(\sqrt{uE}+\sqrt{E/L}+ku+\sqrt{I/N}+H_L\big)+k/L+s/h .
+\tag{3}
+\]
+
+Suppose $I<\epsilon p k^{5/3}/R^2$ and $s<\epsilon k^2/R$.
+Then $Ru\le\sqrt\epsilon$, and
+$\sqrt{uE}\le C(p^{-5/12}N^{-1/6}\sqrt I+\sqrt{us})
+=O(\sqrt\epsilon+\epsilon^{3/4})\,k/R$, since $N\ge k$.
+The terms $ku,\sqrt{I/N},s/h$ are also $O(\sqrt\epsilon)\,k/R$.
+In case 1 take $L=64Rp^{-3}$. Then $k/L\le k/(64R)$ and
+$H_L\le C\epsilon^{3/5} k/R$. The part of $\sqrt{E/L}$ from the
+first term of (2), divided by $k/R$, is bounded by
+$C\epsilon^{1/4}p^{4/3}N^{1/4}k^{-7/12}\le C\epsilon^{1/4}$.
+The remaining part is $O(\sqrt\epsilon)\,k/R$.
+In case 2, $\int_{B(0,Ad)}n\ge\beta N/2$ implies
+$d^{-1}\le C_{\beta,A}u$ by H\"older. Take $L=d$.
+Then $\sqrt{E/d}\le C_{\beta,A}\sqrt{Eu}$ and
+$H_d\le C_{\beta,A}R I N^{-2/3}\le C_{\beta,A}\epsilon k/R$.
+In both cases (3) contradicts $k-h\ge k/2$ for sufficiently small
+$\epsilon$. This proves (1).
+\end{proof}
+
+\paragraph{An adversary for both unlocalized and count-preserving tests
+\textnormal{[Proved here]}.}
+Take $R=1$, $p=1/k$, $M=k^{10}$ spectator rooms, $N=M+k$, and room
+width $\ell=\sqrt M$. In $A$ put $k$ independent tags in a smooth
+unit core, in $B$ put them in a remote room of width $k$. In both
+branches put exactly one particle in each spectator room. Each room
+has two disjoint smooth lobes of width comparable to $\ell$ and
+mutual distance comparable to $\ell$. Choose a fair lobe in each
+room, with independent signs in $A$ and a single common sign in
+$B$. Within chosen lobes use independent squared normalized bumps.
+The two cloud laws differ, but their one-body densities coincide.
+The core or donor block is independent of the cloud within each
+branch. Place the donor and spectator rooms in an annulus $d<|x|<2d$,
+at mutual distances at least $S=N^3\ell$; taking $d=10NS$ permits
+this even along a line. All labeled resolutions that are distinct
+in space have disjoint supports, hence $\kappa=0$.
+
+The masses and widths give $J[n]=O(1)$: the spectator contribution
+is $O(M/\ell^2)$, the core has mass one, and the donor has mass
+at most $k$ and width $k$. In either cloud, its Hartree energy minus
+its pair energy is of order $M/\ell$: there are $M$ self-room Hartree
+terms of order $1/\ell$, no intra-room pairs, and all inter-room
+energies are $O(N^2/S)$. Thus the large indirect allowance is real.
+The count-preserving block product is the original law at core
+counts $k,0$ with a cutoff constant on the occupied supports.
+The full-row test also passes: $U_A+U_B=O(k^2+N^2/S)$ whereas
+$D(n_A,n_B)\ge c M/\ell$ by the same-room cross terms.
+Nevertheless the second case of Lemma~\ref{lem:tb-r3-remote}
+excludes exact minimality for large $k$, since
+$pk^{5/3}=k^{2/3}\to\infty$. Passing both tests therefore does not
+certify a chamber supported by this cloud.
+
+\paragraph{Hard-event bookkeeping \textnormal{[Proved here]}.}
+This is a separate estimate requiring no separation. Let
+$q=P\{\#B_R\ge k\}$ at $\lambda>0$. If $\int_{2B_R}n\ge k/8$,
+H\"older already gives $I\ge ck^{5/3}/R^2$. Otherwise $0<q<1/8$
+for a nonempty event of positive probability. Set $w_A=q$,
+$w_B=1-q$ and let $n_i$ be their conditional densities.
+The binary variance in Lemma~\ref{lem:p5-in-r2-variance} is exactly
+$qD(n_A-n,n_A-n)/(1-q)$, before the factor $1/2$.
+A ball cutoff gives $D(n_A-n,n_A-n)\ge c k^2/R$.
+Put $M_i=(\int n_i^{4/3})^2/I[n_i]\le N$ by Cauchy--Schwarz.
+The two factors in each weighted allowance are
+$w_i^{1/6}\sqrt{M_i}$ and $\sqrt{I[w_i n_i]}$.
+Since $\sum_i I[w_i n_i]\le I[n]$, Cauchy--Schwarz and the variance
+bound give
+\[
+ I[n]\ge
+ \frac{c q^2 k^4}
+ {(1-q)^2R^2\,[q^{1/3}M_A+(1-q)^{1/3}M_B]} .
+\]
+Thus $N\le qk^{7/3}$ suffices for $q k^{5/3}/R^2\le C I[n]$.
+For $q=1/k$ this threshold is $k^{4/3}$. For $q<k^{-4/3}$ the
+stated $N$ criterion is vacuous since $N\ge k$; the bound with
+$M_i$ still applies. None of these hard-event estimates uses $\kappa$.
+
+\paragraph{TA's two-layer example \textnormal{[Proved here]}.}
+The upper component there extends far beyond the test ball, so the
+remote-cloud hypotheses do not follow from an all-in-ball event.
+At fixed $k=N$ and fixed layer geometry the lower components do pay
+the integrated moment once. Indeed the pair Hardy inequality
+\textnormal{[Imported]} gives $S_2(P)\le C(k-1)\mathcal I(P)$ after
+bounding by ordered pair inverse squares and summing coordinate
+gradients. In the notation of Theorem~\ref{th:p5-ta-local-fail},
+$\mathcal I(P_{\lambda_p})\le T_W[n_p]+\lambda_p U(P_0^p)$.
+The lower components contribute $(1-p)\sum_{i=1}^kT_W[\mu_i]$ to
+$T_W[n_p]$, a positive limit. The upper component costs
+$pkT_W[\mu_0]=O(p)$, and $\lambda_p U(P_0^p)=O(p)$ since
+$\lambda_p<p$ and both endpoint trials have fixed finite repulsion.
+For sufficiently small $p$ this bounds $S_2$ by
+$C(k-1)(1-p)\sum_iT_W[\mu_i]$ with an absolute $C$.
+Layer cake accounts for all radii in this single moment; the factor
+$k-1$ prevents a universal conclusion for growing chambers.

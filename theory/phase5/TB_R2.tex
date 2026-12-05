@@ -1,0 +1,207 @@
+\section{A collective exchange bound and a limit of pocket selection}
+\label{sec:tb-r2}
+Write $I[n]=\int n^{5/3}$, $J[n]=I[n]+T_W[n]$, and use the Coulomb
+bilinear form $D$ of Lemma~\ref{lem:tb-r1-field}.
+
+\begin{lemma}[Collective exchange of two branches \textnormal{[Proved here]}]
+\label{lem:tb-r2-collective}
+Let $P=pP_A+(1-p)P_B$ attain $B^\lambda[n]$, with $\lambda>0$,
+$0<p\le1/2$ and symmetric finite-energy branch laws of mass one.
+Write $n_A,n_B$ for their mass-$N$ densities, $\sigma=n_A-n_B$ and
+$\kappa=p\mathcal I(P_A)+(1-p)\mathcal I(P_B)-\mathcal I(P)$.
+Labeled branches may first be symmetrized, reducing this splitting cost.
+Then
+\[
+ \frac12D(\sigma,\sigma)+\frac1N D(n_A,n_B)
+ \le C_{\rm LO}\int(n_A^{4/3}+n_B^{4/3})+\frac{2\kappa}{\lambda p}.
+\tag{1}
+\]
+For any finite family of ball cutoffs $\eta_j$ equal to one on $B_j$
+and zero outside $2B_j$, with $0\le\eta_j\le1$,
+$|\nabla\eta_j|\le C/R_j$, and pairwise disjoint gradient supports
+up to null sets,
+\[
+ \sum_j \frac{|\int \eta_j\sigma|^2}{R_j}\le C D(\sigma,\sigma).
+\tag{2}
+\]
+This includes concentric dyadic radii.
+\end{lemma}
+
+\begin{proof}
+Take independent $A,B$ rows. For each $i$ toss an independent fair
+coin to exchange the two coordinates with that index. For each pair
+$i<j$, equal coins retain both original pair interactions; unequal
+coins produce the two cross interactions. Independence of rows and
+symmetry of each branch therefore give expected new total
+$\tfrac12(U_A+U_B)+\tfrac12(1-1/N)D(n_A,n_B)$.
+Remove weight $p$ from each branch, insert weight $p$ of each output
+row, and symmetrize. This preserves $n$. For each coin word the
+permutation preserves joint Fisher energy, and the sum of the row
+Fisher energies is bounded by the joint energy. Convexity consequently
+bounds the competitor's kinetic increase by $\kappa$.
+Minimality gives
+$U_A+U_B\le(1-1/N)D(n_A,n_B)+2\kappa/(\lambda p)$.
+Apply the Lieb--Oxford inequality \textnormal{[Imported, as stated
+in Theorem~\ref{th:extensive-weak}]} to each branch. Expanding the
+two Hartree terms gives (1), including the positive cross term.
+For (2), integration by parts against the Newton potential and
+Cauchy--Schwarz give
+$|\int f\sigma|^2\le D(\sigma,\sigma)\|\nabla f\|_2^2/(4\pi)$.
+Take $f=\sum_j R_j^{-1}(\int\eta_j\sigma)\eta_j$.
+The gradient norms add in square, with $\|\nabla\eta_j\|_2^2\le C R_j$.
+\end{proof}
+
+\paragraph{Chamber price and count \textnormal{[Proved here]}.}
+Suppose $n_A(B_R)\ge k\ge3$. If $n_B(2B_R)>k/2$, then
+$n(2B_R)\ge k/4$. H\"older pays $I[n]\ge c k^{5/3}/R^2$ there;
+Jensen as in Lemma~\ref{lem:tb-r1-field} pays $K_n(Rk^{-1/3})\ge ck$.
+Otherwise $\int\eta\sigma\ge k/2$, and (1)--(2) imply
+\[
+  \frac{k^2}{R}\le
+  C\left(p^{-5/6}\sqrt{N I[n]}+\frac{\kappa}{\lambda p}\right).
+\tag{3}
+\]
+Indeed $\int n_i^{4/3}\le\sqrt{N I[n_i]}$ and
+$I[n_i]\le p^{-5/3}I[n]$ for either branch. Hence either
+$I[n]\ge c p^{5/3}k^4/(NR^2)$ or
+$\kappa\ge c\lambda p k^2/R$. In particular
+\[
+ p k^{5/3}/R^2\le C(I[n]+\kappa)
+ \quad\text{if}\quad N\le p^{2/3}k^{7/3},\qquad
+ \lambda R\ge k^{-1/3}.
+\]
+For $\kappa=0$ the coupling restriction drops out.
+
+There is also a single-scale consequence. Write $r=Rk^{-1/3}$ and
+assume $v_r\|n\|_\infty\le1$, so $K_n(r)=v_r\int n^2$.
+Use $\int n_i^{4/3}\le N^{2/3}(\int n_i^2)^{1/3}$ and
+$\int n_i^2\le p^{-2}\int n^2$ in (1). Unless
+$\kappa\ge c\lambda p k^2/R$, this yields
+$K_n(r)\ge c p^2 k^5/N^2$ in the mass-imbalance case.
+Thus $K_n(r)\ge cpk$ if $N\le\sqrt p\,k^2$ and the splitting cost
+is below that threshold. This pays the expected $pk$ tags of one such
+branch; it does not sum over different branch decompositions.
+In (1) the conditional indirect-energy allowance still includes
+every spectator. A unit-shape smooth cloud of mass $M$ and radius
+$M^{5/6}$ has $I=O(1)$ but $\int n^{4/3}$ of order $\sqrt M$.
+Thus replacing the global indirect allowance by a bound using $I$
+alone would require additional cancellation.
+
+\paragraph{An actual count event at every exact minimum
+\textnormal{[Proved here]}.}
+Let $q=P\{\#B_R\ge k\}>0$, $m_0=\int_{2B_R}n$, and let $\eta$ be
+the ball cutoff from (2). If $m_0\ge k/8$, H\"older already pays the
+chamber price. Otherwise put $Z=\sum_i\eta(x_i)$ and mark with
+$\sin\theta(Z),\cos\theta(Z)$, where $\theta$ increases linearly
+from $0$ at $k/2$ to $\pi/2$ at $k$ and is constant outside.
+The two normalized squared marked amplitudes give the branches in
+(1), with $q\le p=\mathbb E\sin^2\theta\le2m_0/k\le1/4$.
+One has $\int\eta n_A\ge k/2$ and
+$\int\eta n_B\le m_0/(1-p)\le k/6$. Thus (3) applies by (2).
+The exact square-partition identity gives
+\[
+ \kappa=\tfrac12\mathbb E|\nabla_X\theta(Z)|^2
+ \le C m_0/(k^2R^2)\le C T_W[n]/k^2 .
+\]
+The last step uses $R^{-2}\le4|x-z|^{-2}$ in $2B_R$ and the
+three-dimensional Hardy inequality \textnormal{[Imported]} on
+$\sqrt n$ centered at $z$. Consequently at every exact minimum
+\[
+ q\, k^{5/3}/R^2\le C J[n]\quad\text{whenever}\quad
+ N\le q^{2/3} k^{7/3},\qquad \lambda R\ge k^{-7/3}.
+\tag{4}
+\]
+Indeed the density alternative of (3) pays with $p\ge q$; in its
+splitting alternative $T_W[n]\ge c\lambda p k^4/R$.
+Without those parameter restrictions, for $m_0<k/8$, (3) still gives
+\[
+ q\le C\left[\left(\frac{R\sqrt{NI[n]}}{k^2}\right)^{6/5}
+                 +\frac{m_0}{\lambda R k^4}\right].
+\]
+These are single-ball estimates, with the whole density on the right.
+
+\paragraph{Pooling many count events without Fisher resolution
+\textnormal{[Proved here]}.}
+For a finite measurable partition of the rows of an exact minimum
+at $\lambda>0$, let $w_a,n_a$ be its nonzero probabilities and
+conditional one-body densities. Even sharp count events are allowed.
+Then
+\[
+ \frac12\sum_a w_aD(n_a-n,n_a-n)+\frac{D(n,n)}{2N}
+ \le C_{\rm LO}\sum_a w_a\int n_a^{4/3}.
+\tag{5}
+\]
+Indeed the independent law at $n$ minimizes kinetic energy, so exact
+minimality gives $U(P)\le(1-1/N)D(n,n)/2$. Apply the classical
+Lieb--Oxford lower bound to each conditional law (symmetrize its
+coordinates if needed) and expand $\sum_a w_aD(n_a,n_a)$ around
+$n=\sum_a w_a n_a$. No derivative of a conditional law enters.
+For each branch the left side controls (2) with $\sigma=n_a-n$;
+the radius family may depend on that branch. Thus the right side is
+paid once for a whole partition, though it involves conditional densities.
+For the binary event $\#B_R\ge k$ of probability $0<q\le1/2$ with
+$m_0<k/8$, (2) gives $D(n_A-n,n_A-n)\ge c k^2/R$.
+Both weights $w$ obey
+$w\int n_a^{4/3}\le w^{1/6}\sqrt{NI[n]}$ as in (3). It follows
+that $I[n]\ge c q^2 k^4/(NR^2)$, paying the chamber price for
+$N\le q k^{7/3}$ at every positive coupling.
+
+\paragraph{A penalized optimizer with few good words
+\textnormal{[Proved here]}.}
+At $\lambda=0$, $t=1$ in the penalized dual, fix a normalized positive
+Gaussian $g$, $\rho=g^2$, and take the smooth confining trap
+\[
+ v_N=\Delta g/g-\tfrac53(N\rho)^{2/3}.
+\]
+The unique nonnegative penalized amplitude is $u=g^{\otimes N}$,
+with $m=N\rho$. Indeed the density problem is the minimization of
+$2T_W[m']+\int v_Nm'+I[m']$. The first two kinetic and Gaussian
+potential terms satisfy $2T_W[m']+\int(\Delta g/g)m'\ge0$, with
+equality at $m$ by the ground-state transform. Strict convexity of
+$I$ gives its supporting tangent at $m$. At the unique minimizing
+density, equality of the many-body kinetic energy with $T_W[m]$
+implies zero energy above the ground of the sum of the corresponding
+one-body Gaussian oscillator Hamiltonians. Its unique normalized
+nonnegative ground state is $u$ (equivalently apply the product
+ground-state transform).
+
+For every fixed $A$, every marking of Lemma~\ref{lem:p5-ta-selection}
+with $L_\chi(m)\le A J[m]$ has good-word probability at most
+$C_A\sqrt N e^{-c_A N}$ for all sufficiently large $N$, uniformly
+over all its resolved pockets. To see this, $q_j=\int\rho\chi_j^2$
+are the probabilities of iid marks. Choose a fixed ball $B$ with
+$\int_B\rho>7/8$. Put $f_j=g\chi_j$; the square-partition identity
+gives $\sum_j\|\nabla f_j\|_2^2\le C_A N^{2/3}$.
+The positive sets $E_j$ for $j>0$ are disjoint. Those with
+$|E_j\cap B|<\epsilon/N$ carry altogether at most
+\[
+ \sum_{j\ {\rm small}}\int_B f_j^2
+ \le (\epsilon/N)^{2/3}\sum_j\|f_j\|_6^2
+ \le C_A\epsilon^{2/3}
+\]
+by the three-dimensional Sobolev inequality \textnormal{[Imported]}.
+Choose $\epsilon=\epsilon_A$ to make this less than $1/8$.
+The other resolved sets number at most $|B|N/\epsilon$.
+If $q_0\ge1/4$, good probability is at most $(3/4)^N$.
+Otherwise at most $C_A N$ resolved marks carry total probability
+at least $1/2$. First draw a Poisson number of marks of mean $N$:
+the counts are independent Poisson variables of means $s_j=Nq_j$.
+The probability that all of these selected counts are at most two is
+$\exp(-\sum_j h(s_j))$, where $h(s)=s-\log(1+s+s^2/2)$.
+Here $h(0)=0$ and $h'(s)=s^2/(2+2s+s^2)$ is increasing.
+Pad by zero means up to $\lceil C_A N\rceil$ and use Jensen to get
+$\sum_j h(s_j)\ge c_A N$. Conditioning on exactly $N$ marks costs
+at most $C\sqrt N$ by Stirling's formula \textnormal{[Imported]}.
+
+This probability loss need not signify a large normalized trial cost.
+Pack $\lceil N/2\rceil$ equal subcubes of side comparable to
+$N^{-1/3}$ inside a fixed cube where $g$ is bounded above and below.
+Use one interior scaled bump per subcube with a sine/cosine transition
+to the remainder mark. These cutoffs have bounded overlap and squared
+gradients of order $N^{2/3}$, hence $L_\chi(m)=O(N^{5/3})$.
+Choose one word with two particles per selected room and the possible
+singleton. Each normalized localized orbital costs $O(N^{2/3})$ in
+kinetic energy by scaling. The potential on the cube is bounded above
+independently of $N$ and $\inf v_N\ge-C N^{2/3}$. Putting the double
+occupants into singlets yields a normalized trial with energy excess
+over $e_B$ at most $C N^{5/3}\le C' b_1$, since $b_1\ge J[m]$.

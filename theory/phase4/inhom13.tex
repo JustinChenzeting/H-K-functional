@@ -1,0 +1,453 @@
+\section{Intrinsic widths and densities with holes}
+\label{sec:t3e-intrinsic}
+This section replaces the fitted exponential mixture of Theorem~\ref{th:t3d-widths} by
+conditions on the density itself, at a width that may vanish at a hole or grow in the tail.
+
+\begin{theorem}[Local contrast on a variable-width cover \textnormal{[Proved here]}]
+\label{th:t3e-intrinsic}
+Let $\Omega\subset\mathbb R^3$ be open, possibly all of space. Let $n$
+vanish almost everywhere off $\Omega$ and have a positive representative
+on $\Omega$, with $\sqrt n\in H^1(\mathbb R^3)$ and integer mass $N\ge2$.
+Let $h:\Omega\to(0,\infty)$ be $1$-Lipschitz. Suppose
+\[
+ h(x)\le {\rm dist}(x,\Omega^c),\qquad
+ n(y)\le K n(x)\quad (|y-x|<h(x),\ x,y\in\Omega).
+\]
+Use infinite distance to the empty set. Put $I=\int n^{5/3}$,
+$V=\||\cdot|^{-1}*n\|_\infty$, and define the width integrals on $\Omega$ by
+\[
+ W_0=\int n h^{-2}<\infty,\qquad E=T_W[n]+W_0,\qquad
+ A_q=\int n h^{-2}(1+hV)^q .
+\]
+For every $\lambda\ge0$ there is a symmetric bosonic law $Q$ of exact
+density $n$ such that, with $d_i=\min_{l\ne i}|x_i-x_l|$,
+\begin{equation}\label{eq:t3e-result}
+ D(Q)+\lambda U(Q)-B^\lambda[n]+\mathbb E_Q\sum_i d_i^{-2}
+ \le C_K\big[I+E+A_{2/3}+\sqrt{EA_1}\big].
+\end{equation}
+The same bound holds for $F^\lambda[n]-B^\lambda[n]$ up to a universal
+factor. The interaction is bare Coulomb. The width may tend to zero
+at a boundary or grow at infinity. The hypotheses involve only $n$
+and $h$; $V$ is finite by the near/far split with $n\in L^1\cap L^3$,
+and $\int n/h\le\sqrt{NW_0}$ makes $A_1$ finite. In fact
+$I\le C_K A_{2/3}$: on $B(x,h(x)/2)$ the lower density comparison
+follows from Lipschitz continuity of $h$ and the contrast assumption
+at the other point. Integrating the Coulomb kernel there gives
+$V\ge c_K n(x)h(x)^2$.
+\end{theorem}
+
+We use the following rearrangement to treat widths arbitrarily close
+to zero.
+\begin{lemma}[Redistributing one class of coordinates \textnormal{[Proved here]}]
+\label{lem:t3e-pool}
+Let a symmetric marked law have one-body densities $n_s,n_l$ for two
+classes, with $n_s+n_l=n$ and $m=\int n_s$. There is a new law of the
+same one-body density with no greater Fisher energy and mean interaction
+at most the original mean plus $C m V$. Its summed nearest-neighbor
+moment is at most $C I$ plus the original summed nearest-neighbor
+moment restricted to pairs both of class $l$. Use zero for a tagged
+moment with no eligible neighbor.
+\end{lemma}
+
+\begin{proof}
+For $m=0$ keep the law. For $m>N/2$ take the spatial product: marginal
+contraction bounds its kinetic energy by that of the input, its
+interaction is at most $NV/2$, and its nearest moment is at most $CI$
+as in Section~\ref{sec:t3-localization}. In the remaining case take
+an integer $K_0$ independent of the row, distributed on the floor and
+ceiling of $m$ with mean $m$. Erase all class-$s$ points. If the
+number of class-$l$ points exceeds $N-K_0$, select $N-K_0$ uniformly
+to keep. Independently erase each of the remaining candidates with
+probability $m/N$. Let $e$ be the expected empirical density of the
+erased class-$l$ points and $e_0=\int e$. For every original large-class
+point its probability of the first deletion, conditional on the row
+and $K_0$, is at most $2K_0/N$: if deletion is needed the original
+large count is at least $N-K_0+1\ge N/2$. Including the independent
+deletion and averaging $K_0$ gives
+\[
+ (m/N)n_l\le e\le (3m/N)n_l,\qquad
+ m/2\le e_0\le3m,\qquad e/e_0\le6n_l/N .
+\]
+Fill the row with $K_0$ independent draws from $n_s/m$ and with
+$H_0$ independent draws from $e/e_0$ to complete its $N-K_0$
+large slots. The mean of $H_0$ is $e_0$ by count conservation.
+All fresh draws are independent given the discrete branch.
+Symmetrize. The mean inserted measures are exactly the erased ones.
+
+Within each branch the kept marginal costs at most the input kinetic
+energy in its kept coordinates by marginal Fisher contraction. The
+erased one-body marginals have, after mixing and summing, kinetic
+energies $T_W[n_s]+T_W[e]$ at most the branch-averaged kinetic
+energy in all erased coordinates. This pays for the independent
+insertions exactly. All choices in the splitting depend only on marks,
+counts or external randomness, so branch mixing adds no Fisher cost.
+
+The kept-kept interaction is part of the input interaction.
+Since $\mathbb E K_0(K_0-1)\le m^2$, the small-small pairs cost at
+most $mV/2$. The small-kept pairs cost at most
+$\int n_l(w*n_s)\le mV$: upper bound the kept set by the input
+large set before averaging the independent $K_0$. Here $w(z)=1/|z|$.
+Each fresh large point has potential bounded by $6V/N$, hence its
+incident pairs cost at most $6V$ in expectation conditional on the
+branch and the kept positions. There are at most $3m$ such points
+in expectation.
+
+The ordered pair density of pairs having at least one fresh point
+is bounded by $C n(x)n(y)$. For small-small and small-kept pairs
+use the preceding count and independence arguments against nonnegative
+two-point tests. For small--fresh-large pairs use
+$\mathbb E K_0H_0\le Nm$ and $e/e_0\le6n_l/N$.
+For fresh-large--kept pairs use $H_0\le N$ and bound the kept
+empirical measure by the original large one. For two fresh large
+points use $H_0(H_0-1)\le N^2$. Both orientations obey the bound.
+Thus at a tagged position $x$ the expected particle count density
+having a new-pair neighbor within distance $r$ is at most
+$n(x)\min(1,C r^3\mathcal M n(x))$, where $\mathcal M$ is the
+centered maximal operator. Integrating against $2r^{-3}dr$ gives
+$C\int n(\mathcal M n)^{2/3}\le C I$ by H\"older and the
+$L^{5/3}$ maximal inequality. The remaining pairs are a subset
+of the original large-large pairs. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:t3e-intrinsic}]
+Use constants depending only on $K$ and the fixed covering factors.
+Choose a maximal disjoint family of balls $B(c_j,h(c_j)/100)$ in
+$\Omega$, set $a_j=h(c_j)/10$ and $B_j=B(c_j,a_j)$.
+The half-balls $B(c_j,a_j/2)$ cover $\Omega$: intersecting small
+balls have radii comparable within $101/99$ by Lipschitz continuity.
+On $3B_j$ the width is comparable to $a_j$ and the density lies
+between fixed multiples of $n(c_j)$. Volume packing gives bounded
+overlap of the triple balls; also $a_l\asymp a_j$ if $B_l$ meets
+$2B_j$. The family is countable and locally finite inside $\Omega$.
+
+Use bumps $\eta_j(x)=(1-|x-c_j|^2/a_j^2)_+^2$, and on $\Omega$
+set $p_j=\eta_j^2/\sum_l\eta_l^2$, $n_j=np_j$, $m_j=\int n_j$.
+The denominator is bounded above and below. Thus
+$m_j\asymp n(c_j)a_j^3$, and on $B_j$ the normalized law
+$q_j=n_j/m_j$ is comparable to
+$a_j^{-3}(1-|x-c_j|/a_j)^4$. The square-partition identity gives
+\[
+ \tfrac12\int n\sum_j|\nabla\sqrt{p_j}|^2\le C W_0,\qquad
+ \sum_j T_W[n_j]\le C E .
+\]
+Each component is supported in a compact subset of $\Omega$, so
+local product rules suffice even where the full density has holes.
+Bounded overlap gives the local energy and width comparisons
+\[
+ e_j=\int_{2B_j}(|\nabla\sqrt n|^2+n/a_j^2),\qquad
+ \sum_j e_j\le CE,\qquad
+ A_q\asymp\sum_j(m_j/a_j^2)(1+a_j V)^q
+\]
+for $q=0,2/3,1$.
+All pair estimates up to the return step below use the unmarked
+exact bosonic minimizer $P$. Existence follows from fixed-marginal
+tightness, local Rellich compactness and lower semicontinuity.
+At $\lambda=0$ use the product and its maximal-function contact estimate.
+
+\emph{A reversible local displacement.}
+For a region $B$, let $M_B(v),J_B(v),U_B$ be the expected ordered
+pair sums with first particle in $B$, of $\mathbf1_{d\le v}$,
+$(d\vee v)^{-2}$ and $d^{-1}$ respectively, where $d$ is pair distance.
+For $B=B_j$, $a=a_j$ and $0<v\le a$ we claim
+\begin{align}
+ M_B(v)&\le C(v^3/a)J_{2B}(v)+C e_j v/\lambda,
+      \label{eq:t3e-test}\\
+ U_B&\le C(m_jV+e_j/\lambda).
+      \label{eq:t3e-swap}
+\end{align}
+Choose a smooth bump $0\le\psi\le1$ supported in $2B$, equal
+to one on $(3/2)B$, with $|\nabla\psi|\le C/a$.
+Select a uniform particle, draw $z$ from the heat kernel $G_{v^2}$,
+and translate its position $x$ to $x+z$ with probability
+\[
+ p_z(x)=\alpha\,\frac{n(c_j)}{n(x)}\psi(x)^2\psi(x+z)^2
+\]
+on $2B$, taking zero elsewhere. Choose $\alpha>0$ depending only on
+$K$ so $p_z\le1/2$. The accepted two-point mass is symmetric in $x,x+z$,
+so the coordinate kernel preserves the marginal. For fixed $z$, split
+by the amplitudes $\sqrt{p_z},\sqrt{1-p_z}$ and translate the first
+branch isometrically. The kinetic cost after averaging the particle
+index is at most $Ce_j/N$. In fact the square-partition cost uses
+$\int n(|\nabla\sqrt{p_z}|^2+|\nabla\sqrt{1-p_z}|^2)\le Ce_j$,
+by the cutoff bounds, the local lower bound on $n$, and the Sobolev
+chain rule for $1/\sqrt n$ on the covered region. The product rule
+for the trial amplitudes follows first for truncations of $\sqrt P$
+and then in $H^1$ using this finite marginal gradient integral.
+
+For a pair with separation vector $d_0$ of length $d$, write
+$L(z)=\psi(x+z)^2$. The Gaussian average of
+$L(z)[w(d_0+z)-w(d_0)]$ equals
+$(\mathbb EL)(G_{v^2}*w-w)(d_0)+{\rm Cov}(L(z),w(d_0+z))$.
+The first term is nonpositive, and saves at least $c/v$ for
+$x\in B$, $d\le v$: then $\mathbb EL\ge c$ and
+$w-G_{v^2}*w=4\pi\int_0^{v^2}G_t\,dt$.
+The covariance has absolute value at most $C v^2/[a(d\vee v)^2]$.
+For $d\le2v$ use $|L(z)-\mathbb EL|\le C(|z|+v)/a$
+and Gaussian scaling against $w(d_0+z)$. For $d>2v$ first subtract
+$w(d_0)$ in the covariance. On $|z|\le d/2$ the difference costs
+$C|z|/d^2$, and on its complement Gaussian domination bounds the
+integral by $C a^{-1}e^{-c d^2/v^2}$, including the integrable
+Coulomb singularity. The remaining prefactor
+$\alpha n(c_j)\psi(x)^2/n(x)$ is bounded above, is bounded below
+on $B$, and vanishes outside $2B$. Compare the full trial energy
+to minimality and multiply by $Nv$ to obtain \eqref{eq:t3e-test}.
+
+For \eqref{eq:t3e-swap} draw two independent rows and independent
+uniform indices. Exchange their selected points with probability
+$\psi(x)^2/2$ determined by the first selected position. Average
+the two output laws and symmetrize. Their combined empirical
+measure is unchanged. Splitting at this smooth gate costs at most
+$Ce_j/N$ in the summed two-row kinetic energy; within a branch
+permutation and projection onto the disjoint rows cost no more.
+Conditional on the first row and index, the mean of each of the
+two added incident energies is at most $V$ by independence and
+the uniform donor law. The mean gate probability is at most $Cm_j/N$,
+and on $B$ the gate probability is $1/2$. Discard the removed donor
+energy and compare with minimality to get \eqref{eq:t3e-swap}.
+
+\emph{Summing the overlapping tests.}
+Fix a physical resolution $\sigma>0$. Write $u_j=1+a_j V$.
+We use both weights $w_j=1$ and $w_j=u_j^{-1/3}$; neighboring
+weights are comparable. For $a_j\ge\sigma$, layer cake for
+$J_B(\sigma)=2\int_\sigma^\infty v^{-3}M_B(v)\,dv$ above $a_j$
+costs at most $2U_B/a_j$, since $M_B(v)\le vU_B$. Below $a_j$
+integrate the minimum of $vU_B$ and $C(v^3/a_j)J_{2B}(\sigma)$,
+plus $Ce_jv/\lambda$, using \eqref{eq:t3e-test}.
+Splitting the minimum at its crossing yields a bound by
+$C\sqrt{(U_B/a_j)J_{2B}(\sigma)}$ for its integral.
+Therefore for any $\varepsilon>0$,
+\[
+ J_{B_j}(\sigma)\le\varepsilon J_{2B_j}(\sigma)
+     +C_\varepsilon\big(m_j V/a_j+e_j/(\lambda\sigma)\big).
+\]
+For $a_j<\sigma$, $J_{B_j}(\sigma)\le U_{B_j}/\sigma$ gives
+the same inequality directly. Since the $B_l$ cover and the $2B_j$
+overlap boundedly with comparable neighboring widths,
+$\sum_j w_jJ_{2B_j}\le C\sum_l w_lJ_{B_l}$ at the common resolution.
+All sums here are finite by bounded overlap and the pointwise
+truncation $\sigma^{-2}$. Sum and absorb with a fixed small
+$\varepsilon$. This gives
+\begin{equation}\label{eq:t3e-weight}
+ \sum_j w_j J_{2B_j}(\sigma)
+ \le C\sum_j w_j\big(m_j V/a_j+e_j/(\lambda\sigma)\big).
+\end{equation}
+
+\emph{Return on a compact cell.}
+Now independently mark $P$ using $p_j(x)$. On cells $a_j\ge\sigma$
+apply free heat for time $\sigma^2$ and independently return each
+moved point by the conditional kernel of its own density $q_j$.
+Keep the points in smaller cells frozen. The marked one-body marginal
+is preserved. The square-partition cost and the marked heat-return
+estimate of Section~\ref{sec:t3d-widths} (Bindini's smoothing operator
+\cite{Bindini2020Smoothing}) bound the output kinetic energy by
+$D(P)+CE$. Frozen coordinates just carry the identity convolution
+in that argument.
+
+Uniformly up to the boundary of a moved cell the net transition
+density from $x$ to $z$ satisfies
+\begin{equation}\label{eq:t3e-compact}
+ K_j(x,z)=q_j(z)\int\frac{G_{\sigma^2}(y-x)G_{\sigma^2}(y-z)}
+                            {(G_{\sigma^2}*q_j)(y)}\,dy
+ \le C G_{C'\sigma^2}(z-x).
+\end{equation}
+Here $x,z\in B=B_j$ and the output density vanishes off $B$.
+Write $\delta(x)=a-|x-c_j|$ and
+$F(x)=a^{-3}((\delta(x)+\sigma)/a)^4$, $a=a_j$. Inside
+$B(x,\sigma)\cap B$ the $q_j$ mass is at least $c\sigma^3 F(x)$.
+Indeed if $\delta(x)\ge\sigma/2$ use a ball of radius $\sigma/4$
+about $x$. Otherwise shift its center by $\sigma/2$ toward $c_j$.
+Using this mass gives a lower bound
+$c F(x)\exp(-(|y-x|+\sigma)^2/(4\sigma^2))$ on the denominator.
+Use the geometric mean of this bound at $x$ and at $z$.
+Since $q_j(z)/\sqrt{F(x)F(z)}\le C(1+|z-x|/\sigma)^2$,
+the integrand including $q_j(z)$ is at most
+\[
+ C\sigma^{-6}(1+|z-x|/\sigma)^2
+ \exp\big(-c(|x-y|^2+|z-y|^2)/\sigma^2\big).
+\]
+Integrating and absorbing the polynomial proves \eqref{eq:t3e-compact}.
+
+Let $P'$ denote the returned marked law. Conditional on the initial
+positions and marks, every pair with a moved endpoint has a Gaussian
+majorant of width $C\sigma$ about its initial difference, since the
+coordinates move independently. Its positive mean Coulomb increment
+is at most $C\sigma/(d\vee\sigma)^2$. For $d\le2\sigma$ bound the
+final potential by $C/\sigma$. Otherwise use the Coulomb gradient
+when the displacement is at most $d/2$ and a Gaussian tail bound for
+the remaining potential, as in the covariance estimate above.
+Charge each moved pair to a moved endpoint, whose initial position
+lies in its $B_j$. The unweighted form of \eqref{eq:t3e-weight} gives
+\begin{equation}\label{eq:t3e-return-energy}
+ \lambda(U(P')-U(P))\le C\lambda\sigma\sum_j J_{B_j}(\sigma)
+                   \le C(\lambda\sigma A_1+E).
+\end{equation}
+
+\emph{Contact for the moved points.}
+For a moved mark $j$ put $a=a_j$, $B=B_j$, and
+$L_j=J_{2B}(\sigma)/a+U_B/a^2$. In the initial ordered-pair measure
+with first endpoint in $B$, the integral of $e^{-c d^2/\sigma^2}$ is at
+most $C_c(\sigma^3L_j+e_j\sigma/\lambda)$ for each fixed $c>0$.
+To see this, integrate the Gaussian in layers, using $M_B(\sigma)$
+below $\sigma$, \eqref{eq:t3e-test} with $J_{2B}(\sigma)$ from
+$\sigma$ to $a$, and $M_B(v)\le vU_B$ above $a$.
+The last contribution is at most $C_c\sigma^3 U_B/a^2$ since
+$a/\sigma\ge1$.
+
+For final distances at most $v\le\sigma$, the conditional Gaussian
+majorant bounds the pair probability by
+$C(v/\sigma)^3 e^{-c d^2/\sigma^2}$. For $\sigma\le v\le a/2$
+split at initial distance $2v$: beyond it use $C e^{-c d^2/\sigma^2}$,
+and on the near part use $M_B(2v)$. Tagging mark $j$ restricts
+the initial point to $B$; the unrestricted initial counts there
+are upper bounds. The expected final number of tagged points with
+a neighbor is also at most $m_j$. Thus its cubic count contribution
+$C v^3L_j$, capped at $m_j$, integrates against $2v^{-3}dv$ to
+at most $C m_j^{1/3}L_j^{2/3}$. The errors below $\sigma$ and
+above $\sigma$ on $(0,a/2]$ are respectively bounded by
+$C e_jv^3/(\lambda\sigma^2)$ and $C e_jv/\lambda$, and together
+cost $C e_j/(\lambda\sigma)$. Above $a/2$ the mass cap costs
+$4m_j/a^2$. In particular the final moment counting only
+large-large pairs, meaning pairs of moved marks, is bounded by
+\[
+ C\sum_{a_j\ge\sigma}
+ \big[m_j/a_j^2+m_j^{1/3}L_j^{2/3}+e_j/(\lambda\sigma)\big].
+\]
+To sum the middle term use weighted Young:
+\[
+ (m_j/a_j^2)^{1/3}X^{2/3}
+ \le C\big[(m_j/a_j^2)u_j^{2/3}+u_j^{-1/3}X\big],
+ \qquad X=J_{2B_j}(\sigma)+U_{B_j}/a_j .
+\]
+The weighted form of \eqref{eq:t3e-weight} and \eqref{eq:t3e-swap},
+with $\sigma\le a_j$ here, give a total large-large moment of at
+most $C(A_{2/3}+E/(\lambda\sigma))$.
+
+\emph{Remove the lower cutoff on widths.}
+Apply Lemma~\ref{lem:t3e-pool} to $P'$, pooling all frozen marks
+as class $s$ and all moved marks as class $l$. The frozen mass
+satisfies $m V\le\sigma\sum_{a_j<\sigma} m_j V/a_j\le C\sigma A_1$.
+The lemma adds at most $CmV$ to the Coulomb energy and $CI$ to the
+large-large contact bound, with no kinetic increase. Take
+$\lambda\sigma=\sqrt{E/A_1}$ in these estimates and
+\eqref{eq:t3e-return-energy}. This proves \eqref{eq:t3e-result}.
+The diagonal-preserving polarized lift used in
+Section~\ref{sec:inhom-cusp} now bounds the exchange gap.
+\end{proof}
+
+\begin{corollary}[An atomic-scale cloud with a cavity and an algebraic tail
+\textnormal{[Proved here]}]\label{cor:t3e-hole}
+Let $N=Z\ge2$, $b=Z^{-1}$, $R_*=Z^{-1/3}$, and use atomic units.
+Choose a fixed exponent $\beta>1$ and the closed ball
+$D=\overline B(3e_1,1)$. On $\Omega=\mathbb R^3\setminus D$ put
+$\delta(x)={\rm dist}(x,D)$ and $k(x)=\min(1,\delta(x))^\beta$;
+put $k=0$ on $D$. Set
+\[
+ f_Z(r)=
+ \begin{cases}
+   Z^3 e^{2(1-Zr)}, & 0\le r<b,\\
+   (Z/r)^{3/2}, & b\le r<R_*,\\
+   r^{-6}, & r\ge R_* .
+ \end{cases}
+\]
+Suppose $n$ has mass $Z$, is bounded above and below by fixed
+positive multiples of $k(x)f_Z(|x|)$ on $\Omega$, vanishes on $D$,
+and $T_W[n]\le K Z^2$ with $\sqrt n\in H^1$. Then for all couplings
+both the exchange gap and the cost on the left of \eqref{eq:t3e-result}
+for a suitable bosonic law are at most $C Z^{7/3}\le C'\int n^{5/3}$.
+The constants depend only on the comparison constants, $\beta$ and $K$.
+The mass-normalized model $k f_Z$ satisfies the hypotheses.
+\end{corollary}
+
+\begin{proof}
+Take $h(x)=\tfrac14\min(b+|x|,\delta(x))$ on the exterior. This
+width is Lipschitz and tends to zero at the cavity. The profile is
+continuous at both interfaces and
+$|\partial_r\log f_Z|\le C/(b+r)$ on its three open pieces.
+For $|y-x|<h(x)$ both $b+|y|$ and $\delta(y)$ stay within fixed
+multiples of their values at $x$. Integration of the radial derivative,
+and the formula for $k$, give the required contrast.
+
+Outside $0<\delta<1$ the width is comparable to $b+|x|$:
+this follows directly near the nucleus and for $|x|\ge8$, and from
+$\delta\ge1$ on the remaining bounded region. The collar
+$0<\delta<1$ lies at $1\le |x|\le5$ and has volume at most $C\,dv$
+in a distance layer of thickness $dv$. There $f_Z\le1$ and
+$nh^{-p}\le C\delta^{\beta-p}$ for $1\le p\le2$, which is integrable
+uniformly. Away from the collar the radial bounds give
+\[
+ I\asymp Z^{7/3},\qquad
+ W_0\le C Z^2,\qquad \int n/h\le C Z^{4/3},\qquad
+ \int n h^{-4/3}\le C Z^{13/9}.
+\]
+Indeed the core contributions to the width integral of exponent $p$
+are $O(Z^p)$; the inner bulk contributes at most
+$C Z^{3/2}\int_b^{R_*} r^{1/2-p}dr$, and the exterior at most
+$C\int_{R_*}^{\infty}r^{-4-p}dr$. For the lower bound on $I$
+the region near $R_*$ is unaffected by the cavity. The radial
+majorant and Newton's formula give $V\le C\int_0^\infty r f_Z(r)dr
+\le CZ^{4/3}$. Thus $A_1\le CZ^{8/3}$,
+$A_{2/3}\le C(Z^2+Z^{8/9}Z^{13/9})\le CZ^{7/3}$, and
+$\sqrt{E A_1}\le C Z^{7/3}$. Apply Theorem~\ref{th:t3e-intrinsic}.
+
+The model has mass comparable to $Z$ by direct integration.
+Its radial square-root gradient costs at most
+$C\int f_Z/(b+|x|)^2\le C Z^2$. The extra squared gradient of
+$\sqrt k$ costs at most $C_\beta\int_0^1 v^{\beta-2}dv$ in the
+collar. The zero extension is Sobolev since the boundary trace is
+zero (equivalently cut off at distance $\varepsilon$ at cost
+$O(\varepsilon^{\beta-1})$). At infinity the unmodulated tail has
+mass $O(u^{-3})$, Thomas--Fermi integral $O(u^{-7})$, and
+kinetic energy $O(u^{-5})$ beyond radius $u\ge8$.
+The comparison controls the mass and Thomas--Fermi tail of the
+modulated densities; their kinetic energy uses the stated hypothesis.
+For fixed comparison constants, the order $Z^{7/3}$ is necessary
+already at $\lambda=0$ by the spin-$\tfrac12$ Lieb--Thirring inequality
+\textnormal{[Imported]} and $B^0[n]=T_W[n]$.
+\end{proof}
+
+\begin{proposition}[Pointwise contrast does not follow at bounded width cost
+\textnormal{[Proved here]}]\label{prop:t3e-dips}
+There are smooth strictly positive densities $n_L$ of mass three with
+uniformly bounded $I+T_W[n_L]$ for which every positive $1$-Lipschitz
+width satisfying the contrast condition with a fixed $K>1$ costs
+$\int n_L/h^2\ge c L^2$ for all sufficiently large integers $L$.
+\end{proposition}
+
+\begin{proof}
+Choose a smooth strictly positive integrable density of mass three
+that equals a positive constant on the unit cube, has bounded
+logarithmic gradient and has a smooth exponential tail. In the cube put the
+centers of the $L^3$ equal subcubes of side $1/L$. At each center
+$c$ multiply the square root of the density by
+$1-(1-1/L)\varphi((x-c)/\epsilon)$, where
+$\epsilon=L^{-4}$, $0\le\varphi\le1$ is smooth, equals one near zero,
+and is supported in the unit ball. The supports are disjoint for
+large $L$. Renormalization to mass three has a bounded factor tending
+to one. Each $n_L$ still has a bounded logarithmic gradient for fixed
+$L$, so sufficiently small constant widths are admissible.
+The contribution to the squared-gradient integral is at most
+$C L^3\epsilon$ by rescaling each cutoff, while $I$ stays bounded
+by comparison with the original density. On a ball near each center
+the density is smaller than the surrounding plateau by a factor $L^2$.
+If $L^2>K$, the contrast condition forces $h(c)\le 2\epsilon$ by
+testing a plateau point within that distance. The same conclusion
+with an enlarged constant follows from points in the two constant
+regions if a representative is changed on a null set. By the
+Lipschitz bound, $h(x)\le C/L$ throughout the cube. The plateau
+there retains a fixed positive mass, proving the claim.
+The densities have uniformly bounded $V$; Theorem~\ref{th:t3b-exclusion}
+at fixed $N$ gives uniformly bounded near-minimizer contact and
+exchange for this family. The divergence concerns the contrast cost.
+\end{proof}
+
+\paragraph{Scope.}
+\textnormal{[Proved here]} The theorem gives the sharp scale
+$C(I+T_W[n])$ whenever its width integrals satisfy
+$E+A_{2/3}+\sqrt{EA_1}\le C(I+T_W[n])$, as in the corollary.
+It imposes neither a finite-mixture representation nor a prescribed
+tail rate. The width may be larger than the one-electron radius
+in the bulk and smaller near a boundary.
+\textnormal{[Conjecture]} The sharp all-coupling gap bound for arbitrary
+admissible densities remains open. Proposition~\ref{prop:t3e-dips}
+rules out obtaining it simply by choosing a pointwise-contrast
+width of uniformly bounded cost for every density.

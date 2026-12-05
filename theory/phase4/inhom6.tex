@@ -1,0 +1,171 @@
+\section{A multiscale exchange bound for concentric Gaussian components}
+\label{sec:inhom-marked}
+This section tests the Thomas--Fermi scale on multiscale densities.
+A mixture of concentric Gaussians admits a coupling-uniform
+bound with a separate diffusion speed and kinetic cost for each width.
+It implies $C\int n^{5/3}$ for a two-scale class with arbitrarily large
+contrast and an arbitrarily small fraction of the mass in the core.
+The proposed global local-spacing gradient and upper Hessian conditions
+each exclude positive smooth finite-mass densities in three dimensions.
+\textnormal{[Conjecture]} The sharp upper bound for a neutral atom with
+a unit-mass core at radius $Z^{-1}$ and bulk at $Z^{-1/3}$ remains open here.
+
+\begin{theorem}[Component-dependent diffusion \proved]\label{th:inhom-marked}
+Let $\gamma_R$ denote the centered normal probability density on
+$\mathbb R^3$ with covariance $R^2{\rm Id}$. Take
+$n=\sum_{k=1}^J m_k\gamma_{R_k}$, with $J$ finite, $R_k,m_k>0$, and
+$\sum_k m_k=N\ge2$ an integer. A common translation is allowed.
+Write $H=\frac12\iint n(x)n(y)/|x-y|\,dx\,dy$. For bare Coulomb
+interaction on $\mathbb R^3$, all $\lambda\ge0$ satisfy
+\[
+ 0\le F^\lambda[n]-B^\lambda[n]\le
+ C\sum_{k=1}^J\left[\frac{m_k}{R_k^2}
+               +m_k^{1/3}\left(\frac{H}{R_k^2}\right)^{2/3}\right],
+\]
+with a universal $C$. In particular, for $n=m\gamma_h+(N-m)\gamma_R$,
+\[
+ 1\le m\le N/2,\qquad h/R\le(m/N)^2
+ \quad\Longrightarrow\quad F^\lambda[n]-B^\lambda[n]\le C\int n^{5/3}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Add a component label at a known kinetic cost.}
+Write $n_k=m_k\gamma_{R_k}$. Give each coordinate a label
+$k\in\{1,\ldots,J\}$. Search over probabilities $P$ symmetric in the
+position--label pairs, with joint one-body mass density $n_k(x)$ for
+label $k$. Sum the usual square-root kinetic energy over all discrete
+label strings and use the ordinary spatial pair repulsion $U$. Call
+the infimum $B_{\rm m}^\lambda$. For any unmarked trial, draw the labels
+independently conditional on the positions with probabilities
+$p_k(x)=n_k(x)/n(x)$. The full spatial diagonal stays fixed. Expanding
+the gradients of the amplitudes multiplied by $\prod_i\sqrt{p_{k_i}(x_i)}$
+and summing over strings gives
+\[
+ B_{\rm m}^\lambda\le B^\lambda[n]
+   +\tfrac12\int n\sum_k|\nabla\sqrt{p_k}|^2
+ = B^\lambda[n]+\sum_k T_W[n_k]-T_W[n].
+\]
+The cross term vanishes because $\sum p_k=1$, and the last equality
+comes from expanding $\nabla(\sqrt n\sqrt{p_k})$.
+Here $\sum_k T_W[n_k]=\frac38\sum_k m_k/R_k^2$.
+Conversely, summing out labels contracts the square-root kinetic energy.
+
+Let $\mu$ be the independent product of the marked one-body probability
+law $n_k(x)\,dx/N$. A marked minimizer exists by the direct method:
+the product trial bounds the kinetic energy, the fixed marginals give
+tightness, and local Rellich compactness applies to the finitely many
+square roots. The limits preserve the marginals and the two energy terms
+are lower semicontinuous. For any marked trial with those marginals,
+\begin{equation}\label{eq:marked-relative}
+ D(P)-\sum_k T_W[n_k]=\tfrac12\int|\nabla_X\sqrt{P/\mu}|^2\,d\mu .
+\end{equation}
+This is the marginal identity in Theorem~\ref{th:inhom-whole}, now
+with score $\nabla\log n_k(x)$ in the coordinate carrying label $k$.
+In its expansion the terms with the score reduce to one-body integrals
+by the prescribed joint marginals. Thus for $\lambda>0$ every marked
+minimizer has $U(P)\le U(\mu)=(1-1/N)H$. At zero coupling choose $\mu$.
+
+\emph{Equal drift and distinct diffusion speeds.}
+Freeze the labels. For each coordinate independently let
+\[
+ x_i(t)=e^{-t}x_i+\sqrt{1-e^{-2t}}\,R_{k_i} Z_i ,
+ \qquad Z_i\ \text{standard normal in }\mathbb R^3 .
+\]
+This Markov kernel is reversible for $\mu$, since conditional on a
+label its stationary two-time Gaussian law is symmetric. The output
+$P_t$ preserves the marked one-body law. For its backward semigroup
+$S_t$, the new relative density is $S_t(P/\mu)$.
+For $u=\sqrt{P/\mu}$, differentiating the explicit Gaussian average
+and using Cauchy--Schwarz gives
+\[
+ |\nabla_X\sqrt{S_t(u^2)}|^2\le e^{-2t}S_t(|\nabla_Xu|^2)
+\]
+in each label block. This extends from smooth amplitudes by compact
+cutoff, local mollification and lower semicontinuity in the Gaussian
+weighted Sobolev space. Integration in $\mu$ and
+\eqref{eq:marked-relative} give $D(P_t)\le D(P)$.
+For $\lambda>0$, minimality therefore gives $U(P_t)\ge U(P)$.
+At $\lambda=0$ the chosen product is stationary and equality holds.
+
+\emph{Count close pairs within each label's test radius.}
+Let $w(z)=1/|z|$. Conditional on the initial positions and labels, the
+mean interaction of a pair after the step is
+$e^t(e^{\tau_{ij}\Delta}w)(x_i-x_j)$, with
+\[
+ \tau_{ij}=\tfrac12(e^{2t}-1)(R_{k_i}^2+R_{k_j}^2).
+\]
+Consequently
+\[
+ \mathbb E_P\sum_{i<j}(w-e^{\tau_{ij}\Delta}w)(x_i-x_j)
+ \le (1-e^{-t})U(P)\le tH .
+\]
+Every summand is nonnegative by
+$w-e^{\tau\Delta}w=4\pi\int_0^\tau G_u\,du$, with $G_u$ the free
+heat kernel. For a fixed label $k$, a physical radius $0<r\le R_k$,
+and $t=r^2/R_k^2$, any pair incident to that label has
+$\tau_{ij}\ge r^2$. If its distance is at most $r$, integration over
+$[r^2/2,r^2]$ supplies at least $c/r$. With $d_i$ the nearest-neighbor
+distance, counting each pair at most twice therefore yields
+\[
+ \mathbb E_P\sum_{i:k_i=k}{\bf1}_{\{d_i\le r\}}
+ \le C H r^3/R_k^2 .
+\]
+The same count is bounded by the expected number $m_k$ of particles
+with that label. Integrate with weight $2r^{-3}$, using the cubic
+estimate up to $\min\{R_k,(m_k R_k^2/H)^{1/3}\}$ and $m_k$ thereafter.
+This bounds $\mathbb E_P\sum_{i:k_i=k}d_i^{-2}$ by the $k$th summand
+of the theorem times a universal constant. Erase the labels and apply
+the polarized disjoint-packet lift of Theorem~\ref{th:diag-rep} in the
+nearest-neighbor form used in the proof of Theorem~\ref{th:extensive-weak}.
+It keeps this spatial diagonal at an additional kinetic cost bounded by
+$C\mathbb E_P\sum_i d_i^{-2}$. Adding the initial label cost proves
+the upper bound. The spin-and-ensemble norm gives the lower bound.
+
+\emph{Two widely separated widths.}
+The potential of a unit Gaussian of width $R$ is bounded above by
+$C/R$ by rescaling its radial Coulomb potential. Thus
+$H\le C(m^2/h+N^2/R)\le C m^2/h$ under the stated width condition.
+The core's second term is at most $C m^{5/3}/h^2$. The ratio of the
+bulk's second term to $m^{5/3}/h^2$ is bounded by
+$C(N/m)^{1/3}(h/R)^{4/3}\le C$. Both first terms are controlled by
+$C\int n^{5/3}$ since both masses are at least one and
+$\int n^{5/3}\ge c[m^{5/3}/h^2+(N-m)^{5/3}/R^2]$.
+\end{proof}
+
+\paragraph{A gain over global curvature control \proved.}
+For $m=1$ and $h=R/N^2$, the two-scale bound is $C/h^2$, since
+$(u+v)^{5/3}\le 2^{2/3}(u^{5/3}+v^{5/3})$. At the origin the
+negative logarithmic Hessian is a scalar matrix whose coefficient is
+the average of $h^{-2}$ and $R^{-2}$ weighted by the two central
+densities. The core carries at least half of this weight. The $NK$
+term in Theorem~\ref{th:inhom-whole} therefore costs at least
+$N/(2h^2)$. Here the label-dependent diffusion removes that factor of $N$.
+
+\paragraph{Why a global local-spacing hypothesis fails \proved.}
+Suppose $n>0$ is $C^1$ and $|\nabla n|\le M n^{4/3}$. Then
+$|\nabla n^{-1/3}|\le M/3$, so
+$n(x)\ge(n(0)^{-1/3}+M|x|/3)^{-3}$. Its spatial integral diverges
+in three dimensions.
+
+The proposed upper Hessian bound alone has the same consequence for
+positive $C^2$ densities. Along a unit-speed line write $v(t)=n(x+te)$,
+so $v''\le K v^{5/3}$. Suppose $v'(0)<0$. While $v'<0$, the derivative
+of $E(t)=(v')^2-(3K/4)v^{8/3}$ is
+$2v'(v''-K v^{5/3})\ge0$. If $E(0)>0$, $v'$
+would stay bounded above by a strictly negative constant until $v$
+reached zero in finite time. Positivity precludes this. Taking the
+downhill direction gives $|\nabla n|\le\sqrt{3K/4}\,n^{4/3}$, and the
+preceding tail argument applies. Any finite-mass formulation using
+these local powers must relax them somewhere.
+
+\paragraph{The neutral-atom scale \proved.}
+As a scale test in the two-Gaussian model take $N=Z\ge2$, $m=1$,
+$h=Z^{-1}$ and $R=Z^{-1/3}$. Here $H\asymp Z^{7/3}$ from the bulk
+self-energy and the preceding upper estimate, while
+$\int n^{5/3}\asymp Z^{7/3}$ by the Gaussian norms.
+The component bound assigns the core a term of order $Z^{26/9}$.
+The loss comes from charging the full Hartree energy to its short-time
+test. The sharp two-scale corollary requires $h/R\le(m/N)^2$.
+The neutral-atom example has $h/R=Z^{-2/3}$. A bound on the energy
+cost of moving the core alone would address this unresolved case.

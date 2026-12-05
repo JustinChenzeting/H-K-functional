@@ -1,0 +1,14 @@
+Exact arithmetic, tolerance zero. Run .venv/bin/python experiments/dimer_algebra.py
+U=t=1, d=1/3. y=3F. Q(y)=3^6 P(y/3) = y**6 - 6*y**5 - 17*y**4 - 36*y**3 + 447*y**2 + 2250*y - 7951
+disc(Q) = 306302046022861324288 = {2: 43, 17: 1, 127: 3} (prime: exponent), nonsquare.
+p=5 degrees=[6]: (y**6 - y**5 - 2*y**4 - y**3 + 2*y**2 - 1)
+  j=3: y^(p^j) mod factor = -2*y**5 - 2*y**4 + y**2 - 2*y + 1, gcd(r_j-y,g)=1
+  j=2: y^(p^j) mod factor = y**5 + y**4 + y**3 - y**2 - 2*y - 1, gcd(r_j-y,g)=1
+p=19 degrees=[1, 5]: (y + 1) * (y**5 - 7*y**4 + 9*y**3 - 7*y**2 - 2*y - 9)
+  j=1: y^(p^j) mod factor = 3*y**4 + 8*y**3 + 9*y**2 + 2*y - 8, gcd(r_j-y,g)=1
+p=271 degrees=[1, 1, 1, 1, 2]: (y + 17) * (y + 33) * (y - 38) * (y - 32) * (y**2 + 14*y + 89)
+  j=1: y^(p^j) mod factor = -y - 14, gcd(r_j-y,g)=1
+Mod 5 proves transitivity. Degrees mod 19 and 271 give a 5-cycle and a transposition.
+A 5-cycle preserves no nontrivial block partition in degree 6. The conjugates of
+a transposition in a primitive group form a connected graph and hence generate S6.
+SymPy exact splitting-field group = S6TransitiveSubgroups.S6

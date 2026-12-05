@@ -1,0 +1,234 @@
+\section{An extensive exchange bound from marginal-preserving diffusion}
+\label{sec:inhom-diffusion}
+This section removes the period restriction for smooth densities.
+\paragraph{Attribution.} Regularizing a Coulomb plan at exact marginals goes back to
+Bindini and De Pascale \cite[Prop.~3.16]{BindiniDePascale2017} and Bindini
+\cite{Bindini2020Smoothing}, whose coordinatewise smoothing-and-resampling kernel, for a
+Gaussian marginal, is exactly an Ornstein--Uhlenbeck step. Di Marino, Gerolin and Nenna
+control collisions of the bosonic minimizer at strong coupling by a density-preserving
+exchange \cite{DiMarinoGerolinNenna2023}, and invariant or marginal-preserving Langevin
+dynamics appear in \cite{AlfonsiCoyaudEhrlacher2021,ConfortiLackerPal2025}. A short search
+found no earlier bound on the fermion--boson difference of the constrained search that is
+uniform in the coupling for the inhomogeneous densities treated in this and the following
+sections; the new ingredient is the use of such invariant diffusions, including
+label-dependent ones, as competitors for the exact bosonic minimizer.
+
+For smooth densities between $\bar n/2$ and $2\bar n$, bounds
+on two derivatives of $\bar n/n$ at the mean-spacing scale suffice for
+an extensive gap at every coupling. The constant is independent of the
+modulation wavelength. At strong coupling the exact bosonic minimizer
+itself has a cubic tagged nearest-neighbor tail. The competitor diffuses
+one coordinate, changing its cell phase while preserving its marginal.
+\textnormal{[Conjecture]} The gap bound under the pointwise density bounds
+alone, without the derivative hypothesis, remains open here.
+
+\begin{theorem}[Diffusion at a prescribed density \proved]
+\label{th:inhom-diffusion}
+On the cubic Poisson torus of side $L$, let $N\ge2$,
+$\bar n=N/L^3$, $\ell=\bar n^{-1/3}$, and $\int n=N$. Suppose $n$ is smooth,
+$\bar n/2\le n\le2\bar n$, and $a=\bar n/n$ satisfies
+\[
+ \ell\|\nabla a\|_\infty+\ell^2\|\nabla^2 a\|_\infty\le A.
+\]
+For the fermionic ensemble and bosonic searches of
+Theorem~\ref{th:inhom-layers}, at every $\lambda\ge0$,
+\[
+ 0\le F^\lambda[n]-B^\lambda[n]\le C_A N\bar n^{2/3}.
+\]
+If $\lambda\ell\ge1$, every bosonic minimizer $P$ satisfies
+\[
+ \mathbb E_P\sum_{j\ne i}{\bf1}_{\{d(x_i,x_j)\le r\}}
+ \le C_A(r/\ell)^3\qquad(0<r\le\ell).
+\]
+If $\lambda\ell\le1$, the product plan at $n$ satisfies the same bound
+and has energy at most $B^\lambda[n]+C_A N\bar n^{2/3}$.
+\end{theorem}
+
+\begin{proof}
+Use units of length $\ell$ and energy $\ell^{-2}$. The rescaled torus
+has volume $V=N$ and side $N^{1/3}$, its density is between $1/2$ and
+$2$, and its coupling is $\kappa=\lambda\ell$. Write $w$ for its
+mean-zero Green function, $-\Delta w=4\pi(\delta_0-1/V)$.
+For a probability density $f$ on configuration space use
+$I_i(f)=4\int|\nabla_i\sqrt f|^2$, so $D(f)=\sum_i I_i(f)/8$.
+Throughout, $C_A$ may change from line to line.
+
+\emph{A kinetic bound at the minimum.}
+Let $\mathcal H[n]=\tfrac12\int n(w*n)$ and
+$T_W[n]=\tfrac12\int|\nabla\sqrt n|^2\le C_A N$.
+For every trial $f$ at $n$ we first show
+\begin{equation}\label{eq:diffusion-indirect}
+ U(f)\ge \mathcal H[n]-CN .
+\end{equation}
+Use the periodic heat kernel $K_t$ for $\Delta$ and set
+$w_1=e^\Delta w$. Integrating the Poisson equation gives
+\[
+ w-w_1=4\pi\int_0^1 K_t\,dt-4\pi/V .
+\]
+The nonzero Fourier coefficients of $w_1$ are positive. Applied to the
+empirical measure $\mu_X=\sum_j\delta_{x_j}$, positivity of its quadratic
+form and Jensen's inequality give
+$\mathbb E\sum_{i<j}w_1(x_i-x_j)\ge
+\tfrac12\int n(w_1*n)-Nw_1(0)/2$.
+Uniformly for $L'=V^{1/3}\ge1$,
+\[
+ w_1(0)=\frac{4\pi}{V}
+ \sum_{k\in(2\pi/L')\mathbb Z^3\setminus\{0\}}
+ \frac{e^{-|k|^2}}{|k|^2}\le C .
+\]
+Indeed the integer shells $j\le |k|L'/(2\pi)<j+1$ contain at most
+$Cj^2$ points for $j\ge1$, leaving
+$C(L')^{-1}\sum_{j\ge1}e^{-(2\pi j/L')^2}\le C$.
+The constant $-4\pi/V$ costs at most $2\pi N(N-1)/V$ in the pair sum,
+and $\tfrac12\int n((w-w_1)*n)\le2\pi N\|n\|_\infty$ by positivity
+and unit mass of $K_t$. These estimates prove \eqref{eq:diffusion-indirect}.
+The product $P_0=(n/N)^{\otimes N}$ has kinetic energy $T_W[n]$ and
+interaction $(1-1/N)\mathcal H[n]\le\mathcal H[n]$, again by Fourier
+positivity. Compactness on the torus gives a bosonic minimizer $P$ as
+in Theorem~\ref{th:inhom-layers}. Comparison with $P_0$ gives
+\begin{equation}\label{eq:diffusion-kin}
+ D(P)\le T_W[n]+C\kappa N,\qquad I_i(P)=8D(P)/N\le C_A(1+\kappa).
+\end{equation}
+The last equality uses the symmetry of $P$.
+
+\emph{Diffuse one coordinate at fixed marginal.}
+Write $x=x_i$ and leave the other coordinates fixed. Evolve $f_0=P$
+by the forward equation $\partial_t f_t=\Delta_x(a(x) f_t)$.
+The backward generator is $a(x)\Delta_x$. This smooth uniformly elliptic
+diffusion on the compact torus defines a positive, mass-preserving
+forward semigroup by classical parabolic theory \textnormal{[Imported]}.
+The $x$ marginal $n/N$ is stationary because $an=1$, and the other
+one-body marginals are unchanged by mass preservation in $x$.
+Label averaging makes $f_t$ an admissible symmetric trial with
+the same interaction and no larger Fisher cost.
+
+For $0\le t\le1$ the kinetic increase satisfies
+\begin{equation}\label{eq:diffusion-fisher}
+ D(f_t)-D(P)\le C_A t(1+I_i(P)).
+\end{equation}
+To see this, start with a smooth strictly positive initial law. For
+one scalar configuration derivative $\partial_j$, let $g=\partial_j f$
+and $v=g/f$. Since $\partial_t g=\Delta_x(ag)+\Delta_x((\partial_j a)f)$,
+differentiation of $\int g^2/f$ and periodic integration by parts give
+\[
+ \frac{d}{dt}\int f v^2
+ =-2\int af|\nabla_x v|^2
+  -2\int f\nabla_x v\cdot
+       \big(\nabla_x\partial_j a+(\partial_j a)\nabla_x\log f\big).
+\]
+For derivatives outside particle $i$ the second term vanishes.
+For its three derivatives, completing the square bounds their summed
+derivative by $C_A(1+I_i(f))$, since $a\ge1/2$.
+Gronwall's inequality gives \eqref{eq:diffusion-fisher}.
+For general finite-Fisher input, approximate it by positive heat
+mollifications in configuration space. Their coordinate Fisher costs
+are at most the input costs by convexity under translations. The forward
+semigroup contracts $L^1$, so lower semicontinuity of Fisher energy
+gives the same estimate at the limit.
+
+\emph{Coulomb saving near a pair.}
+Set $\alpha=\min a$, $\beta=\max a$ and fix another particle at $y$.
+For a smooth heat mollification $w_\epsilon=e^{\epsilon\Delta}w$,
+the function
+\[
+ b(t,x)=(e^{\alpha t\Delta}w_\epsilon)(x-y)
+              +4\pi(\beta-\alpha)t/V
+\]
+is a supersolution for the backward generator with initial value
+$w_\epsilon(x-y)$. In fact
+\[
+ (\partial_t-a(x)\Delta_x)b
+ =4\pi(\beta-a(x))/V+4\pi(a(x)-\alpha)K_{\epsilon+\alpha t}(x-y)
+ \ge0 .
+\]
+By the \href{https://www.mileshwheeler.com/ma40203/sec-parweak.html}{parabolic comparison principle}
+\textnormal{[Imported]}, if $S_t$ is the backward semigroup then
+\[
+ S_t[w_\epsilon(\cdot-y)](x)-w_\epsilon(x-y)
+ \le 4\pi\beta t/V-4\pi\int_0^{\alpha t}K_{\epsilon+s}(x-y)\,ds .
+\]
+Take $t=r^2$, $0<r\le1$. On $d(x,y)\le r$, for
+$s\in[\alpha t/2,\alpha t]$ and $0<\epsilon\le\alpha t/2$,
+the nearest image in the periodized Gaussian gives
+$K_{\epsilon+s}(x-y)\ge c r^{-3}$ with an absolute $c>0$, since
+$1/2\le\alpha\le\beta\le2$. Thus the integral supplies at least $c'/r$
+on this event. Integrate against $P$, sum over $j\ne i$, and let
+$\epsilon\downarrow0$. Expectations of $w_\epsilon$ converge to those
+of $w$ at both endpoints. For a finite-Fisher law the Coulomb expectation
+is continuous under translation of one coordinate by the local Hardy
+form bound and $H^1$ translation continuity. Heat mollification averages
+this continuous function on the compact torus. Pairs disjoint from $i$
+keep their joint laws. It follows that
+\begin{equation}\label{eq:diffusion-saving}
+ U(f_t)-U(P)\le C r^2-\frac{c}{r}
+    \mathbb E_P\sum_{j\ne i}{\bf1}_{\{d(x_i,x_j)\le r\}},
+\end{equation}
+where the background contributes at most $4\pi\beta (N-1)t/V$.
+Testing bosonic minimality against the label average of $f_t$ gives
+$0\le D(f_t)-D(P)+\kappa(U(f_t)-U(P))$.
+Substituting \eqref{eq:diffusion-fisher} and \eqref{eq:diffusion-saving}
+and dividing by $\kappa/r$ bounds the count by
+$C_A r^3[1+(1+I_i(P))/\kappa]$ for $\kappa>0$.
+Equation \eqref{eq:diffusion-kin} makes the bracket uniformly bounded
+when $\kappa\ge1$.
+
+\emph{Weak coupling and the fermionic lift.}
+For $0\le\kappa\le1$, marginal Fisher contraction in each coordinate
+gives $D(f)\ge T_W[n]$. Hence \eqref{eq:diffusion-indirect} and the
+product energies give $D(P_0)+\kappa U(P_0)\le B^\kappa[n]+CN$ in
+rescaled units. Conditional on $x_i$, the expected product-plan count
+is $(N-1)\int_{B_r(x_i)} n/N\le2|B_r|\le(8\pi/3)r^3$.
+In either coupling regime use the selected plan, denoted by $Q$.
+For $d_i=\min_{j\ne i}d(x_i,x_j)$, the event $d_i\le r$ requires at
+least one neighbor. Layer-cake integration gives
+\[
+ \mathbb E_Q\min(1,d_i)^{-2}
+ =1+2\int_0^1r^{-3}\Pr_Q(d_i<r)\,dr\le C_A .
+\]
+Choose a smooth real $L^2$-normalized bump supported in the unit ball.
+At each $x_i$ center a normalized periodized copy $b_i$ with radius
+$\rho_i=\min(1,d_i)/4$. Each radius is below the injectivity radius,
+and any two packet balls have positive separation off collisions. The
+real exterior vector $V_X=b_1\wedge\cdots\wedge b_N$ has unit norm and
+is alternating in the particle labels. For each scalar derivative the
+differentiated wedge terms are orthogonal since different packets and
+their derivatives have disjoint supports and
+$\langle b_i,\partial b_i\rangle=0$. Translation and dilation of
+the bump give $\|\nabla_X b_i\|^2\le C\rho_i^{-2}
+(1+|\nabla_X\rho_i|^2)$, with $|\nabla_X\rho_i|\le\sqrt2/4$ by
+the Lipschitz bound for a minimum of pair distances.
+Off collisions the cost of $\Psi=\sqrt Q\,V_X$ is therefore at most
+$D(Q)+C_A N$. Write $d_*=\min_i d_i$ and let $\chi_\delta$ be a Lipschitz
+cutoff of $d_*$ vanishing below $\delta$ and equal to one above $2\delta$.
+Put $\Psi_\delta=\chi_\delta\Psi$, extended by zero near collisions. For fixed
+$N$, $\Psi_\delta\to\Psi$ in $L^2$, $\chi_\delta\nabla\Psi$ converges by domination
+by the off-collision gradient, and
+$\|\Psi\nabla\chi_\delta\|_2^2\le C\delta^{-2}\Pr_Q(d_*<2\delta)\le C_A N\delta\to0$.
+Hence $\Psi\in H^1$ with the stated kinetic bound. (At finite $\delta$ the
+diagonal would be $\chi_\delta^2Q$; only the limit is used.)
+Expand $\Psi$ in a fixed orthonormal basis of the separable exterior space.
+Each coefficient is alternating in the particle coordinates and takes all
+spins up. Parseval gives a trace-class fermionic ensemble of unit trace,
+diagonal $Q$, the same interaction, and kinetic energy $\|\nabla\Psi\|_2^2/2$.
+This proves the upper bound. Taking the spin-and-ensemble norm of a
+fermionic trial gives the bosonic lower bound. Restoring units proves
+the theorem.
+\end{proof}
+
+\paragraph{Slow modulation \proved.}
+For $n(x)=\bar n[1+\varepsilon g(x/(M\ell))]$, take a fixed smooth
+periodic $g$ and amplitudes and tori for which the density has the stated
+mean and bounds. If $M\ge1$ and $|\varepsilon|$ is bounded, the first
+and second scaled derivatives of $a$ are bounded in terms of
+$|\varepsilon|$ and $\|g\|_{C^2}$ uniformly in $M$, by the chain rule.
+The gap estimate thus includes genuinely three-dimensional modulations
+of arbitrarily long compatible wavelength.
+
+\paragraph{A fixed cell profile at every period \proved.}
+Let $f$ be a fixed smooth function on the unit cubic torus, with mean
+one and $1/2\le f\le2$. For $n(x)=\bar n f(x/h)$ and $h=L/m$,
+$m$ a positive integer, the bound is $C_fN\bar n^{2/3}$ for all $h$.
+When $h\le\ell/3$, Theorem~\ref{th:inhom-discrete} applies with $K=1/3$.
+When $h\ge\ell/3$, the derivative hypothesis above holds with
+$A=3\|\nabla(1/f)\|_\infty+9\|\nabla^2(1/f)\|_\infty$.
+Thus the same constant covers every ratio $h/\ell$ for this profile.

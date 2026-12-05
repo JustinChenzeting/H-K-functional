@@ -1,0 +1,37 @@
+Write $Q_0=T+W$ for the internal energy. Define $\FLL(n)$ by taking the infimum of $Q_0$ over normalized form vectors of density $n$ and $\FL(n)$ by taking it over states of that density and finite kinetic energy. An empty search has value $+\infty$.
+
+\begin{lemma}[Compactness with tight one-body densities \known]\label{lem:compact}
+Suppose $\sup_k T[\Gamma_k]<\infty$ and $\lim_{R\to\infty}\sup_k\int_{|x|>R}n_{\Gamma_k}=0$. A subsequence converges in trace norm to a state $\Gamma$. Its densities converge in $L^1$. For pure states one can extract normalized vectors converging strongly in $L^2$ and weakly in $H^1$.
+\end{lemma}
+\begin{proof}
+Let $\chi_R$ be the configuration-space indicator of all $|x_i|\le R$ and $\Pi_L$ the Fourier projection onto $|\xi|\le L$ in $3N$ dimensions. Pointwise $1-\chi_R\le\sum_i\one_{\{|x_i|>R\}}$, hence $\Tr((1-\chi_R)\Gamma_k)\le\int_{|x|>R}n_{\Gamma_k}$. Plancherel gives $\Tr((1-\Pi_L)\Gamma_k)\le2T[\Gamma_k]/L^2$. Both operators preserve antisymmetry. The operator $K=\chi_R\Pi_L$ is Hilbert--Schmidt since its kernel is a finite spin identity times $\chi_R(X)\check{\one}_{|\xi|\le L}(X-Y)$ up to Fourier normalization. Its squared kernel norm is finite by Fubini and Plancherel. With $\|\cdot\|_{\rm HS}$ the Hilbert--Schmidt norm,
+\[
+ \|(I-K)\Gamma_k^{1/2}\|_{\rm HS}\le
+ \Tr((1-\chi_R)\Gamma_k)^{1/2}+\Tr((1-\Pi_L)\Gamma_k)^{1/2}
+\]
+by $I-K=(I-\chi_R)+\chi_R(I-\Pi_L)$. Given $\epsilon>0$, choose $R,L$ making this less than $\epsilon$ uniformly. Approximation of the compact $K$ in operator norm by finite-rank operators gives a finite-rank orthogonal projection $P$ with $\|(I-P)K\|<\epsilon$. Thus $\|(I-P)\Gamma_k^{1/2}\|_{\rm HS}<2\epsilon$. Factoring $(I-P)\Gamma_k+P\Gamma_k(I-P)$ into Hilbert--Schmidt factors gives $\|\Gamma_k-P\Gamma_kP\|_1<4\epsilon$ since $\|\Gamma_k^{1/2}\|_{\rm HS}=1$. The compressions form a bounded set in a finite-dimensional space, hence admit finite $\epsilon$-nets. Total boundedness and completeness of trace class give the subsequence. Positivity and trace one pass to the limit. Testing against $\|b\|_\infty\le1$ gives
+$\|n_\Gamma-n_{\Gamma'}\|_1\le N\|\Gamma-\Gamma'\|_1$. For pure vectors the same estimates say $\|(I-P)\psi_k\|<2\epsilon$, giving total boundedness in $L^2$ directly. A further weak $H^1$ subsequence exists by the uniform kinetic bound and has the same limit.
+\end{proof}
+
+\begin{theorem}[Existence and structure \known]\label{th:attain}
+Both searches have domain $I_N$ and are minima there. The ensemble functional is convex and weakly lower semicontinuous on $X$. For $n\in I_N$,
+\[
+ \TW[n]\le\FL(n)\le\FLL(n)\le A_N\TW[n]
+ +N(N-1)\sqrt{2A_N\TW[n]/N}.
+\]
+\end{theorem}
+\begin{proof}
+The kinetic lower bound and determinant representation come from Section~\ref{sec:represent}. For the latter determinant the pair bound
+$\langle |x_i-x_j|^{-1}\rangle_\Phi\le2\|\nabla_i\Phi\|$ follows from Cauchy--Schwarz and the three-dimensional Hardy inequality in the $i$ slice. For completeness, $\operatorname{div}(x/|x|^2)=1/|x|^2$ distributionally (the flux at radius $r$ is $4\pi r$), so integration by parts and Cauchy--Schwarz give $\|u/|x|\|_2\le2\|\nabla u\|_2$ for smooth compactly supported $u$ and then by density and Fatou on $H^1$. Translate the origin to $x_j$ and integrate slices. Each $\|\nabla_i\Phi\|^2=2T[\Phi]/N$ by symmetry. Summing gives the displayed upper bound.
+
+For a fixed-density minimizing sequence $W\ge0$ bounds its kinetic energy by its internal energy, and $\int_{|x|>R}n\to0$. Apply Lemma~\ref{lem:compact}. For pure states weak $H^1$ convergence gives the kinetic lower bound by the norm inequality. From strong $L^2$ convergence extract an almost everywhere convergent subsequence (choose successive differences summable in $L^2$) and apply Fatou to $W|\psi_k|^2$ after choosing a subsequence realizing the lower energy limit. In fact $W$ is also weakly lower semicontinuous on vectors in $L^2$: it is the supremum of the squared norms $\|\min(W,m)^{1/2}\psi\|^2$, each weakly lower semicontinuous since its multiplier is bounded. For ensembles, each $\Tr(\min(A,m)\Gamma)$ is trace-norm continuous for $A=T,W$. The supremum in $m$ is lower semicontinuous; nonnegativity allows addition. This also proves separately the corresponding lower bounds without pointwise density matrices. In either case the limit has the required density and attains the infimum.
+
+Mixing minimizing states gives convexity, including the extended-valued convention. For $n_k\to n$ in $X$ with finite lower limit of $\FL(n_k)$, take a subsequence attaining that limit and minimizers of bounded energy. The $L^1$ convergence gives uniform tightness by bounding the tail by $\|n_k-n\|_1+\int_{|x|>R}|n|$ and treating finitely many exceptions. Compactness and the same lower bound give $\FL(n)\le\liminf_k\FL(n_k)$, even if initially $n$ was outside the domain. This proves norm lower semicontinuity on the metric space $X$. Each norm-closed convex sublevel is weakly closed by Hahn--Banach separation, which proves the assertion for the full weak topology.
+\end{proof}
+
+\begin{corollary}[Finite convex envelope \known]\label{cor:finiteconvex}
+The infimum of finite convex combinations of pure-search values with barycenter exactly $n$ also equals $\FL(n)$.
+\end{corollary}
+\begin{proof}
+Convexity and $\FL\le\FLL$ give the lower bound. For $n\in I_N$ take an attaining $\Gamma$ and retain the first $m$ eigenvectors of its spectral expansion. Write $p$ for the remaining probability and $K$ for its unnormalized kinetic energy. Both tend to zero, since $\Gamma$ has finite kinetic energy. If $p>0$, divide the remaining state by $p$ to obtain its density $n'$ of mass $N$. Lemma~\ref{lem:ho} gives $\TW[n']\le K/p$. Theorem~\ref{th:attain} supplies a single pure state of density $n'$ with weighted internal cost at most $A_N K+N(N-1)\sqrt{2 A_N p K/N}$. Replace the tail by this pure state with weight $p$. The finite mixture still has exactly density $n$ and exceeds $\FL(n)$ by at most the displayed quantity, which tends to zero. A zero tail needs no replacement. Outside the common domain a finite mixture of finite-energy states cannot have the prescribed density by Lemma~\ref{lem:ho}.
+\end{proof}

@@ -1,0 +1,230 @@
+\section{Pooling particles with close neighbors}
+\label{sec:t3f-contact}
+This section improves the unconditional bound of Theorem~\ref{th:t3b-exclusion} from a factor
+$N^{4/3}$ to the Thomas--Fermi kinetic and local exchange scales. The branch
+$C(I+\lambda P_4)$ is already in Theorem~\ref{th:extensive-weak}; the new content is the cap at
+$\lambda=V$, which makes the bound uniform in the coupling.
+
+Write $I=\int_{\mathbb R^3}n^{5/3}$, $P_4=\int n^{4/3}$,
+$V=\||\cdot|^{-1}*n\|_\infty$, and $H=\tfrac12\int n(w*n)$,
+where $w(x)=|x|^{-1}$. Take integer mass $N\ge2$ and $\sqrt n\in H^1$.
+There are no contrast, support or width hypotheses.
+
+\begin{theorem}[Configuration-dependent repair \textnormal{[Proved here]}]
+\label{th:t3f-repair}
+Let $P$ be any symmetric law of one-body density $n$, with finite
+square-root kinetic energy $D(P)$ and $U(P)\le H$. There is a symmetric
+law $Q$ of the same density such that
+\begin{align}
+ U(Q)&\le U(P),\qquad D(Q)\le D(P)+C V P_4,
+ \label{eq:t3f-trial}\\
+ \mathbb E_Q\sum_i d_i^{-2}&\le C(I+V P_4),\qquad
+ d_i=\min_{j\ne i}|x_i-x_j| . \nonumber
+\end{align}
+Consequently, for the bare Coulomb ensemble searches and every
+$\lambda\ge0$ there is a bosonic law $Q_\lambda$ at $n$ with
+\begin{align*}
+ D(Q_\lambda)+\lambda U(Q_\lambda)-B^\lambda[n]
+       +\mathbb E_{Q_\lambda}\sum_i d_i^{-2}
+ &\le C\big[I+P_4\min(\lambda,V)\big],\\
+ 0\le F^\lambda[n]-B^\lambda[n]
+ &\le C\big[I+P_4\min(\lambda,V)\big]\le C' N^{2/3}I .
+\end{align*}
+All constants are universal. The law in \eqref{eq:t3f-trial} can be
+constructed without specifying a coupling.
+\end{theorem}
+
+\begin{proof}
+Let $R(x)$ enclose one electron. Then $R(x)\ge1/V$, since the enclosed
+mass contributes at least $1/R(x)$ to the potential at $x$. We use
+two estimates at the initial law:
+\begin{equation}\label{eq:t3f-input}
+ \int n R^{-2}\le C I,\qquad
+ \mathbb E_P\sum_i d_i^{-1}\mathbf1_{\{d_i\le c_0 R(x_i)\}}
+       \le C P_4 .
+\end{equation}
+The first is Theorem~\ref{th:t3-localization}. For the second, give
+$P$ its independent conditional one-electron-radius marks as in
+Lemma~\ref{lem:t3d-field}. The mark at $x_i$ has smearing radius
+$R_{k_i}/16\ge R(x_i)/20$ since $|x_i-c_{k_i}|\le R_{k_i}/4$.
+Thus a nearest pair counted on the left with $c_0=1/40$ is included
+in that lemma. Each unordered pair is used at most twice.
+Summing out the auxiliary marks leaves the spatial law unchanged.
+
+We need the following bookkeeping from the proof of
+Lemma~\ref{lem:t3e-pool}. For any binary-marked input, let $m$ be its
+mean number of marked particles, and let $U_{gg}$ be its mean
+interaction of pairs with neither endpoint marked. The lemma's output
+satisfies the stronger interaction comparison
+\begin{equation}\label{eq:t3f-pooling}
+                        U_{\rm out}\le U_{gg}+C_0 mV.
+\end{equation}
+Indeed, the pairs of kept positions form a subset of the original
+unmarked pairs. All pairs touching a fresh draw have total mean cost
+at most $C_0mV$ by that proof. Its fallback product for $m>N/2$ costs
+at most $NV/2\le mV$. The same construction bounds the output nearest
+moment by $CI$ plus the input nearest moment restricted to pairs
+of unmarked particles, and does not increase the marked Fisher energy.
+These comparisons only use the law \emph{after} the marks have been
+assigned. The marks may depend on the entire input configuration.
+
+Put $a=c_*/V$ with a fixed $c_*>0$ satisfying
+$2c_*\le c_0$ and $C_0 c_*\le1/8$. Choose a Lipschitz angle
+$\theta$ equal to $\pi/2$ on $[0,1]$, zero on $[2,\infty)$,
+with values in $[0,\pi/2]$ and bounded slope. Given $X$, mark the
+particles independently with probabilities $\sin^2\theta(d_i/a)$.
+Thus a particle with $d_i\le a$ is certainly marked, and a marked
+particle always has $d_i\le2a$ almost surely. The marked law is
+symmetric under simultaneous permutations of positions and marks.
+Its kinetic increment is exactly
+\[
+ \tfrac12\,\mathbb E_P\sum_i\left(
+ |\nabla_X\sin\theta(d_i/a)|^2+|\nabla_X\cos\theta(d_i/a)|^2\right).
+\]
+To see this, multiply $\sqrt P$ by the product of the selected sine
+and cosine amplitudes and sum over binary strings. Cross terms vanish
+by differentiation of $\sin^2+\cos^2=1$, also between different
+factors that depend on the same positions. Each $d_i$ is
+$\sqrt2$-Lipschitz on configuration space as the minimum of functions
+with that Lipschitz constant. The increment is therefore at most
+$C a^{-2}\mathbb E_P\#\{i:a<d_i<2a\}$. Since $2a\le c_0 R(x_i)$,
+\eqref{eq:t3f-input} bounds the count by $C aP_4$ and the increment
+by $C V P_4$.
+
+Every marked particle has an incident nearest pair of energy at least
+$1/(2a)$. Counting each pair at most twice gives
+$U(P)-U_{gg}\ge m/(4a)$. Hence \eqref{eq:t3f-pooling} yields
+$U(Q)\le U(P)-m/(8a)$, paying for the newly introduced interactions
+even at arbitrarily large $\lambda$. For an unmarked particle $i$,
+all unmarked-neighbor distances are at least its original $d_i\ge a$
+almost surely. Its inverse squared nearest distance among unmarked
+neighbors, with value zero when there is none, is bounded by
+\[
+ (c_0 R(x_i))^{-2}
+  + a^{-1}d_i^{-1}\mathbf1_{\{d_i\le c_0R(x_i)\}} .
+\]
+Sum, then apply \eqref{eq:t3f-input} and the pooling lemma's $CI$
+bound for fresh pairs. This proves \eqref{eq:t3f-trial} and the
+claimed contact estimate.
+
+At positive coupling an exact bosonic minimizer exists by the usual
+fixed-marginal compactness argument; it has $U(P)\le H$ by product
+comparison and $D(P)\ge T_W[n]$. Apply the repair to it.
+Alternatively the bosonic product has kinetic energy $T_W[n]$ and
+interaction at most $H$, while the Lieb--Oxford bound
+$U\ge H-CP_4$ \cite{LiebOxford1981} \textnormal{[Imported]} holds at every trial
+(Lemma~\ref{lem:t3d-field} also proves it).
+The product's nearest moment is at most $CI$ by the maximal-function
+bound in Section~\ref{sec:t3-localization}. Taking the product when
+$\lambda\le V$ proves the near-minimizer assertion, including zero.
+The diagonal-preserving polarized lift used in Section~\ref{sec:inhom-cusp}
+adds at most a universal multiple of the nearest moment to its kinetic
+energy, and the spin-and-ensemble norm gives the lower ordering.
+Finally $P_4\le N^{1/2}I^{1/2}$ by Cauchy--Schwarz.
+Splitting the potential at radius $s$ gives
+$V\le C I^{3/5}s^{1/5}+N/s$; taking $s=N^{5/6}I^{-1/2}$ gives
+$V\le C N^{1/6}I^{1/2}$. This proves the unconditional $N^{2/3}$
+factor.
+\end{proof}
+
+\paragraph{Size of the remaining loss \textnormal{[Proved here]}.}
+For $n=Nf$ with fixed smooth unit-mass profile of compact support,
+$V P_4/I$ is a positive constant times $N^{2/3}$. Thus the density
+majorant in Theorem~\ref{th:t3f-repair} genuinely has this scaling.
+On every class satisfying $V P_4\le C_1(I+T_W[n])$ the theorem
+instead gives the sharp all-coupling scale, with no pointwise
+regularity condition on the density.
+
+\begin{corollary}[Close-pair suppression in the exact bosonic minimum
+\textnormal{[Proved here]}]\label{cor:t3f-exact}
+Let $\lambda>0$, let $P$ be any bosonic minimizer at $n$, and put
+$a=c_*/V$ as in the proof. Then
+\[
+ \mathbb E_P\#\{i:d_i\le a/2\}
+       \le C a P_4\,\exp(-c\sqrt{\lambda a}) .
+\]
+This count is for the exact minimizer. Its inverse-square moment is
+a different observable from the count.
+\end{corollary}
+
+\begin{proof}
+Write $M(s)=\mathbb E_P\#\{i:d_i\le s\}$. For $0<s<s+t\le a$
+repeat the marking with angle equal to $\pi/2$ up to $s$ and zero
+from $s+t$ onward, interpolated with slope at most $C/t$.
+The kinetic increment is at most $Ct^{-2}(M(s+t)-M(s))$.
+The removed interaction is at least $m/(2(s+t))$, and the new
+mean interaction cost is at most $C_0mV$. Thus the net saving is
+at least $c m/a$, with $m\ge M(s)$. Comparing the pooled law with
+the exact minimum gives
+\[
+                 M(s+t)\ge (1+c\lambda t^2/a)M(s).
+\]
+When $\lambda a\ge16$ take $t=\sqrt{a/\lambda}$ and iterate
+$\lfloor a/(2t)\rfloor$ times from $s=a/2$. Use $M(a)\le CaP_4$
+from \eqref{eq:t3f-input}. For $\lambda a<16$ the latter bound
+suffices upon enlarging the constant. This is a configuration-mark
+proof of suppression at strong coupling; density-preserving exchanges
+for strong-coupling collision estimates are also used in
+\cite{DiMarinoGerolinNenna2023}.
+\end{proof}
+
+\begin{proposition}[Obstruction to a density-only good/bad split
+\textnormal{[Proved here]}]\label{prop:t3f-split}
+Let $f_L$ be the mass-three unit-cube dip densities from
+Proposition~\ref{prop:t3e-dips}: a fixed positive plateau with $L^3$
+disjoint dips of radius $L^{-4}$ and relative depth $L^{-2}$.
+For any subdensity $0\le g\le f_L$ admitting the contrast width
+of Theorem~\ref{th:t3e-intrinsic} with fixed $K>1$,
+\begin{equation}\label{eq:t3f-minorant}
+ \int_{[0,1]^3}g \le C L^{-2}\left(K+\int g/h^2\right).
+\end{equation}
+There are therefore smooth strictly positive densities $n$ for which
+no decomposition $n=g+n_b$ satisfies, with fixed universal constants
+and a fixed contrast constant, both
+\[
+  \int g/h^2\le C(I+T_W[n]),\qquad
+  \left(\int n_b\right)V\le C(I+T_W[n]).
+\]
+A coupling-dependent split cannot in general give both the first inequality and
+\[
+ \lambda\Big(\int n_b\Big)V\le C(I+T_W[n])\quad\text{uniformly in }\lambda .
+\]
+\end{proposition}
+
+\begin{proof}
+On the cube where $g>0$, separate the points with $h\le 4/L$;
+their integral is at most $16L^{-2}\int g/h^2$. For a point $x$
+in the remaining set, choose a point $y$ on the low plateau in the
+nearest dip, with $|x-y|\le2/L$. The whole dip core is in the positive
+domain of the width, since $h(x)>4/L$ and $h$ is at most the distance
+to its complement. Choose $y$ where $g(y)\le f_L(y)\le C L^{-2}$.
+The Lipschitz property gives $h(y)>|y-x|$, so contrast at $y$
+gives $g(x)\le C K L^{-2}$. Null sets do not affect the argument.
+This proves \eqref{eq:t3f-minorant}. The cube carries a fixed positive
+mass of $f_L$, whereas $I[f_L]+T_W[f_L]$ is bounded independently
+of $L$. Consequently, any such good component of bounded width cost
+leaves a bad mass bounded below by a fixed positive constant for
+large $L$. Also $V[f_L]$ is bounded above and away from zero by the
+common upper envelope and the mass in the cube. This already rules
+out a uniform estimate for $\lambda(\int n_b)V$ at fixed sufficiently
+large $L$ as $\lambda$ grows.
+
+For the claim without $\lambda$, dilate to
+$n(x)=\ell^{-3}f_L(x/\ell)$. Pull a proposed good component and width
+back to $\ell^3g(\ell x)$ and $h(\ell x)/\ell$. The first inequality
+gives a bounded width cost in the undilated coordinates; both that
+cost and $I+T_W$ scale as $\ell^{-2}$ in physical units. The bad mass
+remains bounded below, while $V[n]=V[f_L]/\ell$. Taking $\ell=L$
+and sending $L$ to infinity contradicts the second inequality. This
+tests the sufficient bound on pooling cost. The actual gap of these
+fixed-particle-number densities is bounded by $C I$ by
+Theorem~\ref{th:t3f-repair}.
+\end{proof}
+
+\paragraph{Remaining question.}
+\textnormal{[Conjecture]} The sharp all-coupling bound for arbitrary
+densities is $C(I+T_W[n])$. The repair above pays for a pool of mass
+$m$ by removing incident repulsion of order $m V$. It consequently
+uses a contact threshold of order $1/V$. The first-moment estimate
+at the one-electron radius then costs $V P_4$ when converted to
+an inverse-square estimate.

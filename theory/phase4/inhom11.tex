@@ -1,0 +1,288 @@
+\section{Exchange at bounded local contrast}
+\label{sec:t3c-contrast}
+This section removes the factor $N^{4/3}$ of Theorem~\ref{th:t3b-exclusion} for densities of
+bounded local contrast at the natural spacing.
+
+\begin{theorem}[Bounded contrast at one spacing scale \textnormal{[Proved here]}]
+\label{th:t3c-contrast}
+Let $n$ on $\mathbb R^3$ have mass $N\ge2$ an integer,
+$\sqrt n\in H^1$, and a positive representative. Suppose $s>0$, $A\ge1$ satisfy
+\begin{equation}\label{eq:t3c-hyp}
+ n(y)\le A n(x)\quad (|x-y|\le s),\qquad
+ s^3\int n^2\le A N .
+\end{equation}
+Put $W_s=T_W[n]+N/s^2$. At every $\lambda\ge0$ there is a symmetric
+law $Q$ with one-body density $n$ such that, for
+$d_i=\min_{j\ne i}|x_i-x_j|$ and the bare Coulomb interaction,
+\begin{equation}\label{eq:t3c-conclusion}
+ D(Q)+\lambda U(Q)\le B^\lambda[n]+C_A W_s,\qquad
+ \mathbb E_Q\sum_i d_i^{-2}\le C_A W_s .
+\end{equation}
+Consequently $0\le F^\lambda[n]-B^\lambda[n]\le C_A W_s$ for the
+spin-$\tfrac12$ ensemble search. In particular, if \eqref{eq:t3c-hyp}
+holds at $s=(N/(\int n^{5/3}+T_W[n]))^{1/2}$, then the bound is
+$C_A(\int n^{5/3}+T_W[n])$ with no factor growing with $N$.
+\end{theorem}
+
+\begin{proof}
+Rescale $x$ by $s$, $n$ to $s^3n(s\cdot)$, and the coupling to
+$\kappa=\lambda s$. Write $W=N+T_W[n]$ in these units. All constants
+below may depend on $A$ only, except where an additional fixed Gaussian
+exponent is indicated. Denote by $G_t$ the heat kernel for $\Delta$,
+write $h_t=G_t*h$ for one-body functions, and set $w(z)=1/|z|$.
+
+\emph{Bounds at the starting law.}
+Take a symmetric bosonic minimizer $P$, using the product at zero coupling.
+Existence follows by tightness from the fixed marginal, local Sobolev
+compactness, and lower semicontinuity. Write $m=\sum_i\delta_{x_i}$,
+$H=\tfrac12\int n(w*n)$, and $U_k$ for the mean unordered pair sum
+of a kernel $k$. Product comparison and $D(P)\ge T_W[n]$ give
+$U(P)\le H$. The following estimates are the heat splitting of
+Section~\ref{sec:inhom-cusp}:
+\begin{equation}\label{eq:t3c-initial}
+ U(P)\ge H-CN,\quad
+ \mathcal E_1(P)\le CN,\quad
+ \mathbb E_P\sum_{i<j}e^{-b|x_i-x_j|^2}\le C_b N\quad(b>0).
+\end{equation}
+Indeed, put $v_T=w-w_T=4\pi\int_0^T G_u\,du$ and
+$\mathcal E_T(P)=\tfrac12\mathbb E\langle m-n,w_T*(m-n)\rangle\ge0$.
+Expanding the square gives
+$U_{v_T}(P)+\mathcal E_T(P)=U(P)-H+Nw_T(0)/2+\tfrac12\int n(v_T*n)$.
+The last term is at most $2\pi T\|n\|_2^2$. For the Gaussian estimate
+take $T$ large depending on $b$ and retain $[T/2,T]$ in $v_T$.
+If $0\le\kappa\le1$ the product law thus costs at most $B^\kappa[n]+CN$.
+Its expected pair count within $r$ is at most $|B(0,r)|\|n\|_2^2/2$;
+integrating the nearest-neighbor count, capped by $N$, gives $CN$.
+It remains to treat $\kappa\ge1$.
+
+\emph{A heat step with an exact return to the prescribed marginal.}
+Select either all coordinates, or those with a specified discrete
+mark. Call them active, with total one-body density $h$. For a duration
+$t\le1$ run independent heat motion on the active coordinates. From an
+observation $y$ return the coordinate independently with kernel
+$G_t(y-z)h(z)\,dz/h_t(y)$. Inactive coordinates stay fixed. This forward smoothing followed by conditional
+resampling is the coordinatewise smoothing operator of Bindini
+\cite{Bindini2020Smoothing} (see also \cite{BindiniDePascale2017}), who also bounds its
+kinetic cost; we prove the form needed here. Denote
+the output by $P^{\rm ret}$, keeping any marks. The forward and return
+marginals of an active coordinate are proportional to $h_t$ and $h$.
+For an input $P^{\rm in}$ with these prescribed input marginals,
+\begin{equation}\label{eq:t3c-fisher}
+ D(P^{\rm ret})\le D(P^{\rm in})+T_W[h]-T_W[h_t].
+\end{equation}
+To see this, let $\mu$ be the product of the marked one-body
+probabilities and $\mu_t$ its forward law. The relative identity
+of Section~\ref{sec:inhom-marked} gives
+$D(S)-\sum_kT_W[n_k]=\tfrac12\int|\nabla\sqrt{S/\mu}|^2d\mu$
+at the prescribed marked marginals $n_k$. It follows by the
+square-root product rule and the one-body marginal gradient identity;
+all densities used below are locally bounded above and away from zero
+for their positive marks and have finite one-body Fisher energy.
+Let $S$ be the forward input law after heat smoothing. On each mark
+string let $H_t$ denote convolution in its active coordinates.
+The returned density relative to $\mu$ is $H_t(S/\mu_t)$ by the
+displayed conditional kernel. Gradients commute with $H_t$ in all
+coordinates and Cauchy--Schwarz gives
+$|\nabla\sqrt{H_t(u^2)}|^2\le H_t(|\nabla u|^2)$.
+Integration against $\mu$ gives the right side integrated against
+$\mu_t$. The inequality follows first for smooth $u$ and then by
+cutoff and local Sobolev approximation in the weighted norms.
+Convolution also lowers the absolute Fisher energy of the forward
+law on each mark string. Subtract the forward one-body kinetic terms
+and add the returned terms to obtain \eqref{eq:t3c-fisher}.
+
+We use this construction twice. The first use tests contacts of $P$.
+Set $f=\epsilon n_1$ and mark each particle independently as active
+conditional on position with probability $p(x)=f(x)/n(x)$.
+Chaining the contrast assumption along a segment gives
+$n(x-z)/n(x)\le A^{1+|z|}$ and the reciprocal bound.
+Gaussian integration consequently gives $c n\le n_u\le C n$ for
+$0\le u\le1$ and $|\nabla n_1|\le C n_1$.
+Choose the fixed $\epsilon>0$ so $c_A\le p\le1/2$.
+The marking cost is at most $CW$. In fact it equals
+$\tfrac12\int n(|\nabla\sqrt p|^2+|\nabla\sqrt{1-p}|^2)$;
+use $\nabla\log p=\nabla\log f-\nabla\log n$ and
+$\int n|\nabla\log n|^2=8T_W[n]$. Also $T_W[f]\le CN$.
+By \eqref{eq:t3c-fisher}, the returned unmarked law at $h=f$ has
+kinetic energy at most $D(P)+CW$. The second use moves every
+coordinate, with $h=n$, and costs at most $T_W[n]$ in added kinetic
+energy. Both outputs recover $n$ exactly.
+
+\emph{Intermediate laws and their fields.}
+During the return let $u\in[0,t]$ denote elapsed return time. From
+observation $y$ the intermediate kernel is
+\[
+     G_u(y-z)\frac{h_{t-u}(z)}{h_t(y)}\,dz .
+\]
+More generally the same formula from time $u$ to $v$ has $G_{v-u}$
+and denominator $h_{t-u}$. The heat semigroup identity gives the
+composition law. Differentiation on $0\le u<t$ gives the active generator
+$\Delta+\beta_u\cdot\nabla$, $\beta_u=2\nabla\log h_{t-u}$.
+The forward generator is $\Delta$. Write $B(t)=\int_0^t\|\beta_u\|_\infty du$.
+For the test $h=f$, $|\nabla f|\le C f$ gives $B(t)\le Ct$ by convolution.
+For the full return $h=n$, $|\nabla G_v|\le C v^{-1/2}G_{2v}$
+and local contrast give $B(t)\le C\sqrt t$. The bounds $c h\le h_v\le C h$
+used here hold also up to $v=2$, with enlarged constants.
+
+In both cases the intermediate return kernel from $y$ is at most
+$C G_{2u}(y-z)$: the density ratio is bounded by $C e^{C|y-z|}$.
+After the forward heat step, each active position in the return leg
+therefore has conditional density bounded by $C G_{C't}$ about its
+initial position, uniformly up to the endpoint. Conditional on
+initial positions and marks the moves are independent. Convolution
+of Gaussians and \eqref{eq:t3c-initial} give, throughout both legs,
+\begin{equation}\label{eq:t3c-smoothed-count}
+ \mathbb E\|G_{1/2}*m\|_2^2\le CN .
+\end{equation}
+Indeed its off-diagonal terms are $G_1$ of pair differences. The
+conditional mean of each is bounded by $C e^{-c|x_i-x_j|^2}$,
+including for frozen points. Here and below initial pair bounds use
+the spatial law $P$, which the random marking preserves.
+
+Let $\nu=\mathbb E m$ be the instantaneous mean measure, $m_a$ the
+active empirical measure, and
+$E=\tfrac12\mathbb E\langle m-\nu,w_1*(m-\nu)\rangle$.
+We claim that the long-range pair energy changes by at most
+$CN(t+B(t))$ from above. Differentiate its centered form $E$.
+The diffusion terms use $\Delta w_1=-4\pi G_1$: they are
+$-4\pi\mathbb E\langle G_{1/2}*(m_a-\mathbb E m_a),
+G_{1/2}*(m-\nu)\rangle+4\pi G_1(0)\mathbb E m_a(\mathbb R^3)$.
+Their absolute sum is bounded by $CN$ by \eqref{eq:t3c-smoothed-count}.
+The drift contribution, with $\beta=0$ on the forward leg, is
+\[
+ \mathbb E\int [G_{1/2}*(\beta m_a)]\cdot
+                        [\nabla w_{1/2}*(m-\nu)] .
+\]
+This follows by expanding the centered form and differentiating its
+mean term as well as the pair sum. The diagonal gradient vanishes.
+The expected squared $L^2$ norm of the second factor equals $8\pi E$
+by the Coulomb Fourier multiplier. The first has squared norm in
+expectation at most $CN\|\beta\|_\infty^2$ by
+\eqref{eq:t3c-smoothed-count}. Thus
+$E'\le CN+C\|\beta\|_\infty\sqrt{NE}$. Since $E(0)\le CN$
+and $B(t)\le C$, Gronwall gives $\sup E\le CN$; reinsert this to bound
+the increment by $CN(t+B(t))$. The mean at the two endpoints is $n$,
+and the smoothed self term is constant. Hence this is the claimed
+bound for $U_{w_1}(P^{\rm ret})-U_{w_1}(P)$. In particular the
+macroscopic Hartree energy does not enter the increment.
+
+\emph{Short-range variation at positive resolution.}
+Write $z_{ij}=x_i-x_j$, $M(r)=\mathbb E_P\sum_{i<j}{\bf1}_{|z_{ij}|\le r}$
+and, for $r=\sqrt t\le1$, put
+\[
+ J_r=\mathbb E_P\sum_{i<j}\frac{{\bf1}_{|z_{ij}|\le1}}{(|z_{ij}|\vee r)^2}.
+\]
+For a pair with $k=1$ or $2$ active endpoints its free relative heat
+generator is $k\Delta$. With $v=w-w_1$, the free increment over both legs is
+\[
+ e^{2kt\Delta}v-v
+ =-4\pi\int_0^{2kt}G_b\,db+4\pi\int_1^{1+2kt}G_b\,db
+ \le -(c/r){\bf1}_{|z|\le r}+Ct e^{-c'|z|^2}.
+\]
+The first term retains $[t,2t]$. To bound the drift correction, apply
+the time-dependent generator on the path to the remaining free heat
+average of $v$. For $0\le b\le4$ its gradient is bounded by
+$C |z|^{-2}e^{-c|z|^2}$, by integrating $|\nabla G_u(z)|$ up to
+$5$ in the heat representation. The drift acts only after the
+forward leg. At any time of the return the relative displacement of
+a pair with an active endpoint has a Gaussian density majorant of
+width $C r$ about its initial difference. Convolving the gradient
+bound with this majorant gives at most
+\begin{equation}\label{eq:t3c-trunc}
+ C\left[(|z|\vee r)^{-2}{\bf1}_{|z|\le1}+e^{-c'|z|^2}\right].
+\end{equation}
+For $|z|\le2r$ use the uniform convolution bound $C/r^2$ by rescaling.
+For $|z|>2r$ split at $|z'|=|z|/2$ in the Gaussian integral. The inner
+part is at most $C r^{-3}|z|e^{-|z|^2/(Cr^2)}$, and the outer part
+uses the pointwise bound on the gradient. For $|z|>1$, $r\le1$ gives
+the exponential tail in \eqref{eq:t3c-trunc} (also when $|z|\le2r$).
+The same estimate holds for the conditional expectation of
+$|z'|^{-2}{\bf1}_{|z'|\le1}$.
+
+A frozen pair has zero increment. Conditional on initial positions,
+the probability of an active endpoint is at least $c_A$ for the
+marked test and is one for the full return. Summing over pairs and
+using \eqref{eq:t3c-initial} gives, together with the long-range bound,
+\begin{equation}\label{eq:t3c-change}
+ U(P^{\rm ret})-U(P)
+ \le CN(t+B(t))+CB(t)J_r-c_A M(r)/r .
+\end{equation}
+The generator calculations may first use $w_\delta-w_{1+\delta}$
+and stop the return at $t-\eta$, with $0<\delta,\eta<1$.
+For fixed $\delta$ the explicit kernels converge weakly at the return
+endpoint (heat approximation to $h$ in $L^1$), and the drift majorant
+is time integrable. Then let $\delta\downarrow0$, by monotone
+convergence on each of the two Coulomb terms and the uniform
+gradient bound, increasing the fixed heat integration endpoint to $6$.
+Finite endpoint energy follows also from \eqref{eq:t3c-fisher}.
+
+\emph{Close at the coupling-dependent resolution and return all particles.}
+Use the marked test in \eqref{eq:t3c-change} and compare its
+unmarked output with the exact minimizer. The kinetic increment is
+at most $CW$, and $B(t)\le Ct$. Hence
+\begin{equation}\label{eq:t3c-count}
+ M(r)\le C r^3(J_r+N)+CWr/\kappa,\qquad 0<r\le1.
+\end{equation}
+Take $r_0=1/\kappa$. By \eqref{eq:t3c-initial}, $M(1)\le CN$.
+For a fixed $0<\delta<1$ and $r_0<\delta$, layer cake and
+$J_r\le J_{r_0}$ for $r\ge r_0$ give
+\[
+ J_{r_0}\le \delta^{-2}M(1)+2\int_{r_0}^{\delta}r^{-3}M(r)\,dr
+ \le C\delta^{-2}N+C\delta(J_{r_0}+N)+CW/(\kappa r_0).
+\]
+Choose $\delta$ so $C\delta\le1/2$. For $r_0\ge\delta$ use
+$J_{r_0}\le\delta^{-2}M(1)$ directly. This proves $J_{r_0}\le CW$.
+
+Finally take the full return at $t=r_0^2$ starting from $P$, and call
+its output $Q$. By \eqref{eq:t3c-fisher} its added kinetic energy
+is at most $T_W[n]$. By \eqref{eq:t3c-change}, dropping the saving,
+its added interaction times $\kappa$ is at most
+$C\kappa r_0(N+J_{r_0})\le CW$. All pairs now have an active endpoint;
+\eqref{eq:t3c-trunc} and \eqref{eq:t3c-initial} bound the expected
+sum of their inverse squares at final distances at most one by $CW$.
+Nearest distances greater than one cost at most $N$. This proves
+\eqref{eq:t3c-conclusion} after restoring units. The
+diagonal-preserving polarized lift used in Section~\ref{sec:inhom-cusp}
+costs at most $C\mathbb E_Q\sum_i d_i^{-2}$ in kinetic energy.
+The spin-and-ensemble norm gives the lower ordering.
+\end{proof}
+
+\paragraph{A connected cloud with unbounded score \textnormal{[Proved here]}.}
+For $N\ge2$ consider
+\[
+ n_N(x)=c_N e^{-\sqrt{1+|x|^2/N^{2/3}}}
+                 (1+\tfrac12|\sin x_1|^{3/4}),\qquad \int n_N=N .
+\]
+The constants $c_N$ are bounded above and below by rescaling the
+envelope. Thus $\int n_N^{5/3}$ is of order $N$, $\int n_N^2\le CN$,
+and the contrast on unit balls is bounded uniformly. The squared
+derivative of the modulation is bounded by $C|\sin x_1|^{-1/2}$
+almost everywhere, an integrable function on a period. The envelope
+varies by a bounded factor on each period in $x_1$, giving
+$T_W[n_N]\le CN$. Although the logarithmic gradient is unbounded near
+the planes $x_1\in\pi\mathbb Z$, the theorem with $s=1$ gives
+$\Delta_\lambda[n_N]\le CN$ at every coupling. More generally the
+contrast hypothesis allows bounded multiplicative oscillations of
+arbitrarily short wavelength, with their actual Fisher cost in $W_s$.
+
+\paragraph{Why a common exclusion distance is insufficient
+\textnormal{[Proved here]}.}
+Let $g$ be a smooth unit-mass profile supported in the unit ball
+with $\sqrt g\in H^1$. Put two units of mass in its dilation of radius
+$a=N^{-1/2}$ and the other $N-2$ in mutually disjoint, distant
+unit-radius translates of $g$. Disjointness gives
+$\int n^{5/3}+T_W[n]\asymp_g N$, hence the theorem's nominal
+spacing $(N/(\int n^{5/3}+T_W[n]))^{1/2}$ is of order one.
+Any fixed positive hard separation larger than $2a$ would permit
+at most one particle in the small ball, contrary to its prescribed
+expected occupancy of two. This excludes a density-independent
+hard separation at the nominal spacing; it leaves the expected
+sum in \eqref{eq:t3c-conclusion} possible.
+
+\paragraph{Remaining scope.}
+\textnormal{[Conjecture]} The same sharp exchange bound holds for every
+admissible $n$. The smooth active fraction used above requires
+$c_A\le\epsilon n_{s^2}/n\le1/2$ at a common scale. Densities with
+holes or unresolved changes of scale need not admit this marking.
+The centered-field estimate also uses $s^3\int n^2\le AN$ to
+control the number of pairs at the smearing scale.

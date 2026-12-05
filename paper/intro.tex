@@ -1,0 +1,268 @@
+\section{Introduction}
+The second Hohenberg--Kohn theorem states that the ground energy of $N$ electrons in an external potential $v$ is the infimum of $F[n]+\int vn$ over densities, with $F$ independent of $v$.\ \cite{HohenbergKohn1964} The original argument defines $F$ only on densities that come from a ground state, a set nobody can characterize. Levy and Lieb replaced it by constrained searches over wave functions or density matrices with a prescribed density, defined on every physically admissible density.\ \cite{Levy1979,Lieb1983} This paper asks what the universal functional \emph{is}, how far it can be computed, and which simpler forms are excluded. It answers each question with a theorem, and every proof is either given in full or rests on a boxed imported theorem quoted with its source.
+
+\paragraph{The form.} Fix $N$ spin-$\tfrac12$ electrons in $\R^3$ with
+Coulomb repulsion, and write $I_N=\{n\ge0:\sqrt n\in H^1(\R^3),\ \int n=N\}$.
+For every $n\in I_N$,
+\[
+ \boxed{\begin{aligned}
+ \FL[n]&=\min_{\Gamma\mapsto n}\Tr[(T+W)\Gamma]
+       =\sup_{v\in L^{3/2}+L^\infty}\left(E_N(v)-\int vn\right)\\
+       &=\min_{\substack{\sum_j a_jm_{Q_j}=n\\Q_j\in\mathcal A_{k_j}}}
+          \sum_j a_j\left(\tfrac12\int|\nabla\sqrt{Q_j}|^2+\int WQ_j\right),\\[3pt]
+ 0&\le F_{\rm L}^{\lambda}[n]
+      -\min_{P\in\mathcal P_n}\{D(P)+\lambda U(P)\}
+      \le A_N\|n\|_3 \qquad(\lambda\ge0).
+ \end{aligned}}
+\]
+Here $a_j\ge0$ sum to one and $m_Q$ is the sum of the $N$ one-coordinate
+marginals of a normalized spatial probability density $Q$. In a sector
+with $k$ up spins, $\mathcal A_k$ requires $\sqrt Q\in H^1$ and invariance
+under the even elements of $S_k\times S_{N-k}$. If this group contains
+an odd transposition $\tau$, it also requires $Q(X)Q(\tau X)=0$ almost
+everywhere. The inequality compares the ensemble functional at coupling
+$\lambda$ with a minimum over all symmetric joint probabilities $P$ of
+marginal $n/N$ and $\sqrt P\in H^1$. Here $D(P)=\tfrac12\int|\nabla\sqrt P|^2$,
+$U(P)=\int WP$, and Theorem~\ref{th:strong-gap} gives $A_N$ explicitly.
+All displayed minima are attained, allowing countable mixtures in the
+exchange-constrained search. The potential
+supremum is attained exactly when some potential in this class
+has $n$ as an ensemble ground density. The energy principle is
+$E_N(v)=\inf_{n\in I_N}(\FL[n]+\int vn)$, with attainment exactly when
+$H_N(v)$ has a ground state. The functional is convex, lower semicontinuous
+and the closed convex envelope of the pure-state search $\FLL$.
+At one electron it equals $\TW$ (Theorems~\ref{th:hk2}, \ref{th:dual},
+\ref{th:exactkin} and~\ref{th:fx-ensemble}).
+The first line of the display, the energy principle, convexity, lower semicontinuity and the envelope property
+are the established Levy--Lieb theory\ \cite{Levy1979,Lieb1983}; Section~\ref{sec:review} reviews it with complete
+proofs (see also the review of Lewin, Lieb and Seiringer\ \cite{LewinLiebSeiringer2023}), and we claim no novelty there.
+The research contributions of this paper begin with the exchange-constrained Fisher transport in the second line
+and the bosonic comparison in the third; the closest prior work we found for each result is listed in
+Table~\ref{tab:status}.
+
+\paragraph{Main results.}
+\begin{enumerate}
+\item \emph{Fisher transport with exchange.}
+The minimum over the $Q_j$ uses spatial probabilities and an explicit exchange constraint. For two electrons the spin singlet reduces it to one symmetric
+pair probability. At every fixed $N\ge3$, dropping the exchange constraint
+gives an unbounded energy error. In a sector admitting odd exchange, even
+all proper labeled marginals cannot decide a component's exchange admissibility
+(Section~\ref{sec:fisher-exchange}).
+\item \emph{Bounds from the full spatial probability.}
+Minimize Fisher kinetic energy plus Coulomb repulsion over symmetric
+$N$-particle probabilities $P$ with one-body marginal $n/N$ to obtain a
+lower bound on $\FL[n]$. Adding $C_N\int P\sum_{i<j}|x_i-x_j|^{-2}$
+to the cost gives an upper bound, with $C_2=0$ and $C_N<23$ uniformly
+in $N$. For three electrons the optimal upper coefficient lies in
+$[251/720,2/3]$. Both minima are attained. Every such $P$ of finite Fisher
+information has a spin-$\tfrac12$ ensemble realization of rank at most
+$4096$ within this cost bound (Theorems~\ref{th:diag-sandwich} and~\ref{th:diag-rep}).
+\item \emph{Exchange costs a bounded energy at every coupling.}
+For every $n\in I_N$ and every $\lambda\ge0$ the spin-$\tfrac12$ ensemble
+minimum of $T+\lambda W$ exceeds the bosonic one by at most $A_N\|n\|_3$,
+with $A_N$ explicit. So the scalar Fisher transport with no exchange
+constraint gives $F_{\rm L}^\lambda[n]$ to an additive $O_{N,n}(1)$ uniformly in the
+coupling. Whenever either energy has a strong-coupling expansion, its
+terms at diverging scales transfer to the other. For Gaussian dilates at $\lambda=1$, $N\ge3$,
+the gap is of exact order $s^2$ (Theorem~\ref{th:strong-gap}).
+\item \emph{Exchange and local particle occupation.}
+Any symmetric full spatial diagonal $P$ with finite Fisher energy has a
+fermionic ensemble realization with kinetic energy at most
+$D(P)+c\,\mathbb E_P\sum_i d_{i,2}^{-2}$. Here $d_{i,2}$ is the distance
+to particle $i$'s second neighbor and $c$ is independent of $N\ge3$.
+This gives an extensive bound when a bosonic near-minimizer controls
+triple occupation. For arbitrary densities the exchange gap is at most
+$C\int n^{5/3}+C_{\rm LO}\lambda\int n^{4/3}$
+(Section~\ref{sec:extensive}).
+At constant density on a periodic cube with the Poisson Coulomb kernel the
+extensive bound holds outright: $0\le F^\lambda-B^\lambda\le CN\bar n^{2/3}$
+with one $C$ for all $N$ and $\lambda\ge0$ (Theorem~\ref{th:hom-periodic}).
+The same holds, with $C$ depending only on $K$, for layered densities that
+are constant on parallel planes and repeat within $K$ mean spacings, at any
+contrast (Theorem~\ref{th:inhom-layers}), and for densities periodic in all three
+directions with cubic period below $0.477$ mean spacings (Theorem~\ref{th:inhom-discrete}).
+Most generally, it holds for every smooth density between $\bar n/2$ and $2\bar n$ whose
+inverse has bounded first and second derivatives at the mean-spacing scale, with a
+constant independent of the modulation wavelength (Theorem~\ref{th:inhom-diffusion}).
+The proof diffuses one electron with diffusivity $\bar n/n$, which leaves the density
+exactly fixed; at strong coupling it also shows that the exact bosonic minimizer has
+at most $C(r/\ell)^3$ expected neighbours within distance $r$.
+In open space with the bare Coulomb kernel, letting every electron follow the
+reversible Langevin diffusion of its own density gives
+$0\le F^\lambda-B^\lambda\le C(NK+N^{1/3}(KH)^{2/3})$ for all $\lambda$, where
+$K=\sup\|\nabla^2\log n\|$ and $H$ is the Hartree energy; for every dilate of a fixed
+Gaussian or smooth exponential-tail profile this is $C_f\int n^{5/3}$, uniformly in
+$N$, scale and coupling (Theorem~\ref{th:inhom-whole}). Nuclear cusps are admitted by
+a second argument that subtracts the mean charge from the long-range field: if
+$|\nabla n|\le Mn$ and $\partial_{ee}n\le Kn$, the gap is at most
+$CN[M^2+K+(\int n^2/N)^{2/3}]$ at every coupling (Theorem~\ref{th:inhom-cusp}). For
+superpositions of hydrogenic cusps of charge $Z$ at separated centres this is $O(NZ^2)$,
+and the concentration term cannot be dropped. Giving each component of a concentric
+Gaussian mixture its own diffusion speed reaches the Thomas--Fermi scale $C\int n^{5/3}$
+for two widely separated widths (Theorem~\ref{th:inhom-marked}); natural global
+local-spacing hypotheses admit no finite-mass density. A two-row swap shows that at
+positive coupling every bosonic minimizer gives each group of electrons of mass $m_k$
+an incident Coulomb energy at most $2m_k\|w*n\|_\infty$, and with it the model atom
+$n=\gamma_{1/Z}+(Z-1)\gamma_{Z^{-1/3}}$ reaches the sharp neutral-atom scale
+$0\le F^\lambda-B^\lambda\le CZ^{7/3}$ at every coupling (Theorem~\ref{th:inhom-atom-test}).
+More generally, any superposition of Gaussian or exact hydrogenic components, at any
+centres, whose cumulative mass by width follows the Thomas--Fermi profile
+$\min\{(Zs)^3,(Zs)^{3/2},Z\}$ costs at most $C Z^{7/3}$ at every coupling, sharply under
+confinement (Theorem~\ref{th:inhom-shells}, Corollary~\ref{cor:inhom-shells}). Whether every
+atomic density admits such a decomposition is open. Toward it, every density splits
+at its one-electron radius with label cost at most $C\int n^{5/3}$
+(Theorem~\ref{th:t3-localization}), and for $N$ well-separated balls each carrying one
+electron, with arbitrary density inside, $F^\lambda=B^\lambda$ exactly at every coupling
+(Theorem~\ref{th:t3-fragments}). For every admissible density a two-row swap decided by
+coarse labels alone yields a near-minimizer with a hard pair exclusion, and hence
+$0\le F^\lambda-B^\lambda\le CN\|w*n\|_\infty^2\le CN^{4/3}\int n^{5/3}$ at every coupling
+(Theorem~\ref{th:t3b-exclusion}), against the conjectured $C(\int n^{5/3}+T_W[n])$.
+The elementary bound $C(\int n^{5/3}+\lambda\int n^{4/3})$ of Theorem~\ref{th:extensive-weak} grows
+with the coupling. Pooling the particles with a neighbour closer than $c/\|w*n\|_\infty$, paid for
+by their own repulsion, caps it uniformly in $\lambda$: for every density
+$0\le F^\lambda-B^\lambda\le C(\int n^{5/3}+\min\{\lambda,\|w*n\|_\infty\}\int n^{4/3})\le C N^{2/3}\int n^{5/3}$,
+the Thomas--Fermi kinetic and local exchange scales (Theorem~\ref{th:t3f-repair}). Lowering the
+pooling threshold to the one-electron radius is cheap, but no repair that keeps each row's cell
+occupancies can work for every near-minimizer (Theorem~\ref{th:t3g-occupancy}); this limits the
+method, not the conjecture. Exchanges between two independent copies of an exact minimizer
+do use minimality, and lower the unconditional loss to $CN^{4/7}\log^2(eN)\int n^{5/3}$, or
+$N^{2/5}$ when $\|n\|_\infty$ is bounded on the scale $(\int n^{5/3}/N)^{3/2}$
+(Theorem~\ref{th:t4-replica}). Localizing those exchanges to a region fails conditionally on the
+first configuration even in an exact minimizer (Theorem~\ref{th:t4b-buffer}), while replicas with a
+common exterior cancel the exterior interaction exactly (Lemma~\ref{lem:t4b-common}), at a
+conditional Fisher cost that can grow like $\sqrt\lambda$ (Theorem~\ref{th:t4c-lock}). For up to five
+particles, exact minimizers control the second-neighbour moment that spin-$\tfrac12$ requires
+(Theorem~\ref{th:t4d-trimer}). In a confining trap the fermionic trial may change the density, so it can
+keep one good spatial configuration of a penalized bosonic minimum and discard the rest; the exact first
+variation of the penalty then reduces the conjecture, at every coupling and with the same constant, to
+one explicit selection inequality, proved at zero coupling, near gapped traps at small coupling and in
+concentrating traps at large coupling (Theorem~\ref{th:p5-ta-word-reduction}; open in general).
+Exact minima obey a conditional Coulomb variance bound, and exact families show that neither a
+fixed-neighbourhood payment nor strong coupling alone forces exclusion (Section~\ref{sec:p5_exact}). In exact
+three-particle computations in one dimension the normalized gap stays below $0.25$ on adversarial
+densities and is largest at zero coupling (Section~\ref{sec:gap-numerics}, numerical only).
+That conjecture holds, at every coupling and with no factor of $N$, for every density
+of bounded contrast over the spacing $s=(N/(\int n^{5/3}+T_W[n]))^{1/2}$ with
+$s^3\int n^2\le AN$, including rough densities with unbounded logarithmic gradient
+(Theorem~\ref{th:t3c-contrast}). With exchange tests at several widths, the sharp bound
+$C_KZ^{7/3}$ holds at every coupling for all densities, not necessarily radial, within a
+factor $K$ of a hydrogenic-core, Thomas--Fermi-bulk, exponential-tail profile with
+$T_W[n]\le KZ^2$ (Corollary~\ref{cor:t3d-atom}). Whether real atomic densities satisfy this
+comparison is not known to us. The fitted profile can be replaced by conditions on the
+density itself: bounded contrast on balls of a $1$-Lipschitz width, which may vanish at a
+hole or grow in the tail, gives a bound by explicit width integrals
+(Theorem~\ref{th:t3e-intrinsic}); an atomic-scale cloud with a cavity and an algebraic tail
+still reaches $CZ^{7/3}$. No such width has bounded cost for every density
+(Proposition~\ref{prop:t3e-dips}).
+\item \emph{When exchange costs energy.}
+The gap is strict at every finite $\lambda\ge0$ if a connected open
+region $\Omega$ satisfies $1/n\in L^1_{\rm loc}(\Omega)$ and $\int_\Omega n>2$.
+For continuous $n$, equality holds exactly when some bosonic minimizer
+puts at most two particles in each positivity component almost surely.
+A pure fermionic state then realizes its full diagonal and energy.
+At zero coupling this reduces to a mass of at most two per component.
+At each positive coupling two components of mass $3/2$ can already give
+a strict gap (Theorems~\ref{th:strict-gap} and~\ref{th:strict-occupations},
+Proposition~\ref{prop:strict-components}).
+\item \emph{Pure and ensemble functionals.}
+As functionals on $I_N$, $\FLL=\FL$ exactly for $N=1,2$. For every fixed
+$N\ge3$ their difference is unbounded on compactly supported densities and
+$\FLL$ is nonconvex. At odd $N\ge3$ the kinetic energy already separates
+the searches. At even $N$ a pure singlet can reproduce the full spin-summed
+spatial one-particle matrix of any ensemble. For even $N\ge4$, Coulomb
+repulsion separates the searches by penalizing double occupation of a small
+fragment (Theorems~\ref{th:class-odd}--\ref{th:class-even}).
+The finite convex envelope in Corollary~\ref{cor:finiteconvex} gives
+nonconvexity from the strict gap. By Theorem~\ref{th:gaptransfer}, the pure
+and ensemble dissociation limits agree for all compact fragment data
+exactly at $N=1,2$.
+\item \emph{Uniqueness of the potential.} A common ensemble ground density determines the potential up to a constant in all of $L^{3/2}+L^\infty$ for at most two electrons and for bosons (Theorem~\ref{th:hk1-two}). For general $N$ it does so whenever $\sqrt n>0$ quasi-everywhere, and it fails if $n$ vanishes on a set of positive measure (Theorem~\ref{th:qe}).
+At every $N$ it suffices that one representing potential have the
+distributional form $h+b+\tfrac12\Delta f$, with $h\in L^p_{\rm loc}$
+for some $p>2$, $b$ locally bounded and $f$ locally Lipschitz. The two
+rough terms may occur in the same neighborhood. This includes molecular
+potentials and permits any competitor in $L^{3/2}+L^\infty$
+(Theorem~\ref{th:hk-gauge}).
+\item \emph{An exact law for separated fragments.} For compact fragments at support distance $\rho$, $\FL$ lies within $\binom N2/\rho$ of an attained occupation-law optimization $\mathfrak F_N$ with an explicit potential dual. Corollaries are a von Weizs\"acker law for sub-unit charges, the exact $1/L$ coefficient, and the convex hull and kinks of the charge profile (Section~\ref{sec:fragment}).
+\item \emph{An exact algebraic case.} On the asymmetric Hubbard dimer the functional is the least real root of an explicit sextic, whose Galois group over $\Q(U,t,d)$ is $S_6$. It is therefore not expressible by radicals (Section~\ref{sec:dimer}).
+\item \emph{Three obstructions to simpler universal forms.}
+  \begin{itemize}
+  \item \emph{Structural.} No functional built from fixed integrands of local density jets at a bounded number of points is exact for two electrons. Every such functional has unbounded absolute error, and its worst-case relative error at low density is at least one: no such functional beats $G=0$ in the minimax sense (Sections~\ref{sec:structure} and~\ref{sec:quantitative}).
+  \item \emph{Computational.} A polynomial-time evaluator on the half-filled spin Hubbard family would put QMA in NP. A continuum analogue holds conditionally on a 2026 preprint (Section~\ref{sec:complexity}).
+  \item \emph{Algebraic.} The Hubbard-dimer obstruction is Theorem~\ref{th:galois}.
+  \end{itemize}
+\end{enumerate}
+
+\paragraph{Status and priority.} Table~\ref{tab:status} grades each result. ``Proved here'' means that the manuscript contains a complete proof, modulo boxed imported theorems; it is \emph{not} a claim of priority. ``Known'' marks established results, chiefly the Levy--Lieb framework of Section~\ref{sec:review}, that are reproved for completeness; it carries no claim of novelty. Priority judgments come from a literature search and are limited to the sources examined.
+
+{\small
+\begin{longtable}{p{0.33\linewidth}p{0.15\linewidth}p{0.42\linewidth}}
+\hline
+Result & Grade & Prior work found \\ \hline
+\endfirsthead
+\hline
+Result & Grade & Prior work found \\ \hline
+\endhead
+Levy--Lieb framework: constrained search, representability, attainment, duality, one- and two-electron kinetic functionals (\S\ref{sec:review}) & Known & Levy 1979, Harriman 1981, Lieb 1983; review: Lewin--Lieb--Seiringer 2023. Expository reconstruction, not new. \\
+Potential uniqueness, molecular / $L^p$, $p>2$ (\S\ref{sec:uniqueness}) & Proved here + imported & Known: analyticity; Garrigue. \\
+Uniqueness for $h+b+\tfrac12\Delta f$ (\S\ref{sec:hk-gauge}) & Proved here + imported & Coulomb substitution by Hoffmann-Ostenhof et al. Koch--Tataru covers $h=0$ and part of the mixed class. Here $p>2$ is independent of $N$. \\
+Uniqueness for $N\le2$ and bosons in all of $X^*$ & Proved here & Mechanism in Lieb 1983 \S3. No earlier complete statement found; priority not claimed. \\
+Density criterion for uniqueness, any $N$ & Proved here & Corso v3, Thm.~2.2, treats interacting spinless ensembles.\ \cite{Corso2026} Here the sufficient criterion covers spin-$\frac12$ ensembles with ordinary potentials. \\
+Fisher transport with exchange (\S\ref{sec:fisher-exchange})
+ & Proved here & Positive nodal domains in Rousset and fixed-node Fisher searches in Delle Site et al.\ \cite{Rousset2010,DelleSiteGhiringhelliCeperley2013} The exchange test combined with a fixed-density ensemble search may be original. \\
+Two-electron pair probability & Proved here & Furche gives the pair kinetic functional. Cotar, Friesecke and Kl\"uppelberg use the singlet lift.\ \cite{Furche2004,CotarFrieseckeKlueppelberg2013} \\
+Coupling-uniform exchange bound (\S\ref{sec:strong-exchange}) & Proved here & Bindini--De Pascale and Di Marino--Gerolin--Nenna remove collisions at fixed marginals; Lewin gives $O(\sqrt\lambda)$; Gori-Giorgi--Vignale--Seidl predict statistics-blind leading terms from a harmonic expansion. No earlier coupling-uniform bound found. \\
+Intrinsic widths; holes, algebraic tails (\S\ref{sec:t3e-intrinsic}) & Proved here & Width-integral bound from $n$ alone; cavity cloud at $CZ^{7/3}$; contrast widths cannot cover all $n$. \\
+Atom-shaped densities, multiple widths (\S\ref{sec:t3d-widths}) & Proved here & $C_KZ^{7/3}$ within factor $K$ of a core/TF/tail profile; real atoms not verified. \\
+Sharp bound at bounded local contrast (\S\ref{sec:t3c-contrast}) & Proved here & $C_A(\int n^{5/3}+T_W)$, no $N$-loss; heat step with exact return. \\
+Gap conjecture, 1D three-particle test (\S\ref{sec:gap-numerics}) & Numerical only & Ratio $\le0.246$ on 12 adversarial densities; maximal at $\lambda=0$. \\
+Reduction to one selection inequality (\S\ref{sec:p5_reduction}) & Proved here & Gap conjecture $\Leftarrow$ (E), same constant; (E) proved at $\lambda=0$, near gapped traps at small $\lambda$, concentrating traps at large $\lambda$; open in general. \\
+Chamber occupations at exact minima (\S\ref{sec:p5_exact}) & Proved here & Conditional Coulomb variance bound; exact families defeat fixed-neighbourhood payment and strong-coupling exclusion; not gap counterexamples. \\
+Close triples at the maximal-function scale (\S\ref{sec:t5b}) & Proved here & Exclusion fails for fixed marks; gap positive but $\le Cp(\int n^{5/3}+T_W)\to0$; not a counterexample. \\
+Stable triples at a marked minimum (\S\ref{sec:t5-marked}) & Proved here & Exclusion at the half-mass radius cannot be forced; scale limit, not a gap counterexample. \\
+Second neighbours, $N\le5$ (\S\ref{sec:t4d-triples}) & Proved here & Exact minimizers rarely form triples; hard-exclusion trial; frozen-spectator test fails at $N=6$. \\
+Cost of conditional replicas (\S\ref{sec:t4c-conditional}) & Proved here & Fixed zero-gap density with conditional Fisher cost $\asymp\sqrt\lambda$; method limit. \\
+Limits of regional exchange (\S\ref{sec:t4b-regional}) & Proved here & Exact minimizer where regional reassignments fail; common-exterior cancellation. \\
+Two-replica exchanges (\S\ref{sec:t4-replica}) & Proved here & $C[\int n^{5/3}+\min\{\lambda,V,kN^{4/7}\log^2(eN)\}\int n^{4/3}]$, hence unconditional loss $N^{4/7}\log^2(eN)$ ($N^{2/5}$ at bounded density); uses exact minimality. \\
+Limits of local refresh (\S\ref{sec:t3g-local}) & Proved here & Cell-count-preserving repairs fail for some near-minimizers; method limit only. \\
+Universal bound at kinetic and exchange scales (\S\ref{sec:t3f-contact}) & Proved here & $C(\int n^{5/3}+\min(\lambda,V)\int n^{4/3})\le CN^{2/3}\int n^{5/3}$ for every density. \\
+Universal coupling-uniform bound (\S\ref{sec:t3b-exclusion}) & Proved here & $F^\lambda-B^\lambda\le CN^{4/3}\int n^{5/3}$ for every density; sharp scale conjectured. \\
+Unit-mass localization; separated fragments (\S\ref{sec:t3-localization}) & Proved here & Partition cost $\le C\int n^{5/3}$; $F^\lambda=B^\lambda$ for separated one-electron balls at every coupling. \\
+Thomas--Fermi shell mixtures (\S\ref{sec:inhom-shells}) & Proved here & Any centres; Gaussian or hydrogenic components; $CZ^{7/3}$ at every coupling. \\
+Neutral-atom two-Gaussian model (\S\ref{sec:inhom-atom-test}) & Proved here & $CZ^{7/3}$ at every coupling, sharp at $\lambda=0$; two-row swap bound on incident energy. \\
+Two-scale Gaussian mixtures (\S\ref{sec:inhom-marked}) & Proved here & $C\int n^{5/3}$ if $h/R\le(m/N)^2$; neutral-atom scale open. \\
+Exchange bound with nuclear cusps (\S\ref{sec:inhom-cusp}) & Proved here & $|\nabla n|\le Mn$, $\partial_{ee}n\le Kn$; $O(NZ^2)$ for separated hydrogenic centres; not Thomas--Fermi-sharp in $Z$. \\
+Whole-space exchange bound (\S\ref{sec:inhom-whole}) & Proved here & Bounded $\nabla^2\log n$; $C_f\int n^{5/3}$ for Gaussian and exponential-tail dilates; nuclear cusps excluded. \\
+Extensive bound for smooth densities (\S\ref{sec:inhom-diffusion}) & Proved here & $\bar n/2\le n\le2\bar n$ and two scaled derivatives of $\bar n/n$ bounded; marginal-preserving diffusion. \\
+Extensive bound for a fine cubic period (\S\ref{sec:inhom-discrete}) & Proved here & Period $h<0.4775\,\bar n^{-1/3}$; Harnack rounding of an unrestricted one-packet minimum to the period lattice. \\
+Extensive bound for periodic layers (\S\ref{sec:inhom-layers}) & Proved here & Extends the constant-density case with a layer-preserving translation group and a slab minimum principle. \\
+Extensive bound at constant periodic density (\S\ref{sec:hom-periodic}) & Proved here & Newton-ball separation of classical minimizers (Lieb, in Lewin Lemma~25; Criado del Rey Thm.~1.4); disjoint cell orbitals (Ciccariello). No earlier finite-volume fermion--boson bound uniform in $N$ and $\lambda$ found. \\
+Second-neighbor lift and extensive bounds (\S\ref{sec:extensive}) & Proved here & Lewin--Lieb--Seiringer (Thm.~8 and \S3.3) and Lieb--Oxford give the weak bound with a gradient term. The product lift cancels it. The second-neighbor estimate prescribes the full diagonal. \\
+Exchange equality by component occupation (\S\ref{sec:strict})
+ & Proved here & Cotar--Friesecke--Kl\"uppelberg give the weak ordering for the pure search. Levy--Ou-Yang study the Pauli kinetic energy. We found no earlier strict comparison under the local mass and reciprocal-density hypotheses. The equality criterion uses occupations of a bosonic minimizer. \\
+Full-diagonal Fisher bounds and rank (\S\ref{sec:diag-lift}) & Proved here & Projected Vandermonde and bi-Lipschitz constructions imply qualitative lifts. Here the explicit $N$-uniform coefficient comes with finite rank and a cost bound at optimal polarized rank two. \\
+Pure versus ensemble at fixed $N$ (\S\ref{sec:fx-classification})
+ & Proved here & Levy and Lieb (Thm.~3.4) asserted separation. Penz and van Leeuwen identified the gap in the symmetry argument.\ \cite{Levy1982,Lieb1983,PenzVanLeeuwen2021} The spin-$\tfrac12$ continuum Coulomb witnesses may be original. \\
+Even-$N$ kinetic equality & Proved here & A functional corollary of Smith's pairing criterion and Altunbulak--Klyachko's pure-singlet occupation theorem (Thm.~4).\ \cite{Smith1966,AltunbulakKlyachko2008} \\
+Fragment law, two-sided bound, dual & Proved here & Two-fragment primal in Kong 2024, Eq.~(4). The all-placement bound is partially known. \\
+Sub-unit law, $1/L$ coefficient, charge hull & Proved here & Partially known: occupancy thresholds, transport results, convex hull. \\
+Dimer sextic, branch, $S_6$ & Proved here & Partially known: auxiliary sextic of Carrascal et al. Value sextic and $S_6$ not found. \\
+Finite-point-order no-go, quantitative bounds & Proved here & None found. \\
+Lattice evaluation hardness & Proved here + imported & In substance Schuch--Verstraete 2009. Certificate formulation given here. \\
+Continuum evaluation hardness & Conditional & Depends on a 2026 model-generated preprint. \\ \hline
+\caption{Grades and prior-work status of the main results.}\label{tab:status}\\
+\end{longtable}
+}
+
+\paragraph{What is not claimed.}
+\begin{itemize}
+\item No closed form in an unspecified sense is claimed or excluded. Each obstruction names its class of formulas, base field or computational model.
+\item No novelty is claimed for the Levy--Lieb framework reviewed in Section~\ref{sec:review}; its proofs are included for completeness.
+\item Uniqueness of the potential in all of $L^{3/2}+L^\infty$ remains open for $N\ge3$ electrons.
+\item The continuum complexity result is conditional.
+\item At fixed $N\ge3$, any fixed ensemble rank bound incurs unbounded
+ worst-case error over $I_N$ (Corollary~\ref{cor:class-rank}).
+ Whether some individual density requires infinite rank for exact attainment
+ remains open here. The result on proper marginals concerns the exchange
+ test on one component (Theorem~\ref{th:fx-propermarginals}).
+\end{itemize}

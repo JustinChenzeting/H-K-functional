@@ -1,0 +1,214 @@
+\section{Crowded words at an exact penalized minimum}\label{sec:tb-r8}
+Use the ordinary words and the signed identity of Lemma~\ref{lem:tb-r5-signed}.
+Write \(W(X)=\sum_{i<j}|x_i-x_j|^{-1}\) and \(S_2(P)=\mathbb E_P\sum_i d_{i,2}^{-2}\).
+A countable barycentre below is an actual probability measure on words. Finite truncations
+are adequate for signed selection; we do not identify an exact countable barycentre with a finite one.
+
+\begin{lemma}[Resolving a law into ordinary words \textnormal{[Proved here]}]\label{lem:tb-r8-atlas}
+For every symmetric \(P=u^2\) of finite kinetic energy, \(N\ge3\), there are countably many
+ordinary words with their natural weights \(w_s>0\) such that
+\[
+ \sum_s w_s=1,\qquad \sum_s w_s m_s=m,\qquad
+ \sum_s w_s K_s\le A S_2(P)
+\]
+with an absolute \(A\), independent of \(N\). The permutation averages of the weighted word laws
+actually sum to \(P\). For every symmetric finite-energy input, their averaged physical
+energies are at most its energy plus \(A S_2(P)\).
+\end{lemma}
+\begin{proof}
+Let \(d_i=d_{i,2}\), positive off triple coincidences. It is \(\sqrt2\)-Lipschitz in the full row
+as an order statistic of distances. At fixed row it is the third nearest distance among all
+particles, including the tag itself. The third-distance function of the center is 1-Lipschitz,
+so \(|d_i-d_j|\le|x_i-x_j|\).
+Use smooth nonnegative dyadic squared cutoffs \(\eta_l(t)^2\) summing to one for \(t>0\),
+supported in \([2^{l-1},2^{l+1}]\), with \(\sum|\eta'_l|^2\le C/t^2\).
+For each \(l\) use a translated lattice squared partition \(\sum_z\chi_{lz}^2=1\) on space,
+supported in closed balls of radius \(\epsilon 2^l\), with \(\sum_z|\nabla\chi_{lz}|^2\le C(\epsilon 2^l)^{-2}\).
+Both follow by normalizing overlapping translates of one smooth bump, on the logarithmic axis for the first.
+Take \(\epsilon=1/1000\). Use all raw products of \(b_{ilz}=\eta_l(d_i)\chi_{lz}(x_i)\), one per tag.
+Each raw product is bounded Lipschitz with compact support. The products square-sum to one a.e.
+The product rule gives the summed squared gradients at most \(C\sum_i d_i^{-2}\) pointwise:
+each factor is squared-normalized, so every cross term sums to zero even though the scales depend on the full row.
+
+For a positive-weight product draw an edge when the doubled closed support balls intersect.
+At a row where the product is positive, an edge \(ij\) gives
+\(|x_i-x_j|\le6\epsilon(d_i+d_j)\), hence \(|x_i-x_j|<d_i\) by the center Lipschitz bound.
+No tag can have two such neighbours. The graph of the \emph{fixed balls} is therefore a matching.
+For each connected component take one spatial cutoff equal to one on the union of its original
+closed balls, supported strictly inside the union of their doubled open balls. Different rooms are disjoint.
+For each raw product \(b\) take \(c=(|H|^{-1}\sum_{\pi\in H}|b\circ\pi|^2)^{1/2}\),
+where \(H\) flips the two labels in any double. The Euclidean norm is Lipschitz, this mark is
+invariant within each room, and multiplication by the room cutoffs leaves it unchanged.
+It is an admitted multiplier. Symmetry of \(P\) preserves its weight and summed one-body density;
+after permutation averaging its squared law agrees with the raw one. Its integrated squared-gradient
+cost can only decrease by the norm inequality. This proves the assertions on barycentres and costs.
+For raw products the kinetic localization identity follows from the same product rule; symmetrizing
+within a double contracts the kinetic energy by Fisher convexity. All integrals converge for finite
+\(S_2(P)\) (in particular for finite \(N,T(P)\) by relative Hardy); sums of potentials follow from the law identity.
+Zero-weight products contribute zero kinetic energy before normalization by Sobolev locality.
+\end{proof}
+
+\begin{theorem}[Signed selection via an exact-density trial \textnormal{[Proved here]}]\label{th:tb-r8-transfer}
+Let \(u\) be an exact penalized optimizer in a confining trap of Lemma~\ref{lem:tb-r0-matching}.
+Suppose \(u\) is positive and locally Lipschitz off the binary coincidence diagonals, with positive
+local lower bounds there. If an exact-density trial \(Q\mapsto m=n_u\) satisfies
+\[
+ T(Q)+\lambda U(Q)-B^\lambda[m]+A S_2(Q)\le C J[m]
+\]
+with \(A\) from Lemma~\ref{lem:tb-r8-atlas}, then \(u\) satisfies (E) with its penalty \(C\).
+In particular for \(3\le N\le5\) this holds at every positive coupling for a sufficiently large
+universal \(C\), under the stated regularity of the optimizer. The trial can differ from \(u^2\).
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:tb-r8-atlas} to \(Q\). Its mean localized physical energy is at most
+\(B^\lambda[m]+\int vm+CJ[m]=G_C\), since \(u\) minimizes at its own density.
+Choose one positive-weight component of energy at most that mean. Its amplitude \(f\ge0\)
+is compactly supported strictly inside its assigned room product, and symmetric within each double.
+Approximate \(f\) in \(H^1\) by smooth nonnegative amplitudes with these supports and symmetries
+using convolution, interior cutoffs and permutation averaging. After smoothing, cut out all pair
+diagonals with symmetric Lipschitz cutoffs rising from zero to one at distances \(\delta\) to \(2\delta\).
+On a fixed compact set their squared-gradient integrals are \(O_N(\delta)\), by the three-dimensional
+relative volume bound. Thus these operations give the same \(H^1\) approximation as \(\delta\downarrow0\)
+before passing to the next smooth amplitude. Trap and Coulomb forms converge by local boundedness
+of the confinement and the slice form bound of Theorem~\ref{th:form}.
+For each such approximation \(f_j\), use \(f_j/u\) extended by zero as the extra configuration mark.
+It is nonnegative bounded Lipschitz on its compact support away from diagonals, and invariant under double flips.
+Choose room cutoffs identically one there. After normalization this is a word of the \emph{actual} optimizer,
+with physical energy tending to that of \(f\). Lemma~\ref{lem:tb-r5-signed} converts its energy infimum into (E).
+The hard-exclusion trial of Theorem~\ref{th:t4d-trimer} supplies both input estimates with universal constants.
+This transfer proves a signed infimum; it does not pass an exact finite barycentre through the approximation.
+\end{proof}
+
+\begin{proposition}[An exact trap defeating a prescribed barycentre \textnormal{[Proved here]}]\label{prop:tb-r8-trap}
+Fix \(3\le N\le5,\ \omega,\lambda,C>0\). Let \(u\) be the positive bosonic ground state in the
+effective trap \(V(x)=\omega^2|x|^2/2\) with interaction \(\lambda W\), and \(m=n_u\).
+Put \(j_m=(5/3)m^{2/3}-\Delta\sqrt m/(2\sqrt m)\) and \(v=V-Cj_m\).
+This is a smooth confining trap with \(u\) its unique nonnegative penalized optimizer.
+It has a countable exact ordinary-word barycentre at mean cost \(\le C_1 I[m]\), with universal \(C_1\).
+For \(N=3\) two prescribed resolved pockets can nevertheless make the barycentre impossible at any cost
+and send all their signed excesses to \(+\infty\).
+\end{proposition}
+\begin{proof}
+The center of mass separates as a harmonic oscillator since \(W\) depends only on differences.
+Consequently \(m/N\) is a Gaussian convolution of the law of a relative coordinate, averaged over labels;
+it is smooth, bounded and positive, and \(\Delta m\in L^1\).
+The scalar ground state is simple and positive by the positivity-improving Schr\"odinger semigroup
+(Simon, 1982 \textnormal{[Imported]}); elliptic interior regularity gives smoothness off diagonals.
+Writing \(E\) for its energy, the marginal equation gives \(\Delta\sqrt m/(2\sqrt m)\ge V-E\).
+Indeed multiply the ground equation by \(u\), integrate all coordinates except \(x=x_1\),
+and use Cauchy--Schwarz on \(\nabla m=2N\int u\nabla_xu\).
+In \(\Delta m/(4m)-|\nabla m|^2/(8m^2)\), the surviving \(x\)-kinetic variance and the quadratic
+forms of the spectator Hamiltonian and cross interaction are nonnegative. The calculation also holds
+distributionally by testing with compactly supported smooth functions of \(x\).
+In particular \(j_m\le C_{\omega,N,\lambda}-V\) and \(v\) confines.
+With \(g=\sqrt m\), the ground-state transform
+\(\frac12\int|\nabla f|^2+\int(\Delta g/(2g))|f|^2
+=\frac12\int g^2|\nabla(f/g)|^2\ge0\) holds first on compact tests, then by form closure,
+and has equality at \(f=g\) by cutoffs (\(\Delta m\in L^1,\ \nabla g\in L^2\)).
+Combine this tangent inequality for \(T_W\) with convexity of \(I\).
+Subtracting the value at \(u\) of the penalized functional in \(v\) leaves the effective Hamiltonian
+excess and two nonnegative tangent remainders. Simplicity forces uniqueness.
+
+Dilate to \(\omega=1\) with coupling \(t=\lambda/\sqrt\omega\); \(S_2,I,T_W\) scale identically.
+A fixed product trial gives \(E_t\le C_2(1+t)\) uniformly for \(3\le N\le5\).
+At \(t\ge1\) Corollary~\ref{cor:t4d-submean} gives \(S_2(u^2)\le C_3 I[m]\), since \(E_t\le2C_2t^2\).
+At \(t\le1\) the sum of all relative-coordinate Hardy bounds gives \(S_2\le C_4T[u]\le C_5\).
+The second moment of \(m\) is bounded by \(2E_t\), so a fixed ball holds at least half its mass
+and H\"older gives \(I[m]\ge c>0\). Lemma~\ref{lem:tb-r8-atlas} gives the claimed actual barycentre.
+The same mean physical-energy argument selects a word for all \(C\ge C_1\).
+
+Now mark one central pocket with plateau \(B(0,R)\), one tail pocket beyond \(2R\), and an unresolved
+remainder, with smooth unit-width sine/cosine transitions. Remainder mass and mean marking cost tend to zero.
+For large \(R\) the central room is too large to be an admitted triple room. With the two
+spatial cutoffs fixed, every admitted resolved word has at least one tail particle, including after
+any additional configuration tilt. Every mixture of those words therefore has tail mass at least one,
+whereas \(m\) has tail mass \(o(1)\).
+Each word energy exceeds \(\inf_{\rm tail}v+2\inf v\), uniformly diverging. More explicitly the signed pressure is
+\(L_m(m_s/m)=\int j_m(m_s-m)\to-\infty\) uniformly, by integration by parts, the upper bound for \(j_m\),
+and \(\int j_m m=(5/3)I[m]+T_W[m]\). Thus even an arbitrary reweighting and the full signed term fail on
+these prescribed rooms. The adaptive word partition just constructed is available in the same trap.
+\end{proof}
+
+\begin{corollary}[Exact barycentres from repaired laws \textnormal{[Proved here]}]\label{cor:tb-r8-bary}
+Under the optimizer regularity of Theorem~\ref{th:tb-r8-transfer}, assume also that \(\sqrt m\)
+is positive and locally Lipschitz. For every symmetric finite-energy law \(Q\mapsto m\) and \(\varepsilon>0\)
+there is an exact countable ordinary-word barycentre with
+\[
+ \sum_s w_s K_s\ \le\ T(Q)+\lambda U(Q)-B^\lambda[m]+A S_2(Q)+\varepsilon .
+\]
+The weights here are probabilities in the constructed ensemble; they need not equal the original optimizer's word weights.
+Thus for \(3\le N\le5\) an exact countable barycentre always exists in this regular class at cost \(O(I[m])\), at every \(\lambda>0\).
+For any finite list of bounded density tests, a finite ensemble reproduces their exact means, the zero mean pressure,
+and the same mean cost. In particular a single crowded chamber or any finite collection of chamber counts
+cannot witness a finite-dimensional separation in this class.
+\end{corollary}
+\begin{proof}
+We give the regularization to retain the \emph{exact} mean. Take a smooth even compactly supported probability
+kernel \(\gamma_t\) of radius \(t\), \(g=m/N,\ g_t=\gamma_t*g,\ S=Q*\gamma_t^{\otimes N}\), and let
+\[
+ Q_t(X)=g^{\otimes N}(X)\, [\gamma_t^{\otimes N}*(S/g_t^{\otimes N})](X).
+\]
+This first displaces each tag, then samples from its original one-body marginal conditional on the displaced position.
+The marginals return exactly, and displacements are at most \(2t\). The convolution in brackets is smooth, nonnegative,
+and has locally Lipschitz square root (on compact subsets Taylor's inequality bounds \(|\nabla f|^2\) by a constant times \(f\)
+for nonnegative smooth \(f\)). Thus \(\sqrt{Q_t}\) is locally Lipschitz.
+The proof of \eqref{eq:t3c-fisher} works for this convolution: the relative Fisher energy of a joint law of given marginals
+is its kinetic energy minus the sum of the marginal kinetic energies, by expanding the square relative to their product.
+Convolution commutes with gradients and \(|\nabla\sqrt{\gamma*F^2}|^2\le\gamma*|\nabla F|^2\).
+Integrating this against the original product for the return and applying absolute Fisher contraction for the forward step yields
+\(T(Q_t)\le T(Q)+T_W[m]-T_W[m*\gamma_t]\).
+Lower semicontinuity and convolution contraction imply \(T_W[m*\gamma_t]\to T_W[m]\).
+The amplitudes converge strongly in \(H^1\): bounded energy and tightness of the fixed marginals give subsequential strong
+\(L^2\) compactness, displacements identify every limit as \(\sqrt Q\), and the gradient norms converge by lower semicontinuity.
+Relative-coordinate Hardy on amplitude differences then yields convergence of \(U\) and \(S_2\) for fixed \(N\),
+since \(d_{i,2}^{-2}\le\sum_{j\ne i}|x_i-x_j|^{-2}\).
+
+Use the word partition from Lemma~\ref{lem:tb-r8-atlas} on \(Q_t\). To stay off all binary diagonals,
+also partition by the smallest pair distance \(d\), with one plateau from \(2\delta\) onward and dyadic
+bands down to zero. This symmetric squared partition costs at most
+\(C\int_{\{d<2\delta\}}Q_t/d^2=o(1)\) by Hardy and dominated convergence.
+Each resulting component has a compactly supported locally Lipschitz amplitude \(f_s\), invariant
+within its doubles, supported away from the diagonals. Thus \(f_s/u\) is an allowed extra mark after
+normalization and use of the corresponding room cutoffs. Every component is realized \emph{exactly} by a word of \(u\).
+Denote its parent mixture weight by \(w_s\) and its normalized density by \(m_s\); the sum of the \(w_sm_s\) is \(m\).
+The mean of the signed derivatives in Lemma~\ref{lem:tb-r5-signed} vanishes even for this countable sum.
+Indeed \(\sum w_s T_W[m_s]\le\sum w_s T[f_s/\|f_s\|]<\infty\) by localization, and
+\(\sum w_s\nabla m_s=\nabla m\) in \(L^1\) by Cauchy--Schwarz. The only mixed term requiring care is
+\(\sum w_s\int |\nabla\sqrt m|\,|\nabla m_s|/\sqrt m\), bounded by
+\(2\|\nabla\sqrt m\|_2(\sum w_s\|\nabla\sqrt{m_s}\|_2^2)^{1/2}\) using the exact mean.
+Summing the signed identity therefore gives \(\sum w_s K_s=\sum w_s e_s-H_v^\lambda[u]\).
+Apply the localized energy bound, choose small \(t\) and then small \(\delta\), and use exact cancellation of \(\int v m\).
+Theorem~\ref{th:t4d-trimer} gives the stated class. For the finite assertion form the real vector of the tested
+density integrals, \(K_s\) and \(L_m(m_s/m)\). Its barycentre lies in the relative interior of the closed convex hull
+of its positive-weight vectors: a nonconstant supporting functional there would have a strictly positive mean deviation.
+A small enclosing simplex in that relative interior can be approximated by vertices from the convex hull, still enclosing the mean.
+Thus the mean is an actual finite convex combination (also in affine dimension zero). This matches all listed quantities.
+\end{proof}
+
+\noindent\textnormal{[Proved here]}\quad There is a genuine obstruction to upgrading the
+\emph{full-law} partition to finitely many words in these harmonic examples. For any finite
+list, choose a bounded annulus beyond all its screened triple rooms. Membership in the finitely
+many spatial rooms divides the annulus into a finite measurable partition. One cell \(D\) has
+positive volume. All particles in \(D\) have identical room memberships and, for each word,
+belong to at most one of its disjoint rooms. With \(N\ge3\), every listed word therefore
+vanishes on \(D^N\). The optimizer is positive off diagonals and gives \(D^N\) strictly
+positive probability. This argument concerns the joint law; equality of one-body intensities
+does not impose that event probability.
+
+\begin{proposition}[The frozen slice is not a one-body ground state \textnormal{[Proved here]}]\label{prop:tb-r8-slice}
+Even for a smooth confining penalized trap with a unique optimizer and a smooth effective trap,
+a fixed-exterior slice need not be an eigenfunction of the frozen one-particle Hamiltonian.
+\end{proposition}
+\begin{proof}
+For \(N=2,\lambda=1,\ V(x)=|x|^2/8\), put
+\(u(x,y)=c e^{-(|x|^2+|y|^2)/4}(1+|x-y|/2)\). With \(r=|x-y|\), direct differentiation gives
+\((-\Delta_{x,y}/2+V(x)+V(y)+1/r)u=2u\) distributionally (\(\Delta r=2/r\) in three dimensions).
+Its positivity makes it the simple ground state. The same center-of-mass and tangent arguments as in
+Proposition~\ref{prop:tb-r8-trap} give the admissible penalized trap \(v=V-Cj_m\) for every \(C>0\).
+Yet \((-\Delta_x/2+V(x)+1/r)u/u=1/(2r)+O_y(1)\) as \(x\to y\).
+The spectator Laplacian supplies the other cusp contribution in the full equation. Thus a uniform
+one-coordinate Harnack argument based on the asserted frozen eigenvalue equation has no such premise.
+\end{proof}
+
+\noindent\textnormal{[Conjecture]}\quad Universal (E) and the full finite exact-density version
+of (E') remain open. No failure of either unrestricted inequality is established here.

@@ -1,0 +1,47 @@
+Let $F$ denote either $\FL$ or $\FLL$ at $N=2$. Fix a nonnegative real $\phi\in C^\infty_c(B(0,a))$ of $L^2$ norm one. A blob of charge $q$ centered at $c$ is $q\phi_c^2$, where $\phi_c(x)=\phi(x-c)$. On disjoint balls the square root of their sum is $\sum_c\sqrt{q_c}\phi_c$, so $\TW=\frac12\sum_c q_c\|\nabla\phi\|_2^2$. If $u,v$ are normalized nonnegative orbitals with disjoint supports, denote by $S(u,v)$ the normalized symmetric spatial tensor $(u\otimes v+v\otimes u)/\sqrt2$ times the normalized antisymmetric spin singlet. Its density is $u^2+v^2$, its kinetic energy is $\frac12(\|\nabla u\|^2+\|\nabla v\|^2)$, and its Coulomb expectation is $\iint u(x)^2v(y)^2/|x-y|\dd x\dd y$. Expansion of the two tensor products gives these identities since $uv=0$ and the two rectangles of support are disjoint.
+
+\begin{lemma}[A pair of fractional blobs \proved]\label{lem:blobs}
+For disjoint blobs of charges $(1/2,1/2,1)$ at $A,B,C$ with $D=\min(|C-A|,|C-B|)>2a$ one has
+\[
+ 0\le F[n]-\TW[n]\le (D-2a)^{-1}.
+\]
+\end{lemma}
+\begin{proof}
+Take $S((\phi_A+\phi_B)/\sqrt2,\phi_C)$. It has the prescribed density and kinetic energy $\TW[n]$. Every occupied pair of points lies at distance at least $D-2a$. The lower bound is Lemma~\ref{lem:ho} and $W\ge0$.
+\end{proof}
+For $J[n]=\frac12\iint n(x)n(y)/|x-y|\dd x\dd y$, the cross interaction of the two half blobs is in $[1/(4(R+2a)),1/(4(R-2a))]$, $R=|A-B|$. A translation-invariant local integral has the same value when the centers are moved through disjoint configurations. Hold $A$ fixed and compare $R=10a$ with $R=20a$, sending $C$ to infinity in both configurations. The two half-blob intervals are disjoint, all Hartree cross terms involving $C$ tend to zero, and the self terms are identical. The lemma forces the difference of the two exact energies to tend to zero. This already excludes $J$ plus any such local integral. The next argument covers explicit position dependence and both linear and nonlinear two-point terms.
+
+\begin{theorem}[Local and two-point obstruction \proved]\label{th:structure}
+Fix a finite jet order $k$ and write $j_x^kn=(\partial^\alpha n(x))_{|\alpha|\le k}$. Neither $F$ on $I_2$ can agree, even just on smooth disjoint sums of squares of bumps of total charge two, with a functional of the form
+\[
+ G[n]=\int f(x,j_x^kn)\dd x+
+ \iint h(x,y,j_x^kn,j_y^kn)\dd x\dd y .
+\]
+The integrands may depend on position, need satisfy no symmetry, and are assumed measurable on these inputs and to have finite Lebesgue integrals there. In particular this excludes Hartree plus a local term, every fixed bilinear kernel and all fixed two-point integrands $g(n(x),n(y))K(x-y)$ satisfying these conditions. More generally the argument covers common linear cutoffs of these integrals whenever the cutoff values converge on the eight test inputs.
+\end{theorem}
+\begin{proof}
+Take lengths in bohr, $a=1/1000$, $D=1000$. Three half blobs independently move between centers along the first axis, from the ordered choices $(0,5),(1,6),(2,9)$. A fourth half blob stays at $D$. For $b=(b_1,b_2,b_3)\in\{0,1\}^3$ let $n_b$ be the resulting density, $L_b$ the diameter of its three near centers, and let $\Delta H=\sum_b(-1)^{b_1+b_2+b_3}H[n_b]$.
+All seven candidate support balls are disjoint. At each fixed $x$, the full jet $j_x^kn_b$ therefore depends on at most one of the three bits. For each fixed $(x,y)$ the pair of jets depends on at most two bits. Summing over a missing bit cancels each integrand pointwise. Interchanging a finite sum with integrals gives $\Delta G=0$. With a common cutoff the cancellation holds before taking the limit. Also $\Delta\TW=0$ since all eight kinetic values agree.
+
+Let $Z$ count electrons in the far ball. All particles lie almost surely in the four balls since the expected number outside vanishes. As $\mathbb E Z=1/2$ and $Z$ is nonnegative integer valued, $\Pr(Z=0)\ge1/2$. On this event both particles are in the near cluster, at distance at most $L_b+2a$. This applies to the joint position law of every pure or mixed state of that density. Hence
+\[
+ \frac1{2(L_b+2a)}\le F[n_b]-\TW[n_b]
+ \le\frac1{2(L_b-2a)}+\frac1{2(D-9-2a)}.                 \tag{S}
+\]
+For the upper bound let $i,j$ be the two extremal near centers, $k$ the remaining near center, and use the pure singlet
+$\big(S(\phi_i,\phi_j)+S(\phi_k,\phi_D)\big)/\sqrt2$.
+The two summands have disjoint configuration support separated by positive distance, including the supports of their derivatives. The one-body density, kinetic and Coulomb expectations are thus the half-weighted averages of the corresponding expectations. The two distances are bounded below by $L_b-2a$ and $D-9-2a$. This proves (S) for both searches.
+
+In lexicographic bit order the values of $1/(2L_b)$ are
+\[
+ 1/4,\quad 1/18,\quad 1/12,\quad 1/18,\quad
+ 1/8,\quad 1/16,\quad 1/8,\quad 1/8 .
+\]
+Their alternating sum is $5/48$. Since $L_b\ge2$, (S) puts each $F[n_b]-\TW[n_b]$ within
+$a/[2(2-2a)]+1/[2(D-9-2a)]<1/1000$
+of its listed number. Consequently $\Delta F\ge 5/48-8/1000>0$, contradicting $\Delta G=0$.
+\end{proof}
+The cancellation also applies to arbitrary bilinear forms on a vector space containing all the bumps, without needing a function-valued kernel: expanding a bilinear form of the sum produces terms depending on at most two bits. The hypotheses concern a fixed integrand with pointwise inputs; a density-dependent kernel using additional global information falls outside this statement.
+
+\input{bilinear}
+\input{finite-order}

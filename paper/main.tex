@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry,graphicx,longtable}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{capt-of}
+\usepackage{xurl,hyperref}
+\geometry{margin=1in}
+\hypersetup{hidelinks,pdftitle={The universal functional of the second Hohenberg--Kohn theorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\proved}{\textnormal{[Proved here]}}
+\newcommand{\known}{\textnormal{[Known]}}
+\newcommand{\imp}{\textnormal{[Imported]}}
+\newcommand{\imported}[2]{\par\medskip\noindent\fbox{\begin{minipage}{.95\linewidth}\raggedright\textbf{Imported Theorem (#1).} \imp\ #2\end{minipage}}\par\medskip}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\FL}{F_{\mathrm L}}\newcommand{\FLL}{F_{\mathrm{LL}}}
+\newcommand{\TW}{T_{\mathrm W}}\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\one}{\mathbf1}
+\makeatletter\def\input@path{{../theory/}}\makeatother
+\graphicspath{{../experiments/figs/paper/}}
+\title{The universal functional of the second Hohenberg--Kohn theorem:\\ Fisher transport with exchange, the exchange gap, and obstructions to simpler forms}
+\author{Justin Chen\\[2pt] {\normalsize Cornell University}\\[1pt] {\normalsize\texttt{zc565@cornell.edu}}}
+\date{5 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\tableofcontents
+\input{intro}
+\section{The Levy--Lieb framework (review)}\label{sec:review}
+This section collects the established theory on which the rest of the paper builds: the Hamiltonian and its
+form domain, representability of densities, lower semicontinuity and attainment of the constrained search,
+convex duality with the ground energy, and the kinetic functionals of one and two electrons. These results are
+due to Hohenberg and Kohn, Levy, Harriman and Lieb\ \cite{HohenbergKohn1964,Levy1979,Harriman1981,Lieb1983}, and
+Lewin, Lieb and Seiringer give a modern account\ \cite{LewinLiebSeiringer2023}. We claim no novelty for them.
+Complete proofs are included only to fix notation and the function spaces used later and to keep the paper
+self-contained, and each result is graded \known. A reader who knows this theory can read the definitions in
+\S\ref{sec:setting} and go on to Section~\ref{sec:uniqueness}.
+\subsection{Hamiltonian and density spaces}\label{sec:setting}\input{setting}
+\subsection{Fermionic density representability}\label{sec:represent}\input{represent}
+\subsection{Attainment, closure and bounds}\label{sec:attain}\input{attainment}
+\subsection{The energy principle and its dual}\label{sec:duality}\input{duality}
+\subsection{Kinetic functionals of one and two electrons}\label{sec:kinetic}\input{kinetic}
+\section{Uniqueness of the external potential}\label{sec:uniqueness}\input{uniqueness}
+\section{Two electrons on two sites}\label{sec:dimer}\input{dimer}
+\section{Obstructions from separated densities}\label{sec:structure}\input{structure}
+\section{An exact dissociation law at fixed particle number}\label{sec:fragment}\input{fragment}
+\section{Absolute and relative approximation errors}\label{sec:quantitative}\input{quantitative}
+\section{Complexity of evaluating the universal functional}\label{sec:complexity}\input{complexity}
+\input{phase4/transport}
+\input{phase4/classification}
+\input{phase4/representability}
+\input{phase4/hk1-gauge}
+\input{phase4/strong}
+\input{phase4/extensive}
+\input{phase4/strict}
+\input{phase4/next}
+\input{phase4/inhom}
+\input{phase4/inhom2}
+\input{phase4/inhom3}
+\input{phase4/inhom4}
+\input{phase4/inhom5}
+\input{phase4/inhom6}
+\input{phase4/inhom7}
+\input{phase4/inhom8}
+\input{phase4/inhom9}
+\input{phase4/inhom10}
+\input{phase4/inhom11}
+\input{phase4/inhom12}
+\input{phase4/inhom13}
+\input{phase4/inhom14}
+\input{phase4/inhom15}
+\input{phase4/inhom16}
+\input{phase4/inhom17}
+\input{phase4/inhom18}
+\input{phase4/inhom19}
+\input{phase4/inhom20}
+\input{phase4/inhom21}
+\input{phase5/p5_reduction}
+\input{phase5/p5_exact}
+\input{phase4/gapnum}
+\input{numerics}
+\section{The universal functional and remaining questions}\label{sec:conclusion}\input{conclusion}
+\section*{Acknowledgements and use of AI tools}
+This work was carried out with substantial assistance from AI systems, organized as in
+Figure~\ref{fig:ai-workflow}. Anthropic's Claude directed the project and checked key arguments, and agents
+based on OpenAI models proposed approaches, wrote proofs, refereed them and ran the numerical experiments.
+Two theorist agents argued each round on a shared board, an innovator agent supplied routes and literature,
+and a verifier agent refereed every claimed lemma and tested it numerically; earlier stages used the same loop
+with a researcher, a theorist and an experimenter agent.
+\par\medskip\noindent\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.92\linewidth]{ai_workflow.pdf}
+\captionof{figure}{Sketch of the AI-assisted research loop used to prepare this manuscript. The director writes a brief for
+each round, the agents post graded claims and critiques to a shared board, and only results that pass the
+verifier's referee report and the director's own check enter the manuscript.}\label{fig:ai-workflow}
+\end{minipage}\par\medskip
+ Every statement is graded: [Proved here] marks a result
+whose complete proof appears in this manuscript and was checked by independent referee passes,
+[Imported] a result taken from the cited literature, [Numerical only] a computation, and [Conjecture] an
+open statement. The manuscript has not been peer reviewed. The author is responsible for its content.
+The scripts and data for the numerical sections are provided as ancillary files with this submission.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../research/refs}
+\end{document}

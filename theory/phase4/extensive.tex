@@ -1,0 +1,215 @@
+\section{Extensive exchange bounds and local occupation}
+\label{sec:extensive}
+Write $\Delta_\lambda[n]=F_{\rm F}^\lambda[n]-F_{\rm B}^\lambda[n]$,
+$I_p[n]=\int n^p$, and $E[n]=I_{5/3}[n]+\int|\nabla\sqrt n|^2$.
+All densities belong to $I_N$. We take $N\ge3$, since the gap vanishes
+at $N=1,2$. The constants denoted by $C$ below are independent of
+$N,n,\lambda$. The fixed-$N$ coefficient $A_N$ is from
+Theorem~\ref{th:strong-gap}.
+At arbitrary coupling we obtain an extensive bound if a bosonic
+near-minimizer controls the occurrence of \emph{three} particles in a
+ball at the local density scale. A close pair can occupy opposite spin
+channels. Extensivity for general densities and all couplings remains open.
+
+\begin{theorem}[Two unconditional bounds \proved]\label{th:extensive-weak}
+For every $\lambda\ge0$,
+\[
+ 0\le\Delta_\lambda[n]\le
+ \min\{A_N\|n\|_3,\ C I_{5/3}[n]+C_{\rm LO}\lambda I_{4/3}[n]\}.
+\]
+In particular $\Delta_\lambda[n]\le (C+C_{\rm LO})I_{5/3}[n]$ whenever
+$\lambda I_{4/3}[n]\le I_{5/3}[n]$.
+\end{theorem}
+
+\imported{Lieb--Oxford \cite{LiebOxford1981}}{%
+For a joint probability of $N$ positions with total one-body density $n$,
+its Coulomb cost satisfies $U(P)\ge U_{\rm H}[n]-C_{\rm LO}\int n^{4/3}$,
+where $U_{\rm H}[n]=\tfrac12\iint n(x)n(y)|x-y|^{-1}\dd x\dd y$ and
+$C_{\rm LO}$ is a universal constant in dimension three.}
+
+\begin{proof}
+Put $\rho=n/N$, $\omega=4\pi/3$, and $P_0=\rho^{\otimes N}$. Let $d_{i,k}$
+be the $k$th smallest of the $N-1$ distances from $x_i$ to another
+particle, and $S_k(P)=\int P\sum_i d_{i,k}^{-2}$. Fix a normalized real
+radial packet $g\in C_c^\infty(B_1)$ and put $A_g=\|\nabla g\|_2^2$,
+$B_g=\|(3/2+y\cdot\nabla)g\|_2^2$. Before summation over pairs, the
+disjoint-packet construction in Theorem~\ref{th:diag-rep} gives a
+polarized ensemble with diagonal $P$ and kinetic cost
+$D(P)+(2A_g+B_g)S_1(P)$. Here $D(P)=\tfrac12\int|\nabla\sqrt P|^2$.
+
+Let $Mn(x)=\sup_{r>0}(\omega r^3)^{-1}\int_{B_r(x)} n$. For $P_0$ the
+conditional probability of $d_{i,1}<r$ given $x_i=x$ is at most
+$\min\{1,\omega r^3 Mn(x)\}$ by the union bound. Integrating against
+$2r^{-3}\dd r$, split at $r=(\omega Mn(x))^{-1/3}$, gives
+\begin{equation}\label{eq:extensive-maximal}
+ S_1(P_0)\le 3\omega^{2/3}\int n(Mn)^{2/3}
+ \le 3\omega^{2/3}H_{5/3}^{2/3} I_{5/3}[n].
+\end{equation}
+The last inequality uses H\"older and the Hardy--Littlewood maximal
+theorem, with $H_{5/3}$ the $L^{5/3}(\R^3)$ operator norm of $M$.
+All integrals are finite by $n\in L^1\cap L^3$.
+
+The product has Coulomb energy $(1-1/N)U_{\rm H}[n]$. Every bosonic trial
+has kinetic energy at least $D(P_0)$ by Fisher superadditivity and
+repulsion at least the imported lower bound. Subtract these two lower
+bounds from the cost of the packet lift of $P_0$. Equation
+\eqref{eq:extensive-maximal} gives the second bound, even with the
+additional term $-\lambda U_{\rm H}[n]/N$ on its right. The first bound
+and the ordering are Theorem~\ref{th:strong-gap}.
+\end{proof}
+
+Lewin, Lieb and Seiringer bound the kinetic energy by a Thomas--Fermi
+term and a gradient correction. Their fixed-$N$ mixed trial has the same
+kinetic energy and interaction at most Hartree.\ \cite[Thm.~8 and
+\S3.3]{Lewin2020} Together with Lieb--Oxford this gives the weak branch
+with a residual multiple of $\int|\nabla\sqrt n|^2$.
+The product lift pays $D(P_0)=\tfrac12\int|\nabla\sqrt n|^2$ with
+coefficient one, so the bosonic kinetic lower bound cancels this term exactly.
+The next lemma treats a prescribed correlated full spatial diagonal.
+Its additional kinetic cost depends on the distance to the second neighbor.
+
+\begin{lemma}[A lift controlled by the second neighbor \proved]\label{lem:extensive-spin}
+Every $P\in\mathcal P_n$ is the spin-summed spatial diagonal of a
+spin-$\tfrac12$ fermionic ensemble with kinetic energy at most
+$D(P)+c_g S_2(P)$, where $c_g=32 A_g+4B_g$ is independent of $N$.
+\end{lemma}
+\begin{proof}
+Set $a_i=d_{i,2}/4$ and $b_i(y)=a_i^{-3/2}g((y-x_i)/a_i)$ away from
+collisions. Join $i$ and $j$ if their closed packet balls intersect.
+For a fixed configuration the third-smallest of the $N$ functions
+$y\mapsto |y-x_j|$ is 1-Lipschitz and takes the value $d_{i,2}$ at
+$x_i$. Thus if the balls intersect and $z=|x_i-x_j|$,
+\[
+ 4z\le d_{i,2}+d_{j,2}\le 2\min(d_{i,2},d_{j,2})+z .
+\]
+Each such neighbor is strictly closer than the second neighbor. The
+graph consists of singletons and disjoint pairs. Distinct components
+remain separated in a neighborhood of the configuration.
+
+Use $\mathcal K=L^2(\R^3;\R^2)$ with orthonormal spin basis
+$e_\uparrow,e_\downarrow$. For each spin string $\sigma$ take the
+auxiliary exterior vector
+\[
+ A_\sigma=(b_1\otimes e_{\sigma_1})\wedge\cdots\wedge
+ (b_N\otimes e_{\sigma_N}),\qquad
+ V_\sigma=A_\sigma\Big/\Big(\sum_\tau\|A_\tau\|^2\Big)^{1/2}.
+\]
+For a singleton the local array has squared norm $2$. For a pair it
+has squared norm $4-2|\langle b_i,b_j\rangle|^2\ge2$ by the two-vector
+Gram determinant. Orthogonality of supports between components makes
+the squared norm of the full array the product of these factors.
+Thus $V$ is defined even for identical packets in a pair.
+Under simultaneous permutation of positions and spins its components
+acquire the fermionic sign. Expanding in a fixed real basis of
+$\bigwedge^N\mathcal K$ gives physical spinors from $\sqrt P\,V$.
+Their rank-one operators sum to an ensemble of trace one and diagonal $P$.
+
+For each coordinate derivative $\partial$, a singleton's normalized
+array has squared derivative $\|\partial b_i\|^2$. For a pair, the
+wedge product rule and $(u+v)^2\le2(u^2+v^2)$ bound the squared
+derivative, summed over its four spin choices before normalization, by
+$8(\|\partial b_i\|^2+\|\partial b_j\|^2)$. Normalization divides this
+bound by at least two. The normalized full array is, up to a fixed
+reordering sign, the exterior product of the normalized component arrays.
+Undifferentiated packets and their derivatives in different components
+have disjoint supports. The wedge inner product therefore factors, also
+for terms with one differentiated factor. Terms differentiating distinct
+components are orthogonal because each real unit array is orthogonal to
+its derivative. Consequently $\|\nabla_X V\|^2\le4\sum_i\|\nabla_X b_i\|^2$.
+
+Each $d_{i,2}$ is $\sqrt2$-Lipschitz in the full configuration by the
+order statistic bound. As in the packet calculation of
+Theorem~\ref{th:diag-rep}, radial parity cancels the translation--dilation
+cross term, so
+\[
+ \|\nabla_X b_i\|^2
+ =a_i^{-2}(A_g+B_g|\nabla_X a_i|^2)
+ \le (16A_g+2B_g)d_{i,2}^{-2}.
+\]
+All derivatives above are weak derivatives locally off collisions.
+The right side is integrable against $P$ by the pair Hardy bound in
+Theorem~\ref{th:diag-rep}. The collision cutoffs used in
+\eqref{eq:diag-overhead} extend $\sqrt P\,V$ across the diagonals in
+$H^1$. Since $\sum_\sigma\|V_\sigma\|^2=1$, the total kinetic energy
+is $D(P)+\tfrac12\int P\|\nabla_X V\|^2$, as claimed.
+\end{proof}
+
+\begin{corollary}[Extensivity under local occupation control \proved]
+\label{cor:extensive-occupancy}
+Let $\ell(x)=\inf\{r:\int_{B_r(x)}n\ge1\}$. Suppose at the coupling
+in question there is a $P\in\mathcal P_n$ with
+$D(P)+\lambda U(P)\le F_{\rm B}^\lambda[n]+b E[n]$.
+If, $P$-almost surely, every $B_{\theta\ell(x_i)}(x_i)$ contains at
+most two particles including $i$, then
+\[
+ \Delta_\lambda[n]\le bE[n]+
+ c_g\theta^{-2}\omega^{2/3}H_{5/3}^{2/3} I_{5/3}[n].
+\]
+The bound is extensive and uniform in coupling for families with fixed
+$b\ge0$ and $\theta>0$.
+\end{corollary}
+\begin{proof}
+The radius is positive and finite by absolute continuity and $N>1$.
+Continuity in $r$ gives $1\le \omega\ell(x)^3 Mn(x)$. The occupation
+assumption gives $d_{i,2}\ge\theta\ell(x_i)$ and hence
+\[
+ S_2(P)\le\theta^{-2}\int n\,\ell^{-2}
+ \le\theta^{-2}\omega^{2/3} H_{5/3}^{2/3}I_{5/3}[n].
+\]
+Lemma~\ref{lem:extensive-spin} preserves the full diagonal, so the
+repulsion is exactly $U(P)$ even for a pair much closer than $\ell$.
+\end{proof}
+
+\paragraph{A three-particle marginal test \proved.}
+The same argument permits occasional triple encounters. For the
+near-minimizer $P$ of Corollary~\ref{cor:extensive-occupancy} put
+$n_P^{(3)}=N(N-1)(N-2)P_{123}$, where $P_{123}$ is its three-coordinate
+probability marginal. Suppose for $n$-almost every $x$ and every $r>0$,
+\[
+ \int_{B_r(x)^2} n_P^{(3)}(x,y,z)\dd y\dd z
+ \le b_3 n(x)\left(\int_{B_r(x)}n\right)^2 .
+\]
+Given $x_i=x$, the integral on the left divided by $n(x)$ is the
+expected number of ordered pairs of other particles in the ball.
+The event $d_{i,2}<r$ contributes at least two such pairs. Its
+conditional probability is bounded by
+$\min\{1,(b_3/2)(\omega Mn(x))^2 r^6\}$. Integrating against
+$2r^{-3}\dd r$ now gives
+\[
+ S_2(P)\le \tfrac32(b_3/2)^{1/3}\omega^{2/3}H_{5/3}^{2/3}I_{5/3}[n].
+\]
+Hence $\Delta_\lambda[n]\le bE[n]+c_g S_2(P)$ is again extensive
+when $b,b_3$ are universal.
+
+\paragraph{Obstruction and open question.}
+\proved\ The estimate $U(P)\le U((n/N)^{\otimes N})$ available for a bosonic
+minimizer does not by itself control $S_2(P)$ at fixed density.
+To see this, let $N=3$, take $\rho$ to be a standard Gaussian in
+$\R^3$, fix $n=3\rho$, and write $K=U(P_0)$ for $P_0=\rho^{\otimes3}$.
+Let $P_-$ be the centered Gaussian triple with diagonal covariance
+blocks $I_3$ and cross blocks $-I_3/4$. Its covariance is positive
+definite and $U(P_-)=K/\sqrt{5/4}$. For $0<\epsilon<1$ let
+$P_\epsilon^{\rm cl}$ be the law of
+$X_i=\sqrt{1-\epsilon^2}\,Z+\epsilon Z_i$ for independent standard
+Gaussian vectors $Z,Z_1,Z_2,Z_3$. Every position still has law $\rho$.
+All displacements equal $\epsilon(Z_i-Z_j)$, giving
+$U(P_\epsilon^{\rm cl})=K/\epsilon$ and
+$S_2(P_\epsilon^{\rm cl})=S_2(P_0)/\epsilon^2$. With
+$c=(1-1/\sqrt{5/4})/2$, the mixture
+$P_\epsilon=(1-c\epsilon)P_-+c\epsilon P_\epsilon^{\rm cl}$ has
+finite Fisher energy by convexity and satisfies $U(P_\epsilon)\le K$.
+Yet $S_2(P_\epsilon)\ge cS_2(P_0)/\epsilon\to\infty$.
+This example tests the marginal and Coulomb constraints alone.
+
+\emph{[Conjecture]} $\Delta_\lambda[n]\le C E[n]$ for all
+$N,n,\lambda$ with a universal $C$. The open step for the packet
+approach is an extensive bound on
+\[
+ \inf_{P\in\mathcal P_n}
+ \{D(P)+\lambda U(P)-F_{\rm B}^\lambda[n]+c_g S_2(P)\}.
+\]
+A cellwise repair preserving the one-body density conditional on the
+exterior preserves the interior--exterior Coulomb term at fixed exterior
+positions. It still requires an additive Fisher bound for the derivatives
+in those exterior variables and control of triples crossing cell
+boundaries. Neither estimate follows from marginal preservation.

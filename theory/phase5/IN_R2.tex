@@ -1,0 +1,40 @@
+\section{A branch-density test for a bosonic Coulomb minimum}
+\label{sec:p5-in-r2}
+Write $D(f,h)=\iint f(x)h(y)|x-y|^{-1}\,dx\,dy$ and
+$P_4[f]=\int f^{4/3}$. The following test concerns density fluctuations
+between branches. It permits arbitrary correlations within each branch.
+
+\begin{lemma}[Conditional Coulomb density variance \textnormal{[Proved here]}]
+\label{lem:p5-in-r2-variance}
+Let $P$ attain $B^\lambda[n]$ at $\lambda>0$. Resolve its law into
+finitely many possibly labeled components with probabilities $w_a$ and
+summed one-body densities $n_a$, with symmetrization allowed after mixing.
+If $P_4[n_a]$ is finite for every component, then
+\[
+ \frac12\sum_a w_a D(n_a-n,n_a-n)+\frac{D(n,n)}{2N}
+ \ \le\ C_{\rm LO}\sum_a w_a P_4[n_a].
+\]
+\end{lemma}
+
+\begin{proof}
+The bosonic product with orbital $\sqrt{n/N}$ has kinetic energy
+$T_W[n]$ and Coulomb energy $(1-1/N)D(n,n)/2$.
+The kinetic energy of $P$ is at least $T_W[n]$ by marginal contraction.
+Minimality and $\lambda>0$ therefore give
+$U(P)\le (1-1/N)D(n,n)/2$.
+Apply the Lieb--Oxford inequality \textnormal{[Imported]} to each component
+after symmetrization. This gives
+$U(P)\ge \sum_a w_a (D(n_a,n_a)/2-C_{\rm LO}P_4[n_a])$.
+External reference: E.~H.~Lieb and S.~Oxford,
+\emph{Improved lower bound on the indirect Coulomb energy} (1981),
+DOI 10.1002/qua.560190306.
+Since $\sum_a w_a n_a=n$, subtraction gives the claim.
+\end{proof}
+
+For a test function $\varphi$ equal to one on an occupied region and
+supported in a ball of radius $O(s)$, one may choose
+$\int|\nabla\varphi|^2\le Cs$ for a cutoff at scale $s$.
+The field-energy identity and Cauchy--Schwarz give
+$D(f,f)\ge 4\pi|\int f\varphi|^2/\int|\nabla\varphi|^2$.
+Thus a fluctuation of the tested charge by $q$ relative to its mean has
+Coulomb variance at least $cq^2/s$ on that branch.

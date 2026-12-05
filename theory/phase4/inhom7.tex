@@ -1,0 +1,171 @@
+\section{The neutral-atom scale for a two-Gaussian density}
+\label{sec:inhom-atom-test}
+This section reaches the neutral-atom scale in a two-Gaussian model.
+A discrete-label exchange between two independent rows controls
+the interaction incident to the core. An additional mixed-pair drift
+estimate gives the $CZ^{7/3}$ gap bound at every coupling for the
+unit-mass Gaussian core of width $Z^{-1}$ and the Gaussian bulk of
+width $Z^{-1/3}$. The statement concerns this prescribed density model. The swap estimate
+\eqref{eq:atom-test-swap} holds for every marked minimizer at positive coupling;
+at zero coupling it is used only for the marked product, and it can fail for
+other zero-coupling minimizers.
+
+\begin{theorem}[Two-Gaussian neutral-atom test \proved]
+\label{th:inhom-atom-test}
+Let $N=Z\ge2$ be an integer and $\gamma_h$ the centered Gaussian
+probability density on $\mathbb R^3$ with covariance $h^2{\rm Id}$. For
+\[
+ n=\gamma_{Z^{-1}}+(Z-1)\gamma_{Z^{-1/3}}
+\]
+and bare Coulomb interaction, a universal $C$ satisfies
+\[
+ 0\le F^\lambda[n]-B^\lambda[n]\le C Z^{7/3}\qquad(\lambda\ge0).
+\]
+The right side is of order $\int n^{5/3}$. This order is necessary
+already at $\lambda=0$ for large $Z$.
+\end{theorem}
+
+\begin{proof}
+Measure lengths in units of the core width $h=Z^{-1}$, so the two
+widths become $1$ and $R=N^{2/3}$, and the coupling becomes
+$\kappa=\lambda h$. Write $w(x)=1/|x|$ and use $n$ for the rescaled
+density. Since $\|w*\gamma_R\|_\infty=C/R$, its potential and Hartree
+energy satisfy
+\begin{equation}\label{eq:atom-test-size}
+ \|w*n\|_\infty\le C(1+N/R)\le CN^{1/3},\qquad
+ H=\tfrac12\int n(w*n)\le CN^{4/3},\qquad H/R^2\le C .
+\end{equation}
+Use the marked search of Theorem~\ref{th:inhom-marked} with core label
+$c$ of mass one and bulk label $b$ of mass $N-1$. Write $P$ for a
+symmetric marked minimizer, taking the marked product at $\kappa=0$.
+The number of core labels is random. Giving the coordinates their
+labels in the initial search costs at most
+$\frac38(1+(N-1)/R^2)$ in kinetic energy by that theorem.
+
+\emph{Bound incident energy by a two-row swap.}
+In general, for a label $k$ of one-body mass $m_k$, put
+$\Phi_{X\setminus i}(v)=\sum_{a\ne i}w(v-x_a)$. We claim
+\begin{equation}\label{eq:atom-test-swap}
+ \mathbb E_P\sum_{i:k_i=k}\Phi_{X\setminus i}(x_i)
+ \le 2m_k\|w*n\|_\infty .
+\end{equation}
+Draw two independent rows $X,Y$ from $P$, and independent uniform
+indices $i,j$. When $k_i=k$ in $X$, exchange the two marked coordinates
+$(x_i,k_i)$ and $(y_j,k'_j)$. Otherwise keep both rows. Average the two
+output row laws with equal weights and symmetrize the particle labels.
+The combined empirical marked measure is preserved on every outcome,
+so the resulting trial has the same prescribed marked marginals.
+
+The sum of the two input kinetic energies is $2D(P)$. For fixed
+indices, split the product law into subdensities by its discrete label
+strings. This costs no position derivatives. Within each piece the
+regrouping of position variables is an isometry. Marginal Fisher
+contraction for the two disjoint output blocks bounds their summed
+kinetic cost by the full cost of the piece. Convexity under addition
+of subdensities and averaging therefore gives trial kinetic energy at
+most $D(P)$. For $\kappa>0$ minimality implies nonnegative expected
+change in the summed pair energy.
+
+On a swap the two inserted energies are $\Phi_{X\setminus i}(y_j)$ and
+$\Phi_{Y\setminus j}(x_i)$. Conditional on $X,i$, uniform $j$ and
+independence of $Y$ bound the mean of each by
+$(N-1)\|w*n\|_\infty/N$. For the first term the law of $y_j$ is $n/N$,
+and for the second the remaining row has expected empirical density
+$(N-1)n/N$. Discard the nonnegative removed energy in $Y$, average the
+selection event over $i$, and multiply by $N$. This proves
+\eqref{eq:atom-test-swap}. For the product at $\kappa=0$ the same
+bound follows directly from independence. In particular, with $U_{cc}$
+and $U_{cb}$ denoting the expected unordered core--core and core--bulk
+pair energies,
+\begin{equation}\label{eq:atom-test-incident}
+ 2U_{cc}+U_{cb}\le CN^{1/3}.
+\end{equation}
+
+\emph{A bulk estimate for the mixed pairs.}
+For a pair write $d_{ij}=|x_i-x_j|$. The simultaneous marked
+Ornstein--Uhlenbeck calculation in Theorem~\ref{th:inhom-marked}
+bounds the expected number of unordered pairs incident to a bulk label
+and of distance at most $r$ by $C H r^3/R^2\le Cr^3$ for $0<r\le R$.
+Indeed, a heat time of at least $r^2$ acts on each such pair when the
+common OU time is $r^2/R^2$. Each close pair then supplies $c/r$ in
+the heat deficit. In particular
+\begin{equation}\label{eq:atom-test-moment}
+ \mathbb E_P\sum_{cb}d_{ij}^{-8/3}\le C N^{1/3}.
+\end{equation}
+For $d_{ij}<1$ the layer-cake bound is
+$C+C\int_0^1 r^{-11/3}r^3\,dr<\infty$. For $d_{ij}\ge1$ use
+$d_{ij}^{-8/3}\le d_{ij}^{-1}$ and \eqref{eq:atom-test-incident}.
+
+\emph{Move only the core.}
+Apply the width-one OU transition $x\mapsto e^{-t}x+
+\sqrt{1-e^{-2t}}\,G$, with independent standard normal $G$ for each
+core label, leaving the bulk coordinates fixed. This kernel preserves
+the prescribed marked marginal. In the relative Fisher identity
+\eqref{eq:marked-relative} the derivative of the transition in the
+initial positions is block diagonal with factors $e^{-t}$ and $1$.
+The same Cauchy--Schwarz argument as in Theorem~\ref{th:inhom-marked}
+gives $D(P_t)\le D(P)$. Thus $U(P_t)\ge U(P)$ at positive coupling.
+At zero coupling the marked product is stationary.
+
+For a mixed pair with core endpoint $x$ and bulk endpoint $y$, put
+$z=x-y$, $\delta=1-e^{-t}$, $a=(1-e^{-2t})/2$ and $g_a=e^{a\Delta}w$.
+The new conditional mean energy is $g_a(z-\delta x)$. For $0<t\le1$,
+\begin{equation}\label{eq:atom-test-mixed}
+ g_a(z-\delta x)-w(z)\le Ct(1+|x|)^3 |z|^{-2}.
+\end{equation}
+In fact $g_a\le w$, and
+$|\nabla g_a(v)|\le C\min(a^{-1},|v|^{-2})$ by Newton's shell
+identity: the radial field has magnitude equal to the enclosed
+Gaussian mass divided by $|v|^2$, and the enclosed mass is at most
+$\min(1,C|v|^3a^{-3/2})$. If $\delta|x|\le |z|/2$,
+the gradient bound along the displacement gives $Ct|x|/|z|^2$.
+Otherwise use $a\ge c t$ and $\delta\le t$ to bound the increment by
+$C|x|$. Since $|z|^2\le4t^2|x|^2$ in this case,
+\eqref{eq:atom-test-mixed} follows as well.
+
+The expected sum of $(1+|x|)^{12}$ over mixed pairs is at most
+$N\int(1+|x|)^{12}\gamma_1(x)\,dx\le CN$: there are at most $N$
+partners per core label, and its one-body mass integrates to one.
+H\"older on the joint measure of configurations and mixed pairs, using
+\eqref{eq:atom-test-moment} with exponents $4/3$ and $4$, gives
+\[
+ \mathbb E_P\sum_{cb}(1+|x|)^3 d_{ij}^{-2}
+ \le C(N^{1/3})^{3/4}N^{1/4}=CN^{1/2}.
+\]
+The mixed interaction therefore increases by at most $CtN^{1/2}$.
+
+For two core labels both endpoints contract. With $t=r^2\le1$ the
+new conditional kernel is $e^t e^{(e^{2t}-1)\Delta}w(z)$.
+The ordinary heat deficit is at least $c/r$ on $|z|\le r$, by
+integrating the three-dimensional heat kernel from $r^2$ to $2r^2$.
+Writing $M_{cc}(r)$ for the unordered count of these close core pairs,
+and adding the mixed increment, gives
+\[
+ 0\le U(P_t)-U(P)
+ \le (e^t-1)U_{cc}-(c/r)\mathbb E_P M_{cc}(r)+CtN^{1/2}.
+\]
+Consequently $\mathbb E_P M_{cc}(r)\le C N^{1/2}r^3$.
+
+\emph{Lift the diagonal and restore units.}
+Let $d_i=\min_{j\ne i}d_{ij}$. Every core label with $d_i\le r$ is
+accounted for by a core--core or mixed close pair. For $r\le1$ its
+expected count summed over core labels is therefore bounded by
+$C N^{1/2}r^3$, and at all radii by the core mass one.
+Integrating against $2r^{-3}$ and splitting at $N^{-1/6}$ gives
+$\mathbb E_P\sum_{i:k_i=c}d_i^{-2}\le CN^{1/3}$.
+For bulk labels the count is at most $Cr^3$ for $r\le R$ and at most
+$N$ everywhere. Splitting at $N^{1/3}\le R$ gives the same bound
+for their summed inverse-square nearest distances. Erase the labels
+and use the diagonal-preserving polarized lift as in
+Theorem~\ref{th:inhom-marked}. The total additional kinetic energy,
+including the initial label cost, is at most $CN^{1/3}$ in core units.
+The spin-and-ensemble norm gives the lower ordering. Multiplying the
+upper bound by $h^{-2}=Z^2$ proves the theorem. Finally the Gaussian
+norms and $(u+v)^{5/3}\le2^{2/3}(u^{5/3}+v^{5/3})$ give
+$\int n^{5/3}\asymp Z^{7/3}$ in physical units.
+At zero coupling, $B^0[n]=T_W[n]\le\frac38[Z^2+(Z-1)Z^{2/3}]$
+by convexity and the Gaussian kinetic energies. The Lieb--Thirring
+inequality \textnormal{[Imported]}, as used in
+Section~\ref{sec:inhom-cusp}, gives $F^0[n]\ge c\int n^{5/3}$.
+Subtracting proves the claimed necessity for large $Z$.
+\end{proof}

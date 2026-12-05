@@ -1,0 +1,265 @@
+% Phase 5, TA, round 5. Manuscript fragment.
+\subsection*{Screening a change of three coordinates}
+
+Use \(a=1/\lambda\), \(W=\{n\ge\lambda^3\}\), \(J=I+T_W[n]\), and
+\(U_<,w_>,V_>\) from Lemma~\ref{lem:p5-ta-weak-short}.
+Assume \(\lambda>0\), \(N\ge3\). Write \(T(P)=\frac12\int|\nabla\sqrt P|^2\).
+
+\paragraph{The sign at an exact minimum [Proved here].}
+For every exact minimum \(P\) and same-density competitor \(Q\),
+\[
+ \tfrac\lambda2[V_>(P)-V_>(Q)]
+ \le T(Q)-T(P)+\lambda[U_<(Q)-U_<(P)].
+\]
+This follows by subtracting the two energies. A reverse variation
+is available for bounded changes of weight. If \(Q=v^2P\), with
+bounded nonnegative symmetric Lipschitz \(v\) and the same density,
+then
+\[
+ E_\lambda(Q)-B^\lambda[n]=\tfrac12\int P|\nabla v|^2.
+\]
+Indeed \(P_t=P(1+t f)\), \(f=v^2-1\), is feasible for both signs
+of small \(t\). The interaction is affine. With \(u=\sqrt P\), the
+linear kinetic coefficient is
+\(\tfrac12\int(f|\nabla u|^2+u\nabla u\cdot\nabla f)\).
+The sum of linear coefficients vanishes by minimality. At \(t=1\)
+expansion of \(|\nabla(uv)|^2/2\) leaves precisely the displayed
+remainder. No representing potential is used. General conditional
+redraws need not admit such a bounded weight relative to \(P\).
+
+\begin{lemma}[Conditional screening for disjoint close triples
+ \textnormal{[Proved here]}]\label{lem:p5-ta-triple-screen}
+Mark any possibly random list \(\mathcal G\) of disjoint triples of labels on a
+symmetric input \(P\). Carry the marks through the construction.
+Suppose each selected triple \(G\) initially has diameter \(D_G\le a\)
+and that \(\mathbb E|\mathcal G|\le C I/\lambda^2\).
+There is an exact-density update confined to those
+triples for which
+\[
+ \tfrac{\lambda}{2}[V_>(Q)-V_>(P)]
+ \le C\lambda^3\mathbb E\sum_{G}D_G\le CI.
+ \tag{1}
+\]
+The construction preserves all two-label marginals between different
+blocks conditional on the original mark word; unselected coordinates
+form one block. In particular (1) applies starting at an exact
+bosonic minimizer.
+\end{lemma}
+
+\begin{proof}
+In each mark word visit each selected triple once. Condition on all
+coordinates \(Y\) outside the current triple under the \emph{current}
+law. Denote its conditional joint law by \(p_Y\), its three normalized
+one-coordinate marginals by \(\mu_{i,Y}\). Keep \(Y\) and redraw the
+three coordinates independently from their respective \(\mu_{i,Y}\).
+This preserves the joint exterior marginal and each \((x_i,Y)\)
+marginal. Thus every mixed pair cancels, for the full Coulomb
+interaction as well as for \(w_>\); no exterior field expansion or
+conditional dipole approximation is needed. Other updates preserve
+the joint marginal of this triple. The input marginal of a group
+just before its update is consequently its original marked marginal.
+Forget marks and symmetrize at the end. Norm and density are exact.
+
+For \(s=|x-y|\), the volume lost by shifting a radius-\(r\) ball by
+\(s\) is at most \(C r^2s\). Hence
+\(0\le w_>(0)-w_>(s)\le C s/a^2\) by the ball representation.
+There are only three internal pairs in a selected triple. Each costs
+at most \(w_>(0)\) after the update; originally its cost was at least
+\(w_>(0)-C D_G/a^2\). Sum, using the same-density variance identity,
+to obtain (1). The bound also holds for any conditional replacement
+preserving the three indicated one-coordinate marginals.
+\end{proof}
+
+\paragraph{A finite-cost selector of actual isolated triples [Proved here].}
+Here is one explicit class of marks; it does not select overlapping
+clusters. Let \(R(x)\) be the one-electron radius, which is 1-Lipschitz
+and satisfies \(\int nR^{-2}\le CI\) (Theorem~\ref{th:t3-localization}).
+For a candidate \(G\) let \(h_G=\min(a,\min_{i\in G}R(x_i))\),
+\(D_G=\operatorname{diam}G\), \(s_G=\operatorname{dist}(G,G^c)\)
+(infinite for empty complement), and
+\[
+ b_G=\max_{i\in G}\min\{1,(\sqrt{n(x_i)}/\lambda^{3/2}-1)_+\}.
+\]
+Mark independently with probability \(\sin^2\theta_G\), where
+\(\theta_G=(\pi/2)b_G\phi(D_G/h_G)\psi(s_G/a)\).
+Take Lipschitz \([0,1]\)-valued cutoffs with \(\phi=1\) up to \(1/16\),
+\(\phi=0\) from \(1/8\), \(\psi=0\) up to \(1/2\), and \(\psi=1\)
+from \(1\). Two geometrically eligible triples sharing a label must
+coincide: all their points would be within \(a/4\) of each other.
+Every selected group therefore has a distinct weak anchor and an
+actual second-neighbour distance at most \(h_G/8\). Its mean count
+is at most \(\int_W n\le I/\lambda^2\). The weak gate is positive
+only on \(n>\lambda^3\); it makes no coverage claim on the threshold.
+
+The marking energy is \(\tfrac12\mathbb E\sum_G|\nabla\theta_G|^2\)
+by the product squared-partition identity. On the cutoff transitions
+\(|\nabla(D_G/h_G)|\le C/h_G\) when \(D_G/h_G\le1/8\), and
+\(|\nabla s_G|\le\sqrt2\) where finite. In bounding the resulting
+sum, the \(R(x_i)^{-2}\) terms charge each member at most once.
+The \(a^{-2}b_G^2\) terms charge distinct weak anchors. Derivatives
+of \(b_G\) charge disjoint members and contribute at most
+\(C\lambda^{-3}\int_{\{\lambda^3\le n\le4\lambda^3\}}
+n|\nabla\sqrt n|^2\le CT_W[n]\). Thus marking costs \(CJ\) uniformly
+even though all candidate triples were considered. Boundaries of the
+Lipschitz plateaux are covered by Sobolev locality.
+
+\paragraph{What remains after (1) [Proved here].}
+All assertions here concern that selector and conditional product
+update. In each nonzero marked step write \(f(Y)\) for the exterior
+density. In the following sums average over words and integrate \(Y\)
+against its current \(f\). Set
+\[
+ A=\sum_{\rm steps}\mathbb E\sum_{i\in G}T_W[\mu_{i,Y}],\qquad
+ H=\sum_{\rm steps}\mathbb E
+ \left[\sum_{i\in G}T_Y(\mu_{i,Y})-T_Y(p_Y)\right]_+ ,
+\]
+where \(T_Y(v_Y)=\tfrac12\int|\nabla_Y\sqrt{v_Y(x)}|^2\,dx\)
+differentiates the conditional law in its \emph{parameter}, with
+integration over its interior variables. Marginal contraction lowers
+the interior kinetic energy. Conditional normalization gives the
+exterior kinetic energies before and after as \(T_W[f]\) plus the
+respective conditional terms in \(H\), since the score cross terms
+integrate to zero. These identities hold on the positive marginal
+set and extend by the zero-extension argument in
+Section~\ref{sec:t4c-conditional}. For fixed finite \(N\), each
+product step has finite Fisher energy by contraction in \(Y\) for
+the conditional marginals; this by itself gives no uniform estimate.
+
+For a normalized orbital density \(\mu\), the translated Hardy
+inequality gives \(\sup_y\int |x-y|^{-2}\mu(x)\,dx\le8T_W[\mu]\).
+Consequently all new within-triple pair costs times \(\lambda\) are
+at most \(C A+C\lambda^2\mathbb E|\mathcal G|\) by Cauchy--Schwarz and
+Young's inequality. All external pair costs cancel as proved above.
+For every marked word, cross-block pairs incident to selected tags
+were initially separated by \(a/2\), and retain this support property
+in the output. The unselected coordinates keep their joint law.
+Let \(M_{\rm rem}\) be the old expected moment for unselected weak
+tags using only other unselected neighbours, with value zero if
+there are fewer than two. For a weak tag any second neighbour within
+\(a/2\) must belong to its block. Larger distances cost at most
+\(4\lambda^2\int_W n\) in total. The within-triple joint marginal
+at the end is the mixture of the conditional products used at its
+update. The same Hardy bound thus gives
+\[
+ E_\lambda(Q)-B^\lambda[n]+S_{2,W}(Q)
+ \le C(J+A+H)+M_{\rm rem}
+\]
+for exact input. Conditioning can concentrate \(\mu_{i,Y}\) or
+duplicate exterior information. The variational inequality at the
+start supplies no upper bound for \(A,H,M_{\rm rem}\). The residual
+of Lemma~\ref{lem:p5-ta-weak-short} is paid for this update; its
+unconditional fresh-pair estimates cannot be transferred to these
+conditional draws.
+
+\paragraph{Coarse exterior information in one separated pocket
+{\normalfont[Proved here]}.}
+For one fixed pocket one can also pay the variance \emph{without}
+duplicating exterior Fisher energy. Suppose on the selected branch
+three genuinely close coordinates lie in \(B(z,b)\), \(b\le a/256\),
+and all other coordinates are outside \(B(z,4a)\). On unselected
+branches do nothing. The initial selection cost is separate, and a
+selected weak anchor again pays \(\lambda^2\Pr(\text{selected})\).
+On the selected branch form a finite smooth mark using the exterior
+alone. We show its unconditional Fisher cost is \(CT_W[n]\), independent
+of \(N\), and the potential \(V_Y(x)-V_Y(z)\) in the pocket is known
+up to \(C\lambda\) from its mark.
+
+In coordinates \(u=(x-z)/b\), expand the centered potential into
+monomials \(u^\alpha c_\alpha(Y)\), \(l=|\alpha|\ge1\). For a single
+source at distance \(d=|y-z|\ge4a\), its coefficient is bounded by
+\((8b/d)^l C/d\) and the gradient in \(y\) by
+\((8b/d)^l C/d^2\). Indeed complexify the three \(x\) coordinates
+in the polydisc of radius \(d/8\) about \(z\). There the complex
+quadratic \(\sum_m(x_m-y_m)^2\) differs from \(d^2\) by at most
+\((2\sqrt3/8+3/64)d^2<d^2/2\). The analytic square-root branch and
+its source gradient are bounded by \(C/d\) and \(C/d^2\); the
+coefficient bounds follow by Cauchy's formula in each variable.
+There are \(O((l+1)^2)\) monomials of degree \(l\). Since
+\(8b/d\le1/128\), truncate at a finite \(L=L(N)\) with total tail
+at most \(\lambda\), uniformly in the pocket and all such rows.
+
+Quantize each summed coefficient \(c_\alpha(Y)\) with a one-dimensional
+sine/cosine squared partition on a grid of spacing
+\(\delta_l=\lambda2^{-l}\). Each nonzero label specifies it to
+\(C\delta_l\) and the summed squared cutoff derivatives in that
+variable are at most \(C/\delta_l^2\). The product word specifies
+one polynomial with uniform error \(C\lambda\), since
+\(\sum_l(l+1)^2 2^{-l}<\infty\).
+For the joint mark its squared-gradient cost is at most
+\[
+ C\lambda^{-2} b^2\sum_{y\in Y}|y-z|^{-6}.
+\]
+Indeed gradients in different source coordinates add in square and
+the degree sum is bounded by a geometric series, uniformly in \(L\).
+One may extend the coefficient functions smoothly inside the excluded
+ball, leaving their values and gradients unchanged on the selected
+support. Averaging uses only the one-body density:
+\(\lambda^{-2}b^2 d^{-6}\le C d^{-2}\) for \(d\ge4a\), and
+Hardy on \(\sqrt n\) gives the asserted mark cost.
+
+Within each discrete word, redraw the three coordinates independently
+from their word marginals, independently of the exterior block of that
+word. Marginal Fisher contraction and independence pay the entire
+output Fisher cost by the marked input; there is no term \(H\) for
+this update. The exterior empirical potential's constant contributes
+the same \(3V_Y(z)\) in either law. Its marked polynomial has unchanged
+expectation by preservation of the three word marginals. The remaining
+cross increment is \(O(\lambda)\) per selected branch. All exterior
+distances exceed \(2a\), so this also bounds the mixed \(w_>\) increment.
+The three internal long pairs cost at most \(C/a\) in total. This pays
+the whole variance increment by \(CI/\lambda\) and the extra marking
+kinetic energy by \(CJ\). The estimate does not bound the concentration
+of the three \emph{word} marginals.
+
+\emph{A packing estimate for many such marks.}
+Let the fixed pocket centers be separated by \(10a\) and assume that
+\(W\) occupies at least a fixed fraction of each \(B(z_j,b_j)\).
+On every branch selected for processing at \(j\), require the same
+triple and exterior separation just used. Visit each pocket at most
+once, discarding its field mark after updating it; all updates stay
+in the selected pocket. The estimates sum with a single \(CJ\) for
+the field marks. Indeed the unconditional \(n\) remains the same at
+each step. Packing gives
+\(\sum_j(|y-z_j|\vee a)^{-6}\le C a^{-6}\) by summing shells of
+width \(a\). On \(W\), all field costs together are thus at most
+\(Ca^{-2}\int_W n\). On \(S\), use \(n\le a^{-3}\) and integrate
+the tail \(d^{-6}\) from \(4a\) separately for each center; the
+charge is \(C b_j^2/a^4\) per center. Put \(g=\sqrt n\).
+If the mean of \(g\) on \(B(z_j,a)\) is at least \(a^{-3/2}/2\),
+Jensen pays \(c a^{-2}\) there from \(I\). Otherwise
+\(\|g-\operatorname{avg}g\|_{L^6(B(z_j,a))}^2\ge c a^{-3} b_j\)
+by the weak volume fraction. Sobolev--Poincar\'e on the ball
+\textnormal{[Imported]} pays this from its gradient integral.
+Both lower bounds cover \(b_j^2/a^4\), and the charging balls are
+disjoint. This gives an \(N\)-independent class with controlled
+exterior marking energy and long variance at arbitrarily many pockets.
+
+\paragraph{Summing the short distances [Proved here].}
+For TB's question, choose a positive tag scale \(l(x)\) with
+\(\int n l^{-2}\le CJ\), e.g. \(l=n^{-1/3}\) on positive density.
+The following statements also hold with sums restricted to strong
+tags. Define \(B_j=\mathbb E\sum_i l(x_i)^{-2}
+{\bf1}_{\{d_{i,2}<2^{-j}l(x_i)\}}\) for \(j\ge0\). A geometric
+sum for each fixed tag, also at equality with a dyadic endpoint, gives
+\[
+ S_2\le C\int n l^{-2}+C\sum_{j\ge0}4^j B_j .
+\]
+If \(B_{j+1}\le\theta B_j+e_j\), \(e_j\ge0\), with
+\(\theta<1/4\), then finite summation and absorption yield
+\[
+ \sum_{j\ge0}4^jB_j\le
+ \frac{B_0+4\sum_{j\ge0}4^j e_j}{1-4\theta}.
+\]
+Thus a single budget for the weighted errors suffices. A uniform
+\(4^j B_j\le CJ\) alone allows the borderline tail \(B_j=B_0/4^j\).
+For the repaired within-triple pairs, Hardy integrates the entire
+tail at once against one conditional \(T_W[\mu_{i,Y}]\) above.
+Establishing either the contraction with summable errors for the
+remaining strong tags or a comparable integrated bound is open.
+
+\paragraph{Cube test.}
+At \(\lambda=1\) the occupied sites in the trial of
+Lemma~\ref{lem:p5-ta-weak-short}'s cube example are farther apart
+than \(a\). The selector makes no moves and (1) has zero on both
+sides. No exact minimum defeating all close-triple repairs is
+established here.

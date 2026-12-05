@@ -1,0 +1,224 @@
+\section{An exchange bound for densities with nuclear cusps}
+\label{sec:inhom-cusp}
+This section admits nuclear cusps.
+A bounded logarithmic gradient and a one-sided curvature bound
+suffice in whole space. The result includes exact hydrogenic cusps and
+positive mixtures at different nuclei. Subtracting the mean charge from
+the long-range field removes the macroscopic Hartree energy. The bound
+is extensive at bounded nuclear charge and bounded $\int n^2/N$.
+
+\begin{theorem}[Cusp densities \proved]\label{th:inhom-cusp}
+Let $N\ge2$, $n>0$ on $\mathbb R^3$, $\int n=N$, $n\in L^2$, and
+assume finite second moment. Suppose, in the weak sense,
+\[
+ |\nabla n|\le M n,\qquad
+ \partial_{ee}n\le K n\quad\text{for every constant unit vector }e,
+ \qquad M,K\ge0 .
+\]
+Put $s^{-2}=M^2+K+(\int n^2/N)^{2/3}$. For the bare Coulomb kernel,
+\[
+ 0\le F^\lambda[n]-B^\lambda[n]\le C N s^{-2}\qquad(\lambda\ge0)
+\]
+with a universal $C$. At each coupling there is an exact symmetric
+bosonic minimizer $P$ for which the tagged expected number of other
+particles within $r$ is at most $C(r/s)^3$ for $0<r\le s$.
+\end{theorem}
+
+\begin{proof}
+Rescale lengths by $s$, density by $n'(x)=s^3n(sx)$ and coupling by
+$\lambda'=\lambda s$ as in Theorem~\ref{th:inhom-diffusion}. Drop primes.
+Now $M,K\le1$ and $\int n^2\le N$. We first prove the result for smooth
+positive $n$ with globally Lipschitz $b=\nabla\log n$. The drift estimates
+use only $|b|\le1$ and $Db\le{\rm Id}$, the latter following from
+the upper bound on $\partial_{ee}n$; the energy estimates also use $\int n^2\le N$.
+
+Let $P$ be a symmetric bosonic minimizer and $\mu=(n/N)^{\otimes N}$.
+Existence and $D(P)\ge T_W[n]$ follow as in Theorem~\ref{th:inhom-whole},
+since $|\nabla n|\le n$ gives finite $T_W$. For $\lambda>0$ product comparison
+gives $U(P)\le U(\mu)\le H$, where $H$ is the Hartree energy.
+Write $G_t$ for the Gaussian kernel of $e^{t\Delta}$,
+$w(x)=1/|x|$, $w_T=e^{T\Delta}w$, and $v_T=w-w_T
+=4\pi\int_0^T G_u\,du$. For any kernel $k$, $U_k$ denotes its expected
+unordered pair sum and $H_k=\tfrac12\int n(k*n)$. Write
+$m_X=\sum_i\delta_{x_i}$ and $\eta_X=m_X-n\,dx$. For any law $Q$
+at the prescribed marginal set
+\[
+ \mathcal D_T(Q)=\tfrac12\mathbb E_Q\langle\eta_X,w_T*\eta_X\rangle
+ = U_{w_T}(Q)+Nw_T(0)/2-H_{w_T}\ge0 .
+\]
+Positivity follows from the nonnegative Fourier multiplier of $w_T$.
+The heat representation gives
+$0\le H-H_{w_T}\le2\pi T\|n\|_2^2$ and $w_T(0)=C/\sqrt T$.
+Consequently
+\begin{equation}\label{eq:cusp-initial}
+ U_{v_T}(P)+\mathcal D_T(P)\le C_T N,\qquad
+ U(P)\ge H-CN,\qquad (D(P)-T_W)/\lambda\le CN .
+\end{equation}
+For the middle inequality take $T=1$ in the identity for $\mathcal D_T$
+and use $v_T\ge0$. The last follows by minimality against $\mu$.
+For each fixed $c>0$ the first inequality gives
+$\mathbb E_P\sum_{i<j}\exp(-c|x_i-x_j|^2)\le C_c N$: choose a fixed
+large $T$ and retain $T/2\le u\le T$ in $v_T$.
+
+\emph{Long-range cost under diffusion.}
+Evolve all coordinates independently by $\Delta+b\cdot\nabla$ starting
+at $P$, and denote their joint law by $P_t$. The exact-marginal and
+relative Fisher arguments of Theorem~\ref{th:inhom-whole} give
+\[
+ D(P_t)-D(P)\le(e^{2t}-1)(D(P)-T_W).
+\]
+Indeed the flow derivative satisfies
+$\frac{d}{dt}|J_t h|^2=2\langle J_t h,Db\,J_t h\rangle\le2|J_t h|^2$.
+Only the upper bound on $Db$ enters this estimate.
+
+For $T=1$ write $\mathcal D(t)=\mathcal D_1(P_t)$,
+$m_*=G_{1/2}*m_X$, and $E_*=\nabla w_{1/2}*\eta_X$.
+Integration by parts in the Coulomb energy, or its Fourier multiplier,
+gives $\mathbb E_{P_t}\|E_*\|_2^2=8\pi\mathcal D(t)$.
+Since $H_{w_1}$ and the diagonal term are fixed, differentiating
+$\mathcal D(t)$ amounts to applying the diffusion generator to the
+$w_1$ pair sum. The Laplacian terms give
+$-4\pi\mathbb E\|m_*\|_2^2+4\pi NG_1(0)$, using $\Delta w_1=-4\pi G_1$.
+The drift terms equal
+\[
+ \int bn\cdot\nabla(w_1*n)
+ +\mathbb E\int [G_{1/2}*(b m_X)]\cdot E_* .
+\]
+Here the odd gradient has zero diagonal and $\mathbb E m_X=n\,dx$.
+The first term is $4\pi\int n(G_1*n)\le4\pi N$, by $bn=\nabla n$.
+The smoothed current in the second term has magnitude at most $m_*$
+pointwise. Cauchy--Schwarz and Young's inequality bound that term by
+$2\pi\mathbb E\|m_*\|_2^2+C\mathcal D(t)$. The generator calculation
+uses bounded smooth $w_1$ and bounded drift. Thus
+$\mathcal D'(t)\le CN+C\mathcal D(t)$. By \eqref{eq:cusp-initial}
+and Gronwall, $\sup_{0\le t\le1}\mathcal D(t)\le CN$. Integrating the
+derivative bound once more gives
+\begin{equation}\label{eq:cusp-long}
+ U_{w_1}(P_t)-U_{w_1}(P)=\mathcal D(t)-\mathcal D(0)\le CNt
+ \qquad (0\le t\le1).
+\end{equation}
+
+\emph{Short-range cost and the collision saving.}
+Write $v=v_1$, $z_{ij}=x_i-x_j$, and
+\[
+ L_0=\mathbb E_P\sum_{i<j}|z_{ij}|^{-2}{\bf1}_{\{|z_{ij}|<1\}} .
+\]
+This is finite for fixed $N$ by the three-dimensional Hardy inequality
+\textnormal{[Imported]} and finite Fisher energy. We will obtain an
+$N$-independent bound on $L_0/N$.
+For $0\le h\le 3$ the integral of $|\nabla G_u(z)|$ from $0$ to $4$
+bounds $|\nabla e^{h\Delta}v(z)|/(4\pi)$. In particular
+\[
+ |\nabla e^{h\Delta}v(z)|\le C|z|^{-2}e^{-c|z|^2} .
+\]
+The estimate follows by substituting $|z|^2/(4u)$ in the Gaussian
+integral. For the true two-particle motion started at $x,y$, its
+expectation of this majorant at relative position $X_u-Y_u$ is bounded,
+uniformly for $0\le u\le1$, by
+\begin{equation}\label{eq:cusp-drift}
+ C\bigl(|x-y|^{-2}{\bf1}_{\{|x-y|<1\}}+e^{-c'|x-y|^2}\bigr).
+\end{equation}
+Indeed, \href{https://www.math.uchicago.edu/~lawler/finbook.pdf}{Girsanov's theorem}
+\textnormal{[Imported]} for the six-dimensional
+pair bounds the drifted expectation of any nonnegative function by
+$C$ times its Brownian $L^{5/4}$ norm. The change-of-measure exponential
+has bounded fifth moment on $[0,1]$ since both drifts have magnitude at
+most one (raise the exponential to the fifth power and complete the
+exponential martingale). The relative Brownian kernel is $G_{2u}$.
+To bound its convolution with $|v'|^{-5/2}e^{-c_1|v'|^2}$ at $z=x-y$,
+split into $|v'|\ge |z|/2$ and its complement. On the complement use
+$C u^{-3/2}e^{-|z|^2/(C u)}\int_{|v'|<|z|/2}|v'|^{-5/2}dv'
+\le C |z|^{-5/2}e^{-c_2|z|^2}$ for $u\le1$. The first region obeys
+the same bound directly. Raising to the $4/5$ power gives
+\eqref{eq:cusp-drift}. The case $u=0$ follows directly.
+
+Apply It\^o's formula to $e^{2(t-u)\Delta}v$ at the relative
+position of each pair at time $u\in[0,t]$. Its time derivative cancels
+the Brownian generator. The integrated drift is bounded above by
+$Ct(L_0+N)$ after summation, by \eqref{eq:cusp-drift},
+$|b(x)-b(y)|\le2$, and the initial Gaussian pair bound.
+The free heat increment of $v$ is
+\[
+ e^{2t\Delta}v-v=-4\pi\int_0^{2t}G_u\,du
+                      +4\pi\int_1^{1+2t}G_u\,du .
+\]
+For $t=r^2\le1$, the negative term saves at least $c/r$ on $|z|\le r$
+by integration over $[t,2t]$. The positive term is at most
+$Ct e^{-c'|z|^2}$. These calculations can first use
+$e^{\epsilon\Delta}v=w_\epsilon-w_{1+\epsilon}$, $0<\epsilon<1$,
+in It\^o's formula. The gradient bound is uniform. As
+$\epsilon\downarrow0$, the Coulomb part converges by monotone convergence
+and the smooth part by bounded convergence. Finite endpoint energies
+follow from the Fisher bound and Hardy's inequality. Thus, for $M_r$
+the number of unordered pairs at distance at most $r$,
+\[
+ U_v(P_t)-U_v(P)\le Ct(L_0+N)-(c/r)\mathbb E_P M_r .
+\]
+Add \eqref{eq:cusp-long}, use minimality against $P_t$ and
+\eqref{eq:cusp-initial} for the Fisher increase divided by $\lambda$.
+This yields $\mathbb E_P M_r\le Cr^3(L_0+N)$.
+For $0<\delta<1$, layer-cake integration gives
+\[
+ L_0\le\delta^{-2}\mathbb E_P M_1+
+         2\int_0^\delta r^{-3}\mathbb E_P M_r\,dr
+ \le C\delta^{-2}N+C\delta(L_0+N).
+\]
+Here the initial Gaussian pair bound controls $M_1$. Fix an absolute
+$\delta$ making $C\delta\le1/2$. This proves $L_0\le CN$ and
+$\mathbb E_P M_r\le CNr^3$. At $\lambda=0$ the product minimizer
+satisfies the same count bound directly by
+$\int n({\bf1}_{B_r}*n)\le |B_r|\|n\|_2^2$.
+
+\emph{Pass to an exact cusp.}
+For the stated weak hypotheses let $n_\epsilon=G_\epsilon*n$.
+Convolution gives $|\nabla n_\epsilon|\le n_\epsilon$,
+$\partial_{ee}n_\epsilon\le n_\epsilon$ and $\|n_\epsilon\|_2^2\le N$.
+Also $\nabla^2\log n_\epsilon\ge-{\rm Id}/(2\epsilon)$: differentiating
+the Gaussian integral adds a positive covariance matrix to this lower
+bound. Thus each smooth drift is globally Lipschitz and the estimates
+above have the same constants for all $\epsilon$.
+Convolving a bosonic trial with independent heat kernels in its $N$
+coordinates gives the exact marginals $n_\epsilon/N$, decreases Fisher
+cost by convexity, and replaces each pair kernel by $w_{2\epsilon}\le w$.
+It follows that $B^\lambda[n_\epsilon]\le B^\lambda[n]$.
+The smooth minimizers have bounded kinetic energy and their marginals
+are uniformly tight as $\epsilon\downarrow0$. Local Rellich compactness
+and tightness give a subsequence of square roots converging in $L^2$.
+The limiting probability has density $n$ as its one-body marginal in
+the mass-$N$ convention, and lower semicontinuity makes it a minimizer.
+The joint densities converge in $L^1$, so the bounded pair count $M_r$
+at fixed $N$ has the same bound at the limit.
+
+By symmetry the tagged expected count is $2\mathbb E M_r/N$. Integrating
+the resulting nearest-neighbor probability bound against $2r^{-3}$ below
+one, and using probability at most one above one, gives
+$\sum_i\mathbb E d_{i,1}^{-2}\le CN$. The polarized disjoint-packet lift
+from the proof of Theorem~\ref{th:extensive-weak} (the one-block lift of
+Theorem~\ref{th:diag-rep} also covers $N=2$) preserves this minimizer's
+diagonal with at most $CN$ additional kinetic energy. The norm-gradient
+inequality gives the opposite ordering. Restoring units proves the theorem.
+\end{proof}
+
+\paragraph{Hydrogenic mixtures \proved.}
+For a finite sum $n(x)=\sum_\nu c_\nu e^{-2Z_\nu|x-R_\nu|}$ with
+$c_\nu,Z_\nu>0$ and mass $N$, take $M=2Z_{\max}$ and $K=4Z_{\max}^2$.
+Each summand has gradient bounded by $2Z_\nu$ times itself. Its radial
+Hessian eigenvalue is $4Z_\nu^2$ times the summand and its tangential
+eigenvalues are negative. The locally integrable $1/|x-R_\nu|$ part
+gives the distributional Hessian as well, since the boundary term from
+a sphere of radius $\delta$ is $O(\delta^2)$. The bounds add termwise.
+The gap is therefore at most
+\[
+ C N\left[Z_{\max}^2+\left(\frac{\int n^2}{N}\right)^{2/3}\right].
+\]
+In particular it is $O(NZ^2)$ for equal charges $Z$, uniformly bounded
+electron mass per center, and centers separated by at least $1/Z$:
+packing disjoint balls of radius $1/(2Z)$ bounds the exponential sum
+by $C Z^3$ in density units, hence $\int n^2/N\le C Z^3$.
+For a single profile $(NZ^3/\pi)e^{-2Z|x|}$ the latter ratio is
+$NZ^3/(8\pi)$. In this case the $N^{5/3}Z^2$ scale is necessary already
+at $\lambda=0$ for large $N$. In fact, the bosonic kinetic minimum is
+$T_W=NZ^2/2$, while the
+\href{https://doi.org/10.1103/PhysRevLett.35.687}{Lieb--Thirring kinetic inequality}
+\textnormal{[Imported]} gives $F^0[n]\ge c\int n^{5/3}=c' N^{5/3}Z^2$
+for spin degeneracy two (the ensemble version follows by convexity).

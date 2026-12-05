@@ -1,0 +1,174 @@
+% Phase 5, TA, round 3. Manuscript fragment.
+\subsection*{Conditional independence at fixed count misses a local fluctuation}
+
+Write \(J_E[n]=\int_E n^{5/3}+\tfrac12\int_E|\nabla\sqrt n|^2\),
+\(D\) for the Coulomb bilinear form, and \(H(\rho)=D(\rho,\rho)/2\).
+For \(P\) attaining \(B^\lambda[n]\), independently mark each coordinate
+inside or outside by squared cutoffs \(\chi^2,\psi^2\),
+\(\chi^2+\psi^2=1\). Write \(w_j\) for the probability of \(j\) inside
+marks. Order the two groups within each sector and denote their one-body
+densities by \(a_j,b_j\), their mean cross interaction by \(C_j\), and
+the mean inside pair sum by \(U_j\). Omit sectors of zero weight.
+
+\paragraph{What the comparison measures [Proved here].}
+The mark cost is \(L=\tfrac12\int n(|\nabla\chi|^2+|\nabla\psi|^2)\)
+by the squared-partition identity. Replacing the two groups by the
+product of their sector marginals, then forgetting the marks and
+symmetrizing, preserves \(n\). Marginal Fisher contraction for the two
+blocks and Fisher convexity bound the final kinetic energy by the
+initial kinetic energy plus \(L\). The two within-group pair sums are
+unchanged. At \(\lambda>0\), exact minimality therefore gives exactly
+\[
+ \sum_j w_j\big[C_j-D(a_j,b_j)\big]\le L/\lambda .
+\]
+Even replacing the inside group as well by \(j\) independent samples
+of \(a_j/j\) only adds
+\(\sum_{j\ge1}w_j[U_j-(1-1/j)H(a_j)]\) on the left, by the same
+Fisher contraction. Applying Lieb--Oxford within each sector leaves
+the positive term \(H(a_j)/j\) there; the comparison keeps the same
+\(w_j\) and the same conditional Hartree term on both sides up to the
+self-pair correction. No between-sector term
+\(\sum_jw_j H(a_j-\sum_\ell w_\ell a_\ell)\) is produced.
+
+For example take \(p=1/k\), two distant disjoint smooth probability
+bumps \(\mu,\nu\), and \(P=p\mu^{\otimes k}+(1-p)\nu^{\otimes k}\).
+For \emph{every} inside mark supported away from \(\nu\), a nonempty
+inside group identifies the \(\mu\) branch, where the two marked groups
+are independent given the count and label assignment. An empty group
+requires no substitution. Both replacements therefore return the same
+law after unmarking, simultaneously for all these tests. For a mark
+equal to one on the radius-\(R\) chamber supporting \(\mu\) with transition
+in the empty buffer, \(L=0\). The local price is \(k^{2/3}/R^2\) and
+the local \(J\) is \(O(R^{-2})\) for a fixed rescaled bump. This is a
+test of the comparison at any coupling; this particular law is not
+an interacting minimum (Lemma~\ref{lem:tb-r1-field}).
+
+\begin{theorem}[Failure of fixed-neighbourhood payment at positive coupling
+ \textnormal{[Proved here]}]\label{th:p5-ta-local-fail}
+Fix \(1\le A<\infty\) and an integer \(k\ge3\). There exist a ball
+\(B=B(z,R)\), \(N=k\), admissible \(n_p\), and \(\lambda_p>0\) for
+\(p\downarrow0\) such that every exact bosonic minimum at
+\((n_p,\lambda_p)\) has
+\[
+ q_p=P\{\# B=k\}\ge c p,\qquad J_{AB}[n_p]=C_B p^{5/3}.
+\]
+Here \(c,C_B,R>0\) are independent of \(p\), and \(AB=B(z,AR)\).
+In particular \(q_p k^{5/3}/(R^2J_{AB}[n_p])\to\infty\).
+\end{theorem}
+
+\begin{proof}
+\emph{Four components when \(k=3\).}
+In planar coordinates \(x'\), take \(k\) smooth squared probability
+bumps \(h_i\) positive on disjoint open disks and constant on smaller
+interior disks. Let \(h_*\) be a smooth squared probability bump on a
+larger disk containing them, constant and positive on all the small
+disks. Take a smooth squared probability bump \(\xi\) on \((-1,1)\),
+positive there and constant near zero, and \(\xi_\epsilon(t)=
+\epsilon^{-1}\xi(t/\epsilon)\). For fixed small \(\epsilon,\theta>0\) set
+\[
+ \mu_i(x',t)=h_i(x')\xi_\epsilon(t+2\epsilon)\quad(1\le i\le k),
+ \qquad
+ \mu_0(x',t)=
+ \left[(1-\theta)k^{-1}\sum_i h_i(x')+\theta h_*(x')\right]
+ \xi_\epsilon(t-2\epsilon).
+\]
+These are probability densities on \(k+1\) disjoint connected open
+components (referring to their positivity sets). The \(h_*\) term
+connects all the upper patches. Their square roots have finite kinetic
+energy by Fisher convexity. There is an interior ball \(B\) with
+\(\mu_0=d>0\) constant throughout \(AB\), disjoint from all lower
+components. Choose its radius after choosing \(\epsilon,\theta,A\).
+
+\emph{A finite occupation calculation.}
+For a vector \(s=(s_0,\ldots,s_k)\) of nonnegative integer counts
+summing to \(k\), set \(\rho_s=\sum_i s_i\mu_i\),
+\(a=(k,0,\ldots,0)\), \(b=(0,1,\ldots,1)\) and
+\(h=(\rho_a+\rho_b)/2\). For small fixed \(\epsilon,\theta\) the only
+minimizers of \(D(\rho_s-h,\rho_s-h)\) are \(a,b\), tied.
+Indeed, as \(\epsilon,\theta\to0\), the lower densities approach
+the planar sheets \(h_i(x')\,dx'\) at \(t=0\), and the upper density
+approaches their average. All Coulomb Gram entries converge by
+domination by \(|x'-y'|^{-1}\), locally integrable in the plane
+against the bounded planar densities (rescale each vertical variable).
+The sheets have finite Coulomb energy and are linearly independent
+in Coulomb norm, by strict positivity of that norm and disjoint
+planar supports. The limiting squared distance vanishes exactly when
+\(s_i+s_0/k=1\) for every \(1\le i\le k\). Integrality leaves only
+\(a,b\); every other vector has a positive gap since the list is finite.
+At finite parameters \(a,b\) stay equidistant by the midpoint identity.
+
+Set \(n_p=p\rho_a+(1-p)\rho_b\). At zero coupling every
+kinetic-minimizing symmetric law at \(n_p\) is a mixture of occupation
+words, with independent positions of laws \(\mu_i\) within each word.
+For clarity, writing \(f=\sqrt{n_p/k}\) and \(u=\sqrt P\), the deficit
+above \(T_W[n_p]\) is
+\[
+ \tfrac12\sum_{\ell=1}^k\int
+ \left|\nabla_\ell u-u\,(\nabla f/f)(x_\ell)\right|^2 .
+\]
+Use zero for the ratio where \(f=0\); the identity follows by
+integrating \(u\nabla_\ell u\) over the other variables, which gives
+\(f\nabla f\). Equality makes \(u/\prod_\ell f(x_\ell)\) locally
+constant on each connected product of positivity components.
+Conversely the independent word laws and their symmetric mixtures
+with the prescribed count means attain equality by disjoint supports.
+
+The mean pair sum of the independent word with counts \(s\) is
+\(\tfrac12[D(\rho_s,\rho_s)-\sum_i s_iD(\mu_i,\mu_i)]\).
+At fixed density the mean counts are fixed by the component masses.
+Minimizing the mean pair sum over kinetic minima is thus equivalent to
+minimizing the mean squared Coulomb distance to \(h\); the subtracted
+self terms and the linear term \(D(\rho_s,h)\) have fixed means.
+Only the law with weights \(p,1-p\) on \(a,b\) minimizes. Denote
+this unique symmetric law by \(P_0^p\).
+
+\emph{Selection at strictly positive coupling.}
+For each fixed \(p>0\), let \(P_\lambda\) be any exact minimum.
+Comparison to \(P_0^p\) and the kinetic lower bound give
+\[
+ T_W[n_p]\le T(P_\lambda)\le T_W[n_p]+\lambda U(P_0^p),
+ \qquad U(P_\lambda)\le U(P_0^p).
+\]
+The square roots have bounded \(H^1\) norms on a common compact support.
+Rellich compactness, lower semicontinuity of kinetic energy, and Fatou
+for the nonnegative Coulomb cost show that every sequence
+\(\lambda\downarrow0\) has a subsequence converging in squared-law
+\(L^1\) to a kinetic minimizer with \(U\le U(P_0^p)\).
+Uniqueness identifies the limit. Thus all choices of minimizer converge
+in total variation to \(P_0^p\) at fixed \(p\). In particular their
+all-in-\(B\) probability approaches \(p(\int_B\mu_0)^k\).
+Choose \(0<\lambda_p<p\) small enough that every minimizer gives at
+least half this value. On \(AB\), \(n_p=pkd\) is constant. The stated
+local cost is \(|AB|(kd)^{5/3}p^{5/3}\).
+\end{proof}
+
+\paragraph{Consequence for a dyadic sum [Proved here].}
+On the all-in-\(B\) event, all \(k\) tags have second neighbour
+distance at most \(2R\). Their expected contribution from this event
+alone is at least \(kq_p/(4R^2)\). Even the term for one ball thus
+cannot be paid by its fixed dilation's \(J\) in a Whitney or dyadic
+sum (one may choose a dyadic cube inside the plateau in place of \(B\)).
+The same applies to local tagged counts at any radius \(>2R\) with its
+fixed enlargement still in the plateau. The global density has other
+components with positive energy independent of \(p\), and no conclusion
+against the global moment, the global \(A_P(r)\) comparison, or the
+exchange bound follows. Under dilation of all lengths by \(\ell\),
+the effective coupling at prescribed \(\lambda_*>0\) is
+\(\ell\lambda_*\); taking \(\ell=\lambda_p/\lambda_*\) gives the same
+divergent local ratio even at fixed \(\lambda_*\), with
+\(\lambda_*R_{\rm dilated}\to0\). In this regime the global bound is
+\(\Delta_\lambda\le C(I+\lambda P_4)\) by Theorem~\ref{th:t3f-repair}.
+It estimates a difference of energies without controlling the indicated
+local count.
+
+Keeping an extra boundary allowance changes the proposed payment.
+On a plateau of density \(m>0\), a fixed nonconstant squared partition
+rescaled to radius \(r\) has \(L=c_\chi m r\) when its transition lies
+in the plateau. For a dyadic generation covering a fixed interior cube
+\(E\), there are order \(|E|/r^3\) such transitions, so their total
+cost is of order \(m|E|/r^2\) per generation. This diverges on
+refinement at fixed smooth density and fixed positive coupling, even
+before inserting the inverse-distance weight. The theorem concerns
+the restriction of \(J[n]\) itself. A payment using
+\(r^{-2}\int_{AB}n\), a selected sparse cover, or a nonlocal transfer
+of density cost would need a different summation argument.

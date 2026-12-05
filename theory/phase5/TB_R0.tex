@@ -1,0 +1,85 @@
+\section{A trapped trial supported on one choice of singlet partners}
+\label{sec:tb-r0}
+Fix $N,\lambda$ and put $J[n]=\int n^{5/3}+T_W[n]$. For a
+confining trap $v=w+h$, take $w\ge0$ locally bounded with
+$w(x)\to\infty$ and $h\in L^\infty+L^{3/2}$. Write $e_B(v)$ and
+$e_F(v)$ for the bosonic and spin-$\tfrac12$ fermionic ground energies.
+For $t\ge0$ define the energy increment
+\[
+ b_t(v)=\inf_m\{B^\lambda[m]+\textstyle\int vm+tJ[m]\}-e_B(v),
+\]
+over admissible mass-$N$ densities. Let $\Phi$ be a normalized real
+symmetric bosonic ground state and put $P=\Phi^2$. Such a minimizer
+exists by confinement: the form bound of Theorem~\ref{th:form}
+bounds kinetic energy and $\langle\sum_i w(x_i)\rangle$ on a
+minimizing sequence, giving local compactness and tightness.
+
+Pair labels $(1,2),(3,4),\ldots$, leaving the last label single for odd
+$N$. Let $H\subset S_N$ preserve this unordered collection of pairs
+and its singleton, if present. A matching cutoff is a nonnegative
+bounded Lipschitz $a(X)$ invariant under $H$ with
+$a(X)a(\pi^{-1}X)=0$ almost everywhere for every $\pi\notin H$.
+Define $Q(P)$ as the infimum, over such cutoffs with positive
+denominator, of
+\[
+     \frac{\int P|\nabla a|^2}{2\int Pa^2}.
+\]
+
+\begin{lemma}[Singlet matching trial and trap criterion
+\textnormal{[Proved here]}]\label{lem:tb-r0-matching}
+For each such $\Phi$, $0\le e_F(v)-e_B(v)\le Q(P)$.
+If for some universal $C$ every trap above admits a bosonic ground
+state with $Q(P)\le b_C(v)$, then the phase-5 density bound holds.
+\end{lemma}
+\begin{proof}
+Let $s$ be the tensor product of normalized two-spin singlets on the
+chosen pairs and a fixed unit spin on the singleton. Every $h\in H$
+acts on $s$ by $\operatorname{sgn}(h)$: a within-pair flip changes its
+sign and a whole-pair exchange is even and fixes the tensor. For
+$u=a\Phi s$ antisymmetrize by summing
+$\operatorname{sgn}(\pi)U_\pi u$ over representatives of $S_N/H$,
+where $U_\pi$ permutes space and spin together. The signed term is
+independent of the representative. Different terms have disjoint
+nonzero sets, hence their norm and potential cross terms vanish.
+Their gradient cross terms vanish as well, since a Sobolev function
+has zero gradient almost everywhere on its zero set
+\textnormal{[Imported, Sobolev locality]}. The sum has exactly the
+Rayleigh quotient of $u$. Test the scalar ground equation with
+$a^2\Phi$ (or its permutation average in the symmetric sector).
+The product rule gives
+\[
+ \langle u,(H_v-e_B(v))u\rangle_{\rm form}
+       =\tfrac12\int P|\nabla a|^2 .
+\]
+Dividing by $\int Pa^2$ proves the upper bound. For the lower bound
+use the square root of the spin-summed diagonal of a fermionic state
+as a bosonic amplitude, as in Theorem~\ref{th:extensive-weak}.
+
+Now fix an admissible $n$ and $h\in L^\infty+L^{3/2}$. Choose radii
+$R_j\uparrow\infty$ with $\int_{|x|>R_j}n\le 2^{-j}$, and set
+$w=\sum_{j\ge1}{\bf1}_{\{|x|>R_j\}}$. Then $w$ confines and
+$\int wn\le1$. For any $\epsilon>0$ the hypothesis at
+$v=h+\epsilon w$ gives
+\[
+ e_F(h)\le e_F(v)\le e_B(v)+b_C(v)
+ \le B^\lambda[n]+\int hn+\epsilon+CJ[n].
+\]
+Let $\epsilon\downarrow0$ and take the supremum over $h$ by
+Theorem~\ref{th:dual} at the fixed coupling. The variational ordering
+gives the lower density bound.
+\end{proof}
+
+\paragraph{Scale check on a Neumann cube \textnormal{[Proved here]}.}
+At $\lambda=0$ in a cube of side $L$, $P=L^{-3N}$, $e_B=0$, and
+$b_t=tN^{5/3}/L^2$ by Jensen's inequality and the uniform trial.
+Subdivide each axis into $m=\lceil\lceil N/2\rceil^{1/3}\rceil$
+equal intervals. Assign a distinct subcube to each pair and to the
+singleton if present. Take the product of the first Dirichlet sine
+functions of the assigned subcubes, one factor for each particle and
+each extended by zero. Sum the distinct products obtained by
+permuting whole pairs. These products are mutually disjoint, and
+each nonzero configuration identifies its pairs by shared subcube.
+The sum is a matching cutoff. Its quotient is
+$3\pi^2Nm^2/(2L^2)$, of order $N^{5/3}/L^2$.
+The estimate $Q(P)\le b_C(v)$ for all confining Coulomb traps
+remains \textnormal{[Conjecture]}.

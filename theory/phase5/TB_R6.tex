@@ -1,0 +1,201 @@
+\section{What a field mark controls and a one-inequality reduction}
+\label{sec:tb-r6}
+Write $I[f]=\int f^{5/3}$ and $J=I+T_W$. Throughout, Coulomb energy
+is counted over unordered pairs.
+
+\paragraph{Cross-examination of the triple update \textnormal{[Proved here]}.}
+In Lemma~\ref{lem:p5-ta-triple-screen}, replacing one block by the
+product of its marginals conditional on the current exterior keeps
+the entire exterior law and each joint law of one moved tag with
+that exterior. Later disjoint updates therefore preserve the already
+updated triple's joint marginal. Its long-pair upper bound uses its
+diameter \emph{before} the update and $w_>(s)\le w_>(0)$ afterward.
+The redraw can spread out; no output diameter bound is needed.
+Coarse field marks replace this exact cancellation by $O(\lambda)$
+potential error per selected triple, after the constant term cancels
+at fixed count. In that construction it is the marked polynomial
+that is controlled uniformly, not the one-body law conditional on
+the mark.
+
+There is a weaker sufficient payment than the proposed spatial
+conditional Fisher sum. For normalized $\mu,\nu$,
+\[
+ \iint\frac{\mu(x)\nu(y)}{|x-y|^2}\,dx\,dy
+ \le C I[\mu]^{3/5}I[\nu]^{2/5}\le C(I[\mu]+I[\nu]).
+\tag{1}
+\]
+Indeed, dyadic shells inside radius $r$ give potential at most
+$Cr\,\mathcal M\nu(x)$ and outside at most $r^{-2}$. Optimize $r$,
+then apply H\"older and the maximal inequality of
+\eqref{eq:extensive-maximal}. For each conditional product in TA's
+update, (1) controls its within-triple inverse squares, and
+$\lambda/t\le(t^{-2}+\lambda^2)/2$ controls its within-triple
+Coulomb energy times $\lambda$. Thus $A$ in TA's estimate can be
+replaced by $\sum_{G,i}\mathbb E I[\mu_{i,\mathrm{word},Y}]$.
+The exterior Fisher duplication $H$ remains for exact conditioning.
+For TA's coarse field product the same replacement uses only word
+marginals and $H=0$. For example if in each separated pocket $B_j$
+every nonzero field word's redraw marginal satisfies
+$\mu_{i,s}\le D\,m_j/M_j$, where $m_j=n{\bf1}_{B_j}$ and
+$M_j=\int m_j\ge c>0$, then the mean sum there is at most
+$D^{2/3} c^{-2/3} I[m_j]$: use $\mu_{i,s}^{5/3}\le
+(D m_j/M_j)^{2/3}\mu_{i,s}$ and the sum of selected weighted
+marginals is at most $m_j$. This example needs the stated mass and
+likelihood bounds. Other tags and unselected triples still require
+their own moment estimate.
+
+\paragraph{A hostile test of the conditioning step \textnormal{[Proved here]}.}
+Take a smooth even squared probability bump $f$ in $B(0,b)$, with
+$2b<a/128$, and define $f_\pm=f(1\pm\frac12\sin(Lx_1))$.
+With probability $1/2$ each, draw the three tags independently from
+$f_+$ or $f_-$. Use the same bit to place a fixed number of exterior
+charges in smooth tiny pockets near $+5ae_1$ or $-5ae_1$. Label the
+blocks and symmetrize. The first linear coefficient of the centered
+field has opposite signs and separation proportional to the number
+of charges times $b/a^2$. Choose that finite number large and the
+pockets narrow enough that the two ranges have disjoint possible
+first-coefficient grid labels in TA's field mark. The selection
+of this fixed pocket and the coefficient mark have costs independent
+of $L$. If a weak anchor is required, one may further select three
+tags in a fixed central plateau by smooth interior cutoffs with
+positive probability bounded below, choosing $f$ high there.
+The full marginal $n$ is independent of $L$, but the word records
+the bit, and its tag Fisher energy grows as $L^2$ (integrate squared
+gradients on a smaller plateau). The within-word $I[f_\pm]$ and
+the true inverse-square cost stay bounded by (1). This is a
+finite-energy input test, not an exact-minimum counterexample.
+It isolates an excessive upper bound even when the field identifies
+the exterior alternative perfectly.
+
+\begin{theorem}[One selection inequality suffices \textnormal{[Proved here]}]
+\label{th:tb-r6-reduction}
+Fix a universal $C>0$. Use every confining trap $v=w+h$ of
+Lemma~\ref{lem:tb-r0-matching}, at every $N,\lambda$. Choose a
+nonnegative symmetric optimizer $u$ of $G_C(v)=e_B(v)+b_C(v)$,
+and let $m=n_u$. For a normalized good multiplier $b$ put
+$\rho_b=n_{bu}$ (summed labeled density) and
+\[
+ {\cal D}_m(\rho)=\tfrac53\int m^{2/3}\rho
+  +\tfrac12\int (\rho/m)|\nabla\sqrt m|^2
+  +\tfrac12\int\sqrt m\,\nabla\sqrt m\cdot\nabla(\rho/m).
+\]
+Ratios and weighted integrands use the convention of
+Lemma~\ref{lem:tb-r5-signed}. A good multiplier is a nonnegative
+bounded Lipschitz product word as in that lemma, optionally
+multiplied by a bounded nonnegative Lipschitz mark, normalized so
+$\int u^2 b^2=1$. The extra mark must be invariant under permutations
+within each repeated label; bounded smooth exterior-field marks
+with this symmetry are allowed. All cutoffs may depend on the trap.
+It suffices that for some such optimizer in each trap
+\[
+ \boxed{\quad
+ \inf_{b\ {\rm good}}
+ \left\{\tfrac12\int u^2|\nabla b|^2-C{\cal D}_m(\rho_b)\right\}
+ \le -\tfrac23 C I[m] .\quad}
+ \tag{E}
+\]
+Then $0\le F^\lambda[n]-B^\lambda[n]\le C J[n]$ for every
+admissible density. Inequality (E) in full generality is
+\textnormal{[Conjecture]}.
+\end{theorem}
+\begin{proof}
+The penalized minimum exists by the direct method: the relative
+form bound on $h$ and confinement give bounded kinetic energy and
+tightness of a minimizing sequence. Strong $L^2$ amplitude
+convergence along a subsequence gives $L^1$ convergence of the
+densities. The nonnegative terms and density penalties are lower
+semicontinuous; the $L^{3/2}$ part of $h$ is approximated by
+bounded functions with arbitrarily small form error.
+The signed identity of Lemma~\ref{lem:tb-r5-signed} applies to
+the marked $b$ without change: use the two-sided tilt by
+$\operatorname{Sym} b^2-1$. The stated symmetry preserves the
+singlet extension on a double label. Since
+$J[m]+L_m(\rho/m)={\cal D}_m(\rho)-2I[m]/3$, the expression in
+(E) plus $2CI[m]/3$ equals the physical word's excess over $G_C$.
+An infimum suffices by Rayleigh's principle. Now
+$e_F(v)\le G_C(v)$ in every such trap; the slow-confinement limit
+and fixed-$N$ dual supremum in Lemma~\ref{lem:tb-r0-matching}
+give the density bound. Variational ordering gives its lower side.
+This proof selects without redrawing. Its full gradient includes
+the field-mark cost but contains no derivative of an exterior
+conditional probability. The signed one-body response remains.
+\end{proof}
+
+\paragraph{Refining a selected word by field marks \textnormal{[Proved here]}.}
+Let $b$ be a normalized good word and $\sum_s t_s^2=1$ a finite
+Lipschitz field partition respecting its label symmetries. Put
+$p_s=\int u^2 b^2t_s^2$ and write $e_{b,s}$ for the physical energy
+of $bt_su/\sqrt{p_s}$ when $p_s>0$. Then
+\[
+ \sum_{p_s>0}p_s(e_{b,s}-G_C)
+ =e_b-G_C+\tfrac12\int u^2b^2\sum_s|\nabla t_s|^2 .
+\]
+Indeed the mean refined density is $\rho_b$, so its signed response
+is unchanged, and expanding $\sum_s|\nabla(bt_s)|^2$ gives the
+formula since $\sum_s t_s\nabla t_s=0$. Zero-norm summands have
+zero physical form by Sobolev locality. Hence a word with a saving
+at least its own expected field-mark cost admits a refined good
+word below or at $G_C$. TA's unconditional cost estimate averages
+against $u^2$; this criterion weights it by $u^2 b^2$.
+
+\begin{theorem}[Strict selection persists at positive Coulomb coupling
+\textnormal{[Proved here]}]\label{th:tb-r6-positive}
+Fix $N\ge3$, $C>C_0$ from Theorem~\ref{th:tb-r5-product}, and a
+smooth, bounded-below confining one-body Schr\"odinger operator
+$K=-\Delta/2+V_0$ with normalized bounded positive ground orbital
+$g$, energy shifted to zero, and spectral gap $\gamma>0$.
+For $m_0=Ng^2$ take the smooth confining trap
+$v=(1+C)V_0-(5/3)C m_0^{2/3}$.
+There are a \emph{single fixed} disjoint word and $\lambda_*>0$
+such that at every $0<\lambda<\lambda_*$ this word of every actual
+penalized optimizer satisfies (E) strictly. The underlying packet
+cover has bounded overlap and packet masses at most $1/2$ at every
+such optimizer. The
+threshold may depend on the trap, $N$ and the word.
+\end{theorem}
+\begin{proof}
+Let $u_0=g^{\otimes N}$, $U_0=\langle W\rangle_{u_0}<\infty$,
+$q_0[u]=\langle u,\sum_i K_i u\rangle$, and $m=n_u$.
+Subtracting the zero-coupling product value from the penalized
+objective gives exactly
+\[
+ q_0[u]+C\{T_W[m]+\int V_0m\}
+ + C\int\{m^{5/3}-m_0^{5/3}-(5/3)m_0^{2/3}(m-m_0)\}
+ +\lambda\langle W\rangle_u .
+\]
+All terms are nonnegative. Testing at $u_0$ proves it attains
+$G_C^0$ and at every optimizer $u_\lambda$ gives
+$q_0[u_\lambda]\le\lambda U_0$, $\langle W\rangle_{u_\lambda}\le U_0$,
+and $0\le G_C^\lambda-G_C^0\le\lambda U_0$. Nonnegativity of the
+amplitudes and the sum-operator gap imply
+$\|u_\lambda-u_0\|_2^2\le2\lambda U_0/\gamma$;
+$q_0[u_\lambda-u_0]=q_0[u_\lambda]$. In particular convergence
+is in $H^1$ uniformly over the choice of optimizer.
+The packet masses for the zero-coupling cover are at most $1/4$.
+Since $\|n_{u_\lambda}-m_0\|_1\le2N\|u_\lambda-u_0\|_2$,
+the same cutoffs have mass at most $1/2$ for small $\lambda$.
+
+Choose a word $c$ from the packet theorem whose unpenalized
+energy at zero coupling is at most $G_C^0-\delta$, where
+$\delta=(C-C_0)I[m_0]+CT_W[m_0]>0$. Its finite product of
+compactly supported smooth cutoffs is bounded Lipschitz, with
+$w_0=\|cu_0\|^2>0$. The unnormalized sign test satisfies
+\[
+ \langle c u_\lambda,(H_v^\lambda-G_C^\lambda)c u_\lambda\rangle
+ \le -w_0\delta+O_c(\sqrt{\lambda U_0}+\lambda U_0).
+\]
+Indeed on the compact product the external potential is bounded;
+the kinetic form and norm converge at the stated rate by the
+preceding $H^1$ estimate. The positive Coulomb term is at most
+$\lambda\|c\|_\infty^2 U_0$. The word norm tends to $w_0$ in
+squared norm. For sufficiently small positive coupling the word
+therefore has positive weight and strictly negative excess. The
+signed identity proves (E) at $u_\lambda$ itself. This is a
+trapped interacting class, including oscillators and smooth
+anharmonic confinements; it gives no lower bound on $\lambda_*$
+uniform in a possibly exponentially small $w_0$.
+For any prescribed positive $\lambda$, the dilated traps
+$v_s(x)=s^{-2}v(x/s)$ give the same class whenever $s\lambda<\lambda_*$:
+unitary dilation scales the kinetic and both density penalties by
+$s^{-2}$ and the bare Coulomb form by $s^{-1}$.
+\end{proof}

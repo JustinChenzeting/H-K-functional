@@ -1,0 +1,190 @@
+\section{A whole-space exchange bound by reversible diffusion}
+\label{sec:inhom-whole}
+This section leaves the torus for the bare Coulomb interaction on $\mathbb R^3$.
+For the bare Coulomb interaction on $\mathbb R^3$, bounded
+curvature of $\log n$ gives an explicit gap bound at every coupling.
+If that curvature is bounded by $A/R_n^2$ at the density radius $R_n$
+defined below, the bound is $C_A\int n^{5/3}$. This includes smooth
+Gaussian and exponential-tail profiles with arbitrary mass and dilation.
+\textnormal{[Conjecture]} The extensive bound for general densities,
+including arbitrary nuclear cusps, remains open here.
+
+\begin{theorem}[Whole-space Coulomb bound \proved]\label{th:inhom-whole}
+Let $N\ge2$, $\int_{\mathbb R^3} n=N$, and assume that $n$ is smooth,
+strictly positive, has finite second moment, and $\sqrt n\in H^1$.
+Set $I=\int n^{5/3}$, $R_n=(N^{5/3}/I)^{1/2}$, and
+\[
+ K=\sup_x\|\nabla^2\log n(x)\|_{\rm op}<\infty,\qquad
+ H=\frac12\iint\frac{n(x)n(y)}{|x-y|}\,dx\,dy .
+\]
+For all $\lambda\ge0$, the spin-$\tfrac12$ fermionic ensemble and
+bosonic constrained searches with the bare Coulomb kernel satisfy
+\begin{equation}\label{eq:whole-bound}
+ 0\le F^\lambda[n]-B^\lambda[n]\le
+ C\left(NK+N^{1/3}(KH)^{2/3}\right).
+\end{equation}
+Here $C$ is universal. In particular, if $K R_n^2\le A$, then
+\[
+ F^\lambda[n]-B^\lambda[n]\le C(A+A^{2/3}) I .
+\]
+For $\lambda>0$, every symmetric bosonic minimizer $P$ satisfies
+\begin{equation}\label{eq:whole-count}
+ \mathbb E_P\sum_{j\ne i}{\bf1}_{\{|x_i-x_j|\le r\}}
+ \le C\, (KH/N)r^3,\qquad 0<r\le K^{-1/2}.
+\end{equation}
+At $\lambda=0$ the same count bound holds for the product minimizer.
+\end{theorem}
+
+\begin{proof}
+Write $\rho=n/N$, $\mu=\rho^{\otimes N}$, $b=\nabla\log\rho$,
+$D(P)=\frac12\int|\nabla\sqrt P|^2$, $T_W=\frac12\int|\nabla\sqrt n|^2$,
+and $U(P)=\mathbb E_P\sum_{i<j}|x_i-x_j|^{-1}$.
+The Sobolev inequality gives $n\in L^1\cap L^3$, hence $I,H<\infty$.
+Also $K>0$, since the exponential of an affine function is not integrable
+on $\mathbb R^3$. A symmetric bosonic minimizer exists: the fixed
+marginals make a minimizing sequence tight in configuration space,
+the product trial bounds its kinetic energy, and local Rellich compactness
+then gives strong $L^2$ convergence of the square roots along a subsequence.
+The density constraint passes to the limit, and both energies are lower
+semicontinuous. The product has kinetic energy $T_W$ and interaction
+$U(\mu)=(1-1/N)H$.
+
+\emph{Transport the Fisher energy above its marginal minimum.}
+For a joint density $P$ with all marginals $\rho$, put $u=\sqrt{P/\mu}$.
+There is an exact identity
+\begin{equation}\label{eq:whole-relative}
+ D(P)-T_W=\tfrac12\int|\nabla u|^2\,d\mu .
+\end{equation}
+Indeed, expand the squared norm of
+$\sqrt\mu\,\nabla_i u=\nabla_i\sqrt P-\tfrac12 b(x_i)\sqrt P$.
+The marginal identity gives $\int b(x_i)\cdot\nabla_i P
+=\int b\cdot\nabla\rho=\int\rho|b|^2$.
+The integrals are justified by Cauchy--Schwarz since $\sqrt P\in H^1$
+and $\int\rho|b|^2<\infty$. Testing first with compactly supported
+functions gives the weak marginal derivative. Summing gives
+\eqref{eq:whole-relative}. Conversely, $u\in H^1(\mu)$ and the same
+marginals imply $\sqrt P\in H^1$ by the same product rule.
+
+Evolve all coordinates with independent noises by the same Langevin
+diffusion of generator $\Delta+b\cdot\nabla$. The drift is globally
+$K$-Lipschitz. This nonexplosive diffusion is reversible with invariant
+law $\rho$: its generator is $\rho^{-1}\nabla\cdot(\rho\nabla)$.
+We use standard facts on the
+\href{https://djalil.chafai.net/docs/M2/chafai-lehec-m2-lsie-lecture-notes.pdf}{reversible Langevin semigroup}
+\textnormal{[Imported]}. For its product backward semigroup $S_t$,
+the forward law $P_t$ has density $S_t(u^2)$ relative to $\mu$.
+It is symmetric when $P$ is, and all its one-body marginals are $\rho$.
+The estimate needed here is
+\begin{equation}\label{eq:whole-growth}
+ D(P_t)-D(P)\le(e^{2Kt}-1)(D(P)-T_W).
+\end{equation}
+For clarity, the stochastic flow for additive noise has derivative
+$J_t$ in its initial position satisfying $\dot J_t=Db(X_t)J_t$ in
+each coordinate block. Hence its full operator norm is at most $e^{Kt}$,
+independently of $N$. Differentiate $S_t(u^2)$ for smooth compactly
+supported $u$ and apply Cauchy--Schwarz inside the expectation to get
+$|\nabla\sqrt{S_t(u^2)}|^2\le e^{2Kt}S_t(|\nabla u|^2)$.
+Integration uses invariance of $\mu$. Compact cutoffs and local
+mollification approximate every $u\in H^1(\mu)$ in weighted $H^1$
+because $\mu$ is smooth and positive. The squares converge in $L^1(\mu)$,
+as do their semigroup images, so lower semicontinuity gives the
+integrated inequality in general. Apply \eqref{eq:whole-relative}
+at both endpoints to obtain \eqref{eq:whole-growth}.
+
+\emph{Control the relative drift of a pair.}
+Let $z=x-y$ and $w(z)=1/|z|$. On radial nonincreasing test functions
+$v(z)$, the generator for two coordinates obeys
+\[
+ 2\Delta_z v+(b(x)-b(y))\cdot\nabla_z v
+ \le 2\Delta_z v-Kz\cdot\nabla_z v ,
+\]
+since $(b(x)-b(y))\cdot z\ge-K|z|^2$. The right side is the
+generator of a contracting Ornstein--Uhlenbeck process. Its semigroup
+maps nonnegative radial decreasing functions to radial decreasing
+functions, by Gaussian convolution and dilation. In particular this
+holds for $w_\epsilon=e^{\epsilon\Delta}w$, a positive mixture of
+centered Gaussians by $w=4\pi\int_0^\infty K_s\,ds$ with
+$K_s(z)=(4\pi s)^{-3/2}\exp(-|z|^2/(4s))$.
+Starting from $w_\epsilon$, the Ornstein--Uhlenbeck solution is thus a
+bounded supersolution for the true pair process. It\^o's formula with
+exit-time localization gives comparison: apply it to the supersolution
+at remaining time $t-s$ along the pair up to time $t$, then let the exit
+radius tend to infinity using boundedness and nonexplosion.
+As $\epsilon\downarrow0$, $w_\epsilon\uparrow w$. The explicit Gaussian
+law of the comparison process (mean $e^{-Kt}z$ and covariance
+$2(1-e^{-2Kt})K^{-1}$ times the identity), and homogeneity of $w$, give
+\begin{equation}\label{eq:whole-ou}
+ \mathbb E_{x,y} w(X_t-Y_t)
+ \le e^{Kt}(e^{\tau\Delta}w)(z),\qquad \tau=(e^{2Kt}-1)/K .
+\end{equation}
+Here the two Brownian noises are independent, accounting for the
+coefficient $2$ of $\Delta_z$. For $t=r^2$, $\tau\ge2t$ and
+\[
+ w(z)-(e^{\tau\Delta}w)(z)=4\pi\int_0^\tau K_s(z)\,ds
+ \ge (c/r)\,{\bf1}_{\{|z|\le r\}} .
+\]
+The last bound integrates over $r^2\le s\le2r^2$. Denote by $M_r$ the
+number of unordered pairs at distance at most $r$. Applying
+\eqref{eq:whole-ou} to each pair gives
+\begin{equation}\label{eq:whole-saving}
+ U(P_t)-U(P)\le(e^{Kt}-1)U(P)-(c/r)e^{Kt}\mathbb E_P M_r .
+\end{equation}
+
+\emph{Use the product comparison before estimating the two errors.}
+For $\lambda>0$, choose a bosonic minimizer $P$. The product trial and
+\eqref{eq:whole-relative} give
+\[
+ 0\le (D(P)-T_W)/\lambda+U(P)\le U(\mu)\le H .
+\]
+Both summands are nonnegative. Minimality against the exact-marginal
+trial $P_t$, followed by \eqref{eq:whole-growth} and
+\eqref{eq:whole-saving}, now yields for $Kr^2\le1$
+\[
+ \frac{c}{r}\mathbb E_P M_r
+ \le (e^{2Kt}-1)(D(P)-T_W)/\lambda+(e^{Kt}-1)U(P)
+ \le C K r^2 H .
+\]
+At $\lambda=0$ use the product minimizer, which is stationary, and
+apply \eqref{eq:whole-saving} directly. The tagged count is
+$2\mathbb E_P M_r/N$ by symmetry. This proves \eqref{eq:whole-count}
+without a factor depending on the coupling.
+
+\emph{Lift the diagonal.}
+With $d_i=\min_{j\ne i}|x_i-x_j|$, write $S_1(P)=\sum_i\mathbb E_P d_i^{-2}$.
+For any $0<s\le K^{-1/2}$, integrate the tagged probability with weight
+$2r^{-3}$, using \eqref{eq:whole-count} below $s$ and probability at
+most one above $s$. Thus
+\[
+ S_1(P)\le C KHs+N/s^2.
+\]
+Take $s=\min\{K^{-1/2},(N/(KH))^{1/3}\}$. The polarized disjoint-packet
+lift in the proof of Theorem~\ref{th:extensive-weak} preserves the
+full diagonal $P$ at a kinetic cost of at most $D(P)+C S_1(P)$, where
+$S_1$ carries no distance cutoff. For $N=2$ use the underlying one-block
+construction in the proof of Theorem~\ref{th:diag-rep}, with packet radius
+$d_{i}/2$; it applies verbatim.
+This gives the upper bound \eqref{eq:whole-bound}. The spin-and-ensemble
+norm inequality gives $B^\lambda[n]\le F^\lambda[n]$.
+
+Split the Hartree potential at radius $R_n$. By H\"older's inequality
+the inner part is bounded by $C I^{3/5}R_n^{1/5}=C N/R_n$.
+The outer part is at most $N/R_n$. Hence $H\le C N^2/R_n$ and
+\[
+ F^\lambda[n]-B^\lambda[n]\le C\big[NK+I(K R_n^2)^{2/3}\big].
+\]
+If $K R_n^2\le A$, this is at most $C(A+A^{2/3})I$ since
+$I=N^{5/3}/R_n^2$.
+\end{proof}
+
+\paragraph{Dilation families \proved.}
+For $n(x)=N R^{-3}f((x-x_0)/R)$, fix a smooth positive unit-mass
+profile $f$ satisfying the hypotheses. Then
+\[
+ K R_n^2=\frac{\sup_y\|\nabla^2\log f(y)\|_{\rm op}}{\int f^{5/3}} .
+\]
+Consequently the pure $C_f\int n^{5/3}$ bound is uniform in $N,R,x_0$
+and $\lambda$. Examples are the normalized profiles $e^{-|x|^2}$ and
+$e^{-\sqrt{1+|x|^2}}$. For general shapes the explicit curvature and
+Hartree expression in \eqref{eq:whole-bound} can exceed the extensive
+scale. An exact Coulombic nuclear cusp lies outside the stated
+bounded-log-curvature hypothesis.

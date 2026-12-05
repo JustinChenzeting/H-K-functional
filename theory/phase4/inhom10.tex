@@ -1,0 +1,186 @@
+\section{Excluding close pairs by a swap of two marked coordinates}
+\label{sec:t3b-exclusion}
+This section proves a coupling-uniform exchange bound for every admissible density,
+with an $N^{4/3}$ loss against the conjectured Thomas--Fermi scale.
+
+\begin{theorem}[Hard separation at a density-dependent scale
+\textnormal{[Proved here]}]\label{th:t3b-exclusion}
+Let $n\ge0$ on $\mathbb R^3$, $\int n=N\ge2$ an integer,
+$\sqrt n\in H^1$, and $I=\int n^{5/3}<\infty$. Use the ensemble
+fermionic and bosonic searches with bare Coulomb interaction. For $L>0$ put
+\[
+ g_L(z)=\min(1,L/|z|),\qquad g_L(0)=1,\qquad
+ A_n(L)=\|g_L*n\|_\infty .
+\]
+If $A_n(L)\le1/32$, then for every $\lambda>0$ there exists a symmetric
+bosonic law $Q$ with density $n$ satisfying
+\begin{align*}
+ D(Q)+\lambda U(Q)&\le B^\lambda[n]+C N/L^2,\\
+ \min_{i\ne j}|x_i-x_j|&\ge 7L/8\quad Q\text{-almost surely}.
+\end{align*}
+Here $D(Q)=\tfrac12\int|\nabla\sqrt Q|^2$ and $U(Q)$ is its mean
+unordered Coulomb pair sum. In particular the sum of inverse squared
+nearest-neighbor distances is at most $C N/L^2$ almost surely.
+Moreover $0\le F^\lambda[n]-B^\lambda[n]\le C N/L^2$ for all
+$\lambda\ge0$. The constants are universal. The hard separation
+is a statement about a near-minimizer in the unmarked search.
+\end{theorem}
+
+\begin{proof}
+\emph{Mark finely enough to certify an energy-decreasing swap.}
+Put $a=L/16$. Use a smooth square partition of unity
+$\sum_b\eta_b^2=1$ on a cubic grid with
+$\operatorname{supp}\eta_b\subset\overline B(b,a)$ and
+$\sum_b|\nabla\eta_b|^2\le C/a^2$.
+For example take bumps equal to one on radius $a/2$ at grid spacing
+$a/2$, supported in radius $a$, and normalize by their pointwise
+Euclidean norm. Prescribe marked one-body densities $n_b=n\eta_b^2$.
+They have masses at most $1/32$ because $g_L=1$ on $B(0,a)$.
+The marked search has the same kinetic and Coulomb energies as in
+Section~\ref{sec:inhom-marked}, with gradients only in positions.
+Independent marking conditional on the positions adds
+$\tfrac12\int n\sum_b|\nabla\eta_b|^2\le CN/L^2$ and leaves $U$
+unchanged, by the square partition identity of
+Theorem~\ref{th:t3-localization}.
+
+A marked minimizer $P$ exists. The independently marked bosonic product
+has finite energy. The one-body marginal gives uniform joint tightness
+both in positions and outside finitely many marks, by the union bound
+over $N$ coordinates. Local Rellich compactness on individual mark
+strings, a countable diagonal subsequence and this tightness give
+strong $L^2$ convergence of square roots along a minimizing subsequence.
+The marked marginals and symmetry pass to the limit, and lower
+semicontinuity gives minimality.
+
+\emph{Find a donor without inspecting the positions in either row.}
+Draw independent rows $X,Y$ from $P$, with mark centers $b_i,b'_j$,
+respectively, and choose $j$ uniformly in the donor row $Y$.
+A bad string in $X$ contains $i\ne l$ with $|b_i-b_l|\le L$;
+choose the first such ordered pair in a fixed index ordering. On
+this string compute the following quantity entirely from the marks:
+\[
+ S=\sum_{p\ne i}g_L(b_p-b'_j)
+     +\sum_{q\ne j}g_L(b_i-b'_q).
+\]
+For any $|y-b'|\le a$ one has
+$g_L(u-b')\le(1+a/L)g_L(u-y)$ since
+$L\vee |u-y|\le(1+a/L)(L\vee |u-b'|)$.
+The law of the uniform donor point is $n/N$, and the expected spatial
+measure of the remaining donor points is $(1-1/N)n$. Conditional on
+the entire first row this proves
+\[
+  \mathbb E[S\mid X]\le 2(1+a/L)A_n(L)\le17/256
+\]
+on bad strings. In particular $S\le1/4$ with conditional probability
+at least $1/2$.
+
+On a bad string with $S\le1/4$, swap the complete marked coordinates
+$i$ and $j$ across the two rows. On every other outcome keep both rows.
+Each proposed new pair incident to a swapped coordinate has center
+distance $d\ge4L$, since each nonnegative term in $S$ is at most $1/4$.
+Its actual Coulomb energy is at most $(d-2a)^{-1}\le2/d$.
+Thus the total inserted energy is at most $2S/L\le1/(2L)$.
+The removed pair $i,l$ alone costs at least $(L+2a)^{-1}=8/(9L)$.
+The total energy of the two rows decreases by at least $7/(18L)$
+on every executed swap.
+
+The symmetrized average of the two output row laws has the same
+marked one-body marginal as $P$: the two-row empirical measure is
+preserved on every outcome. For fixed $j$ and fixed input label strings,
+the decision and the index $i$ are fixed. The rearrangement is a
+permutation of coordinates on that branch. Taking the two disjoint
+row marginals costs in sum at most the joint Fisher energy, by the
+Hilbert-norm gradient inequality for each block. Convexity under mixing
+the branches finishes the comparison with the input kinetic energy
+$2D(P)$. Thus a positive probability of bad strings contradicts
+minimality for $\lambda>0$. All occupied centers in a row are more
+than $L$ apart almost surely. Erasing the marks contracts kinetic
+energy and gives the stated $Q$, since actual distances exceed $L-2a$.
+
+\emph{Fermionic ensemble.}
+Condition on the set of occupied marks. Each occurs once and their
+support balls are pairwise separated by at least
+$L-2a$. Sum out the discrete marks in this sector. The resulting symmetric
+spatial square root has kinetic energy bounded by the conditional marked
+kinetic energy. Multiply it by the sign of the permutation ordering the
+particles by their support balls and use fully polarized spin. Different
+ordering sectors have separated supports, so the sign introduces no
+Sobolev derivative, as in Theorem~\ref{th:t3-fragments}. The weighted sectors recover $n$ and $U(P)$,
+so the marked minimum bounds $F^\lambda[n]$ from above. The
+spin-and-ensemble norm gives $F^\lambda\ge B^\lambda$. Finally,
+$F^0\le F^\lambda$ and the finite-Coulomb bosonic product gives
+$B^\lambda\to B^0=T_W[n]$ as $\lambda\downarrow0$.
+\end{proof}
+
+\paragraph{Retaining the overlapping unit-mass partition
+\textnormal{[Proved here]}.}
+Start instead from the marked search with the unit-mass-capped
+components of Theorem~\ref{th:t3-localization}. Attach $b$ as a
+second mark. Its assignment adds at most $CN/L^2$ to this marked
+minimum, independently of the first marks. Apply the same swap to the
+entire doubly marked coordinate, testing only the grid centers.
+Erasing just the grid mark gives the original prescribed marked
+marginal and the same hard separation. Relative to $B^\lambda[n]$ the
+two assignments together cost at most $C(I+N/L^2)$.
+
+\paragraph{Size and scope \textnormal{[Proved here]}.}
+Write $V=\||\cdot|^{-1}*n\|_\infty$. The choice $L=1/(32V)$ always
+works. Indeed $A_n(L)\le LV$, and splitting the potential at radius
+$R$ gives $V\le C I^{3/5}R^{1/5}+N/R$ by H\"older. Taking
+$R=N^{5/6}I^{-1/2}$ yields, for every admissible density,
+\[
+  F^\lambda[n]-B^\lambda[n]\le CN V^2\le C N^{4/3} I .
+\]
+The sharper truncated criterion allows a spike of total mass $\delta$ to
+increase $A_n(L)$ by at most $\delta$, independently of its width.
+Whenever $A_n(c\sqrt{N/(I+T_W[n])})\le1/32$ for fixed $c>0$, the
+theorem gives the requested $C_c(I+T_W[n])$ bound. For a single
+cloud $n=NR^{-3}f(\cdot/R)$ with fixed smooth unit-mass profile in
+the unit ball, $A_n(L)\ge N\min(1,L/R)$ by evaluation at the center.
+Thus this sufficient criterion charges at least order $N^3/R^2$
+for that cloud, whereas $I$ has order $N^{5/3}/R^2$.
+
+\paragraph{An everywhere-overlapping family \textnormal{[Proved here]}.}
+Let $f$ be any positive radial probability density with
+$\sqrt f\in H^1$, and set $c_k=a k^2 e_1$, $1\le k\le N$, $a>0$.
+For $n=\sum_{k=1}^N a^{-3} f((\cdot-c_k)/a)$, the theorem gives
+both near-minimizer contact and exchange cost at most $C_f\int n^{5/3}$
+uniformly in $N,a,\lambda$ (for contact, $\lambda>0$).
+In fact the rescaled single-profile potential is bounded, and its radial
+Newton formula gives the further bound $1/|x|$. For a nearest center
+$c_m$ to $x$, $|x-c_k|\ge|c_k-c_m|/2\ge a|k-m|^2/2$ if $k\ne m$.
+The summable series gives $V\le C_f/a$, whereas
+$\int n^{5/3}\ge N a^{-2}\int f^{5/3}$ by positivity.
+The square root of the mixture is in $H^1$ by Fisher convexity.
+
+\paragraph{What the one-cell refresh controls \textnormal{[Proved here]}.}
+For a positive-coupling marked minimizer, let a mark $k$ of mass
+$m_k>0$ have normalized density $q_k$ supported in $B(c,h)$ with
+$\sqrt{q_k}\in H^1$. Pick a uniform coordinate; if it carries $k$,
+refresh its position independently from $q_k$, retaining its mark.
+This reversible one-coordinate kernel preserves the marked marginal.
+Discarding the input coordinate contracts the other coordinates'
+kinetic energy, and its discarded kinetic energy averaged on the active
+branch is at least $T_W[q_k]$ conditional on this branch, by marginal
+contraction. This pays for the independent replacement. Minimality,
+after multiplication by $N$, therefore gives
+\[
+ \mathbb E\sum_{i:k_i=k}\sum_{j\ne i}
+ \big[|x_i-x_j|^{-1}-(w*q_k)(x_j)\big]\le0,\qquad w(z)=|z|^{-1}.
+\]
+For $|x_j-c|>2h$ the absolute value of a summand is at most
+$8h/|x_j-c|^2$ by the mean value theorem. This leaves an exterior
+field term weighted by the actual companion population.
+
+An uncentered incident-energy bound using only the nearby density
+fails already for bounded, smooth clouds. Take
+$n(x)=f(x/N^{1/3})$ for a smooth unit-mass profile supported in the
+unit ball and constant positive near zero, with $\sqrt f\in H^1$.
+A mark near zero of fixed positive mass can be made by a fixed compactly
+supported smooth marking amplitude. Its expected bare incident energy
+in any admissible law is at least $m_k(N-1)/(2N^{1/3})$ by the
+support diameter, while the potential of $n$ restricted to any
+fixed-radius neighborhood is bounded uniformly in $N$. The subtraction
+in the refresh comparison thus matters even for a minimizer.
+\textnormal{[Conjecture]} A uniform bound by $C(I+T_W[n])$ for
+arbitrary densities at every coupling remains open here.

@@ -1,0 +1,52 @@
+\subsection*{A certificate for nonsolvability by radicals}
+\newcommand{\certprimeA}{19}\newcommand{\certprimeB}{271}
+\imported{Milne, \emph{Fields and Galois Theory}, v5.10, Thms.~4.28 and 5.34}{For a monic integer polynomial with squarefree reduction modulo a prime, the rational Galois group acting on its roots contains a permutation whose cycle lengths are the degrees of the irreducible factors of that reduction. Over any field of characteristic zero, all roots of a polynomial lie in a radical extension if and only if its splitting-field Galois group is solvable.\ \cite{Milne2022Fields}}
+
+\begin{theorem}[Galois group and radical obstruction \proved]\label{th:galois}
+The sextic $P$ is irreducible over $\Q(U,t,d)$ and has Galois group $S_6$ in its natural action on the roots. At $(U,t,d)=(1,1,1/3)$ the same holds over $\Q$. In either field no root belongs to a radical extension. In particular the physical value at the stated point is not expressible by radicals over $\Q$.
+\end{theorem}
+\begin{proof}
+Set $y=3Y$. The specialized monic integer polynomial $f(y)=3^6 P(y/3;1,1,1/3)$ is
+\[
+ y^6-6y^5-17y^4-36y^3+447y^2+2250y-7951 .
+\]
+Its discriminant is $2^{43}\cdot17\cdot127^3$. The following three reductions, also certified independently in the experiment ledger, suffice without using that discriminant value:
+\begin{align*}
+ 5:\quad &y^6-y^5-2y^4-y^3+2y^2-1,\\
+ \certprimeA:\quad &(y+1)(y^5-7y^4+9y^3-7y^2-2y-9),\\
+ \certprimeB:\quad &(y+17)(y+33)(y-38)(y-32)(y^2+14y+89).
+\end{align*}
+For each nonlinear factor $g$ let $r_0=y$, $r_{j+1}=r_j^p\bmod g$. In each row below $r_m=y$ for $m=\deg g$. The intermediate remainders that need a gcd check are
+\[
+\begin{array}{c|c|l}
+p&j&r_j\\\hline
+5&2&y^5+y^4+y^3-y^2-2y-1\\
+5&3&-2y^5-2y^4+y^2-2y+1\\
+19&1&3y^4+8y^3+9y^2+2y-8\\
+271&1&-y-14
+\end{array}
+\]
+In each row $\gcd(r_j-y,g)=1$. These equalities and the final remainders can be checked by the following exact algorithm in $\mathbb F_p[y]$.
+\begin{verbatim}
+r = y
+for j from 1 to m:
+    h = 1; b = r; k = p
+    while k > 0:
+        if k is odd: h = remainder(h*b,g)
+        b = remainder(b*b,g); k = floor(k/2)
+    r = h
+    if j equals m/ell for a prime ell dividing m:
+        u = g; v = r-y
+        while v != 0: (u,v) = (v,remainder(u,v))
+        assert degree(u) == 0
+assert r == y
+\end{verbatim}
+Indeed $y^{p^m}-y$ has simple roots precisely the elements of $\mathbb F_{p^m}$, and an element of degree $k$ is fixed by the $m$th Frobenius iterate exactly when $k\mid m$ (its Frobenius orbit has size $k$). The gcd checks exclude all proper divisors of $m$. The linear factors are distinct, and multiplying gives the displayed reductions.
+
+Reduction at $5$ proves rational irreducibility by the monic form of Gauss's lemma. The specialized group is transitive. Dedekind at $\certprimeA$ and $\certprimeB$ gives a five-cycle and a transposition. The stabilizer of the fixed point of the five-cycle is transitive on its five companions. By transitivity the same is true of every point stabilizer. Thus the group is two-transitive and conjugates its transposition to every transposition, which generate $S_6$.
+
+Let $L$ be the specialized splitting field for $Y$, and put $(U,t,d)=(1+s_1,1+s_2,1/3+s_3)$ in $L[[s_1,s_2,s_3]]$. Each distinct specialized root $\alpha$ has a unique lifted root with constant term $\alpha$. Indeed if all terms through degree $k-1$ have been found, the degree-$k$ residual is canceled by adding its negative divided by the nonzero derivative $P_Y(\alpha;1,1,1/3)$. Higher orders leave earlier degrees fixed. Completeness by degree gives the solution and the recursion gives uniqueness. In the fraction field of these series, the six lifts split $P$ over $K=\Q(s_1,s_2,s_3)\simeq\Q(U,t,d)$. Each automorphism of $L/\Q$ acts coefficientwise, fixes $K$, and permutes the lifts exactly as their constant terms. Restriction to the splitting field over $K$ is faithful since the constant terms generate $L$ over $\Q$. The generic permutation group thus contains $S_6$ and equals it. Transitivity gives irreducibility.
+
+For clarity $S_6$ is nonsolvable: it contains the nonabelian simple group $A_5$. The latter has conjugacy classes of sizes $1,15,20,12,12$: double transpositions have centralizer of size four in $A_5$, three-cycles of size three, and five-cycles of size five (commutation must preserve cycle structure and act by rotations on fixed cycles). Counting elements of each cycle type gives the indicated split for the five-cycles. No sum of class sizes including $1$ other than $1,60$ divides $60$. Lagrange's theorem excludes proper nontrivial normal subgroups. A subgroup of a solvable group is solvable by restriction of the derived series. Finally, if one root of an irreducible polynomial were obtained by a finite tower adjoining elements with some positive integer power in the preceding field, its conjugates would lie in conjugate radical towers. Their finite compositum is contained in a radical tower: adjoin all the respective generators successively. This would put all roots in a radical extension, contrary to the imported theorem.
+\end{proof}
+A formula in radicals of $(U,t,\Delta n)$ means an element of such a radical extension of the rational function field, on a branch satisfying the physical polynomial identity. Since $\Delta n=2d$ gives the same field, the theorem rules it out. A formula valid on a real open region would satisfy that identity as an algebraic function: a nonzero algebraic element has nonzero field norm, a rational function which cannot vanish throughout an open region of regular evaluation. The separate pointwise statement needs no evaluation of a putative generic formula at a possible pole. Symmetric and noninteracting parameter slices admit the elementary expressions above.

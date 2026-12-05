@@ -1,0 +1,8 @@
+script,seconds,exit_status
+pilot_dimer,0.169,0
+blob_bounds,0.475,0
+theory_checks,0.859,0
+purity_gap,0.317,0
+purity_connected,0.456,0
+purity_hubbard,0.406,0
+reproduction_check,0.011,2

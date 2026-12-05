@@ -1,0 +1,221 @@
+\section{Localization at unit mass and an exact exchange result for separated fragments}
+\label{sec:t3-localization}
+
+This section localizes an arbitrary density at the one-electron radius and treats
+well-separated unit-mass fragments exactly.
+
+\paragraph{Setting.}
+Use the ensemble fermionic search $F^\lambda$, the symmetric square-root
+Fisher search $B^\lambda$, and bare Coulomb repulsion on $\mathbb R^3$.
+Put $T_W[f]=\tfrac12\int|\nabla\sqrt f|^2$ and
+$D(P)=\tfrac12\int|\nabla_X\sqrt P|^2$.
+All one-body densities below have integral $N$, an integer at least two.
+\textnormal{[Proved here]} The ordering $F^\lambda\ge B^\lambda$
+follows by taking the pointwise Hilbert norm over spin and weighted
+ensemble indices of a fermionic trial. This norm is a symmetric
+bosonic amplitude with the same spatial diagonal, and its squared
+gradient is bounded by the sum of the squared component gradients.
+
+\begin{theorem}[Unit-mass localization \textnormal{[Proved here]}]
+\label{th:t3-localization}
+Let $n\ge0$, $\sqrt n\in H^1(\mathbb R^3)$, and $n\in L^{5/3}$.
+Write $R(x)=\inf\{r:\int_{B(x,r)} n\ge1\}$.
+There are locally finite smooth functions $\chi_j\ge0$ with
+$\sum_j\chi_j^2=1$. Each $n_j=n\chi_j^2$ is supported in a ball
+of radius $R_j/4$, where $R_j=R(x_j)$ at its center, and has mass
+$m_j\le1$. With universal constants,
+\begin{align*}
+ \int n R^{-2}+\sum_j m_j R_j^{-2}
+       +\int n\sum_j|\nabla\chi_j|^2 &\le C\int n^{5/3},\\
+ \sum_jT_W[n_j]&=T_W[n]+\tfrac12\int n\sum_j|\nabla\chi_j|^2 .
+\end{align*}
+Independently assigning these marks conditional on position costs exactly
+the last gradient term, including its factor $1/2$, in the joint kinetic
+energy of any finite-Fisher input with density $n$.
+\end{theorem}
+
+\begin{proof}
+Absolute continuity of the mass in a ball and $N>1$ give
+$0<R(x)<\infty$ and $\int_{B(x,R(x))}n=1$. Ball inclusion gives
+$|R(x)-R(y)|\le|x-y|$, even when the enclosed mass has plateaus.
+For the centered maximal function $\mathcal M n$,
+$R^{-2}\le (|B(0,1)|\mathcal M n)^{2/3}$. H\"older and the
+$L^{5/3}$ Hardy--Littlewood maximal inequality \textnormal{[Imported]}
+give $\int nR^{-2}\le C\|n\|_{5/3}\|\mathcal M n\|_{5/3}^{2/3}
+\le C\int n^{5/3}$.
+
+Take a maximal disjoint subfamily of the balls $B(x,R(x)/20)$.
+It is countable. If a test ball meets a chosen one, their radii have
+ratio between $19/21$ and $21/19$ by the Lipschitz bound.
+Consequently the balls $B(x_j,R_j/6)$ cover space. On
+$B(x_j,R_j/4)$ we have $3R_j/4\le R(x)\le5R_j/4$.
+Volume comparison of the disjoint small balls gives bounded overlap
+of the enlarged balls. The comparability and positivity of $R$ on
+compact sets also give local finiteness.
+Choose dilates $\eta_j$ of a smooth cutoff equal to one on the
+inner ball and supported in the outer ball. Set
+$\chi_j=\eta_j/(\sum_l\eta_l^2)^{1/2}$.
+The denominator is at least one, so
+$\sum_j|\nabla\chi_j(x)|^2\le C R(x)^{-2}$ by the overlap bound.
+Comparability also gives $\sum_j\chi_j^2R_j^{-2}\le C R(x)^{-2}$.
+The supports give $m_j\le1$. Expand
+$\nabla(\chi_j\sqrt n)$ and use $\sum_j\chi_j\nabla\chi_j=0$.
+Applying the same identity to
+$\sqrt P(X)\prod_i\chi_{j_i}(x_i)$ proves the marking assertion.
+Local finiteness and integration of the nonnegative square norms
+justify the countable sums.
+\end{proof}
+
+\paragraph{Comparison of the two density scales \textnormal{[Proved here]}.}
+The same partition gives $\int n^{5/3}\le C(T_W[n]+\int nR^{-2})$.
+Indeed, bounded overlap gives $n^{5/3}\le C\sum_j n_j^{5/3}$.
+Interpolation and the three-dimensional Sobolev inequality
+\textnormal{[Imported]} give
+$\int n_j^{5/3}\le C m_j^{2/3}\|\nabla\sqrt{n_j}\|_2^2$.
+Sum using $m_j\le1$, the kinetic identity, and the pointwise
+partition gradient bound. Thus a contact estimate in terms of the
+one-electron radius and $T_W$ has exactly the requested scale.
+
+\paragraph{Contact at zero coupling \textnormal{[Proved here]}.}
+For any density in Theorem~\ref{th:t3-localization}, the bosonic
+product $P=(n/N)^{\otimes N}$ minimizes $D$: the one-body marginal
+gradient inequality gives $D\ge T_W[n]$, with equality for $P$.
+Under this product, conditional on $x_i=x$, the probability that
+the nearest-neighbor distance $d_i$ is at most $r$ is bounded by
+$\min(1,|B(0,1)|r^3\mathcal M n(x))$ by the union bound. Integrating
+against $2r^{-3}\,dr$ and summing over $i$ gives
+\[
+ \mathbb E_P\sum_i d_i^{-2}\le C\int n(\mathcal M n)^{2/3}
+                         \le C\int n^{5/3}.
+\]
+Independent conditional marking leaves this contact estimate intact.
+
+\begin{theorem}[One electron per separated fragment \textnormal{[Proved here]}]
+\label{th:t3-fragments}
+Suppose $n$ is supported in $N$ closed balls $K_k=\overline B(c_k,a)$,
+$a>0$, with $\int_{K_k}n=1$, $\sqrt n\in H^1$, and
+\begin{equation}\label{eq:t3-separation}
+ a^2 S\le 1/1600,\qquad
+ S=\max_i\sum_{k\ne i}|c_i-c_k|^{-2}.
+\end{equation}
+The density inside each ball is arbitrary. For every $\lambda\ge0$,
+\[
+                         F^\lambda[n]=B^\lambda[n].
+\]
+The bosonic infimum can be restricted to configurations with one particle
+in each ball. On these configurations the squared inverse nearest-neighbor
+distances sum to at most $C\int n^{5/3}$; fragment assignment costs zero.
+For positive coupling every bosonic minimizer has this occupancy almost surely.
+\end{theorem}
+
+\begin{proof}
+Let $X$ have an arbitrary symmetric trial law $P$ of finite energy.
+Its positions determine their fragment labels. Restricting $\sqrt P$ to
+a label string and extending by zero costs no boundary derivative:
+one can multiply by smooth cutoffs equal to one on the corresponding
+balls, with derivatives in the vacant gaps. The squared gradient norms
+sum to the input norm. In a row keep one index, chosen uniformly, in
+each occupied fragment. Erase the remaining points. Put $L_k=\#(X\cap K_k)$,
+counting particle indices, and $M=\sum_k(L_k-1)_+$. There are exactly
+$M$ holes. Let $e_k(x)\,dx$ be the mean empirical measure of erased
+points in fragment $k$. Its mass is
+\[
+             q_k=\mathbb E(L_k-1)_+=\Pr(L_k=0),
+\]
+since $\mathbb EL_k=1$. In each hole draw a point independently from
+$e_k/q_k$; a hole with $q_k=0$ never occurs. Call the completed row
+$Y$ and symmetrize its law $Q$. The expected inserted measure in
+fragment $k$ is exactly $e_k$. Thus $X$ and $Y$ have the same
+one-body density.
+
+\emph{Kinetic energy of the repair.}
+Condition on the finite discrete branch consisting of the input label
+string and the choices of kept indices. Within the string the choices
+are independent of the positions. Discarding the erased variables
+costs at most the original kinetic energy in the kept coordinates:
+for a marginal this follows from
+$|\nabla\|u(x,\cdot)\|_2|^2\le\|\nabla_xu(x,\cdot)\|_2^2$.
+Apply the same inequality to each erased one-body marginal and use the
+squared-norm inequality for their weighted sum. This bounds
+$\sum_k T_W[e_k]$ by the branch-averaged input kinetic energy in
+the erased coordinates. Independent insertions cost exactly
+$\sum_{k:q_k>0}q_k T_W[e_k/q_k]=\sum_kT_W[e_k]$ after averaging
+the product laws of the branches. Convexity under branch mixing and
+permutation averaging now gives $D(Q)\le D(P)$.
+
+\emph{Coulomb energy of the repair.}
+Write $U(X)=\sum_{i<j}|x_i-x_j|^{-1}$. Let $\sigma_u$ be uniform
+probability measure on the sphere of radius $s=16a$ about $u$. Write
+$\mathcal E(\mu,\nu)=\iint |x-y|^{-1}\,d\mu(x)d\nu(y)$ and
+$G_s(u-v)=\mathcal E(\sigma_u,\sigma_v)$.
+Newton's shell theorem \textnormal{[Imported]} gives $0\le G_s\le1/s$
+and $G_s(z)=|z|^{-1}$ for $|z|\ge2s$. Centers are at least $40a$
+apart, so every interfragment pair retains its exact interaction upon
+smearing. Put $A_X=\sum_i\sigma_{x_i}$ and define $A_Y$ likewise.
+The $N$ self terms cancel in the difference of quadratic energies.
+The completed row has no intrafragment pair. Each such pair in $X$
+contributes a smearing deficit at least $1/(2a)-1/s$, and there are
+at least $M$. The Coulomb quadratic form is positive on signed
+measures of finite energy \textnormal{[Imported]} (its Fourier
+multiplier is $4\pi/|\xi|^2$). Therefore, with $H=A_X-A_Y$,
+\[
+ U(X)-U(Y)\ge \mathcal E(A_Y,H)
+                  +\big(1/(2a)-1/s\big)M .
+\]
+Subtract the fixed reference $A_0=\sum_k\sigma_{c_k}$ in the cross
+term after expectation: $\mathbb E H=0$ by equality of the marginals.
+For $u\in K_i$ and the unique $y_k\in Y\cap K_k$,
+\[
+ |\mathcal E(A_Y-A_0,\sigma_u)|
+ \le 1/s+\sum_{k\ne i}|G_s(y_k-u)-G_s(c_k-u)|
+ \le 1/s+4aS .
+\]
+The own-fragment difference is bounded by the range of $G_s$.
+For the other terms the entire segment from $c_k$ to $y_k$ stays
+at distance at least $|c_i-c_k|-2a$ from $u$, where the bare
+Coulomb gradient bound applies. The kept points cancel in $H$,
+leaving $M$ positive and $M$ negative shells. We conclude that
+\[
+ \mathbb E[U(X)-U(Y)]\ge
+ \big(1/(2a)-3/s-8aS\big)\mathbb EM\ge (4a)^{-1}\mathbb EM .
+\]
+This also proves the strict occupancy conclusion at positive coupling.
+
+\emph{Fermionic realization.}
+Multiply $\sqrt Q$ by the sign of the permutation ordering its
+particle indices by fragment, and use a fully polarized spin state.
+The permutation sectors have separated supports, so this signed
+extension is in $H^1$ with exactly the kinetic energy $D(Q)$, by
+the same spatial cutoffs used above. It keeps the full spatial
+diagonal. Taking the infimum over $P$ and using the lower ordering
+proves equality, including at zero coupling. The completed row has
+all distances at least $38a$, while H\"older on each unit-mass ball
+gives $\int n^{5/3}\ge N|B(0,a)|^{-2/3}$. These give the claimed
+contact estimate.
+\end{proof}
+
+\paragraph{Example \textnormal{[Proved here]}.}
+Any finite chain $c_k=(100ak,0,0)$ satisfies
+$a^2 S\le 2\sum_{j\ge1}j^{-2}/100^2<1/1600$. Thus the fragment
+result applies with a fixed spacing-to-radius ratio as $N$ grows.
+The proof uses the reciprocal-square sum after subtracting $A_0$;
+the reciprocal-distance sum along the same chain grows with its length.
+
+\paragraph{What remains for overlapping components.}
+\textnormal{[Proved here]} The unit-mass partition alone cannot bound the
+nearest-neighbor moment of an arbitrary input with its prescribed
+marked marginal. For example fix $n=N\gamma_1$ and let
+$x_i=\sqrt{1-\varepsilon^2}\,Z+\varepsilon Z_i$ for independent
+standard three-dimensional normals $Z,Z_1,\dots,Z_N$ and
+$0<\varepsilon<1$. Every resulting joint Gaussian has finite Fisher
+energy and the same one-body density. Conditional marking by the
+$\chi_j^2$ above gives the same marked one-body marginal for every
+$\varepsilon$. Yet with $d_i=\min_{j\ne i}|x_i-x_j|$,
+$\mathbb E d_1^{-2}\ge\mathbb E|x_1-x_2|^{-2}
+=1/(2\varepsilon^2)$ by the radial Gaussian integral.
+\textnormal{[Conjecture]} The all-coupling bound by
+$C(\int n^{5/3}+T_W[n])$ holds for general admissible $n$.
+The missing step is contact control for a near-minimizing law:
+overlapping unit-mass cells lack the exact interfragment Coulomb
+identity used in the repair. The correlated Gaussian example tests
+arbitrary input laws and gives no counterexample for the constrained infima.

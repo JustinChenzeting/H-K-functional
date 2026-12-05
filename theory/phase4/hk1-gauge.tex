@@ -1,0 +1,211 @@
+\section{Potential uniqueness after a Lipschitz change of eigenfunction}
+\label{sec:hk-gauge}
+
+\begin{theorem}[HK1 for a sum of potential classes \proved]\label{th:hk-gauge}
+Let $N\ge1$. Suppose $v,\tilde v\in X^*=L^{3/2}+L^\infty$ have the same
+ensemble ground density. If, in distributions on $\R^3$,
+\begin{equation}\label{eq:hk-gauge-class}
+ v=h+b+\tfrac12\Delta f,\qquad
+ h\in L^p_{\rm loc}\ (p>2),\quad b\in L^\infty_{\rm loc},\quad
+ f\in W^{1,\infty}_{\rm loc},
+\end{equation}
+with real coefficients, then $v-\tilde v=(E(v)-E(\tilde v))/N$ almost
+everywhere. In fact every nonzero spin component of every eigenfunction
+of $H_N(v)$ has a null zero set.
+\end{theorem}
+
+For Coulomb nuclei one can take $h=b=0$ and
+$f(x)=-\sum_\alpha Z_\alpha|x-R_\alpha|$, since
+$\tfrac12\Delta|x|=1/|x|$ distributionally in three dimensions.
+Hoffmann-Ostenhof, Hoffmann-Ostenhof and S{\o}rensen used the Coulomb
+exponential substitution for atomic wave functions, and Fournais et al.\
+gave the molecular factor.\ \imp\
+\href{https://arxiv.org/pdf/math/0005018}{Atomic case, Eqs.~(2.2)--(2.4)} and
+\href{https://arxiv.org/pdf/math-ph/0312060}{molecular case, Eq.~(1.5)}.
+In \eqref{eq:hk-gauge-class} the Lipschitz Laplacian and the $L^p_{\rm loc}$
+term may be singular in the same neighborhood. The one-body threshold
+$p>2$ is independent of $N$.
+
+\imported{Garrigue II, journal Cor.~2.2, Eq.~(6), p.~873
+\cite{Garrigue2020} (arXiv:1901.03207v3, Cor.~1.2), with $s'=0$}{%
+In dimension $d$, fix $0<\delta<1$. There is a radial strictly decreasing
+weight $\phi$ near zero with $e^{\phi(r)}=O(r^{-1})$. For $0\le s\le1$,
+all sufficiently large $\tau$, and smooth $u$ compactly supported in
+$B_{1/2}\setminus\{0\}$,
+\[
+ \tau^{3-4s}\|(-\Delta)^{(1-\delta)s}(e^{\tau\phi}u)\|_2^2+
+ \tau\|e^{\tau\phi}\nabla u\|_2^2
+ \le C_{\delta,d}\|e^{\tau\phi}\Delta u\|_2^2 .
+\]}
+
+\begin{proof}
+Take a nonzero real or imaginary part $\psi$ of a spin component, with
+energy $E$. It solves the spatial form equation on unrestricted compact
+tests by antisymmetric projection, as in Lemma~\ref{lem:analytic}. Put
+\[
+ G(X)=\sum_i f(x_i)+\tfrac12\sum_{i<j}|x_i-x_j|,\qquad w=e^{-G}\psi .
+\]
+Both multipliers $e^{\pm G}$ preserve $H^1_{\rm loc}$.
+Since $\Delta_X|x_i-x_j|=4/|x_i-x_j|$, we have
+$\tfrac12\Delta G=V_{v-h-b}+W$ in distributions, with
+$V_g(X)=\sum_i g(x_i)$. Testing with $e^{-G}\eta$ and integrating
+$\nabla G\cdot\nabla(w\eta)$ by parts gives
+\begin{equation}\label{eq:hk-gauge-op}
+ Lw=0,\quad L=-\Delta+B\cdot\nabla+V,\qquad
+ B=-2\nabla G,\quad V=2V_h+2V_b-2E-|\nabla G|^2 .
+\end{equation}
+Indeed $|\Delta G|$ has a local $H^1$ form bound by
+Theorem~\ref{th:form} applied to the absolute one-body and pair terms.
+Thus approximation in $H^1$ justifies pairing $\Delta G$ with $w\eta$
+for smooth compact $\eta$. In particular $B$ and $V-2V_h$ are locally
+bounded. To see that $w\in H^2_{\rm loc}$, fix a smooth compact cutoff
+$\chi$ and truncate $h$ outside a ball containing all coordinate projections
+of its support. For this truncation $h_c\in L^2\cap L^{3/2}$, the form
+operator $-\Delta+2V_{h_c}$ has domain $H^2$ by the slice bound and
+Kato--Rellich argument of Lemma~\ref{lem:reg}. Its distributional action
+on $\chi w\in H^1$ lies in $L^2$ by \eqref{eq:hk-gauge-op} and the
+cutoff product rule. Form density then puts $\chi w$ in its operator domain.
+When $h=0$, both lower-order coefficients are locally bounded and
+continuation from sets of positive measure follows directly from
+Regbaoui's theorem.\ \cite[Thm.~1.2]{Regbaoui2001}
+
+\emph{Absorption of both lower-order terms.}
+Center a small configuration ball at the origin by translation and set
+$d=3N$. We may decrease $p$ to have $2<p<3$. Choose
+$3/p<a<3/2$. For $y$ supported in the ball,
+\[
+ \|Vy\|_2\le C\|y\|_{H^a(\R^d)}.
+\]
+Indeed, in one spatial coordinate, H\"older's inequality and the
+three-dimensional Sobolev embedding $H^a\hookrightarrow L^{2p/(p-2)}$
+bound multiplication by the local $L^p$ coefficient into $L^2$. Integrate
+in the other coordinates, using $(1+|\xi_i|^2)^a\le(1+|\xi|^2)^a$.
+Choose $\delta>0$ small enough that $s=a/[2(1-\delta)]<3/4$.
+Taking $y=e^{\tau\phi}u$ in the multiplier bound and applying the imported
+estimate to $u$ with this $s$ and with $s=0$ gives
+\[
+ \|e^{\tau\phi}(B\cdot\nabla u+Vu)\|_2
+ \le C\bigl(\tau^{-1/2}+\tau^{-(3-4s)/2}+\tau^{-3/2}\bigr)
+       \|e^{\tau\phi}\Delta u\|_2 .
+\]
+All three powers decay. Absorption and the $s=0$ estimate give
+\begin{equation}\label{eq:hk-gauge-carleman}
+ \tau^{3/2}\|e^{\tau\phi}u\|_2\le C\|e^{\tau\phi}Lu\|_2 .
+\end{equation}
+Approximation extends this estimate to $H^2$ functions compactly
+supported in the punctured ball.
+
+\emph{From a zero set to vanishing on a ball.}
+Suppose the zero set $Z$ of $w$ has positive measure. Center the ball at
+a density point of $Z$, and write $M(r)=\int_{B_r}|w|^2$.
+For a cutoff $\eta=1$ on $B_r$, supported in $B_{2r}$ with
+$|\nabla\eta|\le C/r$, testing \eqref{eq:hk-gauge-op} with $\eta^2 w$
+gives $\|\nabla(\eta w)\|_2^2\le C(1+r^{-2})M(2r)$. Here the slice form
+bound absorbs $\int |V||\eta w|^2$ with arbitrarily small gradient
+coefficient, and Young's inequality absorbs the bounded drift.
+H\"older's inequality on $B_r\setminus Z$ and the $d$-dimensional
+Sobolev inequality for $\eta w$ give, for small $r$,
+\[
+ M(r)\le C\left(\frac{|B_r\setminus Z|}{|B_r|}\right)^{2/d}M(2r).
+\]
+For every $k$ the coefficient is eventually smaller than $2^{-k}$.
+Dyadic iteration gives $M(r)=O(r^k)$ for every $k$, and the same holds
+for $\int_{B_r}|\nabla w|^2$ by the cutoff estimate.
+
+Fix $R<1/2$ in the range of strict decrease of $\phi$. Apply
+\eqref{eq:hk-gauge-carleman} to $w$ cut off outside $B_R$ and inside
+$B_\epsilon$, with cutoffs equal to one on
+$B_{R/2}\setminus B_{2\epsilon}$. For fixed $\tau$ the inner
+commutator tends to zero in weighted $L^2$ by the preceding
+infinite-order bounds, since its cutoff derivatives cost at most
+$C\epsilon^{-2}$ and $e^{\tau\phi}=O_\tau(\epsilon^{-\tau})$ there.
+The outer commutator costs at most $C_{w,R}e^{\tau\phi(R/2)}$.
+Letting $\epsilon\downarrow0$ gives
+\[
+ \tau^{3/2}\|w\|_{L^2(B_{R/4})}
+ \le C_{w,R}e^{-\tau(\phi(R/4)-\phi(R/2))}.
+\]
+Thus $w=0$ on $B_{R/4}$. Along any compact path take successive centers
+less than $R/4$ apart. Each lies in the interior of the preceding zero
+ball, and coefficient bounds only affect how large $\tau$ must be.
+This gives $w=0$ everywhere,
+contradicting $\psi\ne0$. Finally select a common ground vector by
+Lemma~\ref{lem:common}. Subtract its eigenvalue equations on the nonzero
+component and divide almost everywhere. Fubini as in Theorem~\ref{th:hk1}
+gives the asserted constant.
+\end{proof}
+
+\paragraph{Overlap with earlier continuation results.}
+\imp\ For the Laplacian with locally bounded scalar remainder in
+dimension $d$, Koch and Tataru's strong continuation theorem allows
+$W_1\cdot\nabla\psi+\operatorname{div}(W_2\psi)$ with summable dyadic
+$L^d$ norms of $W_1,W_2$.
+\href{https://math.berkeley.edu/~tataru/papers/esucp3.pdf}{Koch--Tataru,
+Thm.~1 and Eqs.~(1), (8)}.
+\proved\ Their theorem gives the $h=0$ case directly from
+\eqref{eq:hk-gauge-op}. It also covers $N\ge2$ and
+$p\ge p_N=3N/(N+1)$ in the mixed class.
+Indeed, take a local Newton potential $\Delta g=2h$ after cutting off
+$h$ in three dimensions. Fractional integration at $p_N$ gives
+$\nabla g\in L^{3N}_{\rm loc}$. Write $F=G+\sum_i g(x_i)$ in the
+original equation. Its term $(\Delta F)\psi$ equals
+$\operatorname{div}(\psi\nabla F)-\nabla F\cdot\nabla\psi$ and its
+remaining scalar coefficient $2V_b-2E$ is locally bounded.
+On a configuration annulus of radius $r$, integrating the other $N-1$
+coordinates bounds the $L^{3N}$ norm of $\nabla g(x_i)$ by
+$C r^{1-1/N}\|\nabla g\|_{L^{3N}(B_r(x_i^0))}$, where $x_i^0$ is
+the center coordinate. The dyadic norms are therefore summable.
+The density-point bound in the proof transfers from $w$ to $\psi=e^G w$.
+This comparison covers all $p>2$ at $N=2$. At $N=1$ Regbaoui's
+theorem applies to \eqref{eq:hk-gauge-op} since $V\in L^{3/2}_{\rm loc}$
+and $B$ is locally bounded.\ \cite[Thm.~1.2]{Regbaoui2001}
+
+\paragraph{Comparison of the classes \proved.}
+Garrigue's Lebesgue hypothesis is $v\in\bigcup_{p>2}L^p_{\rm loc}$.
+\ \cite{Garrigue2018} Within $X^*$ this class and the class with $h=0$
+are incomparable. For the first direction
+enumerate the rationals $r_j$ in $(-1,1)$ and set
+$a(t)=\sum_{j\ge1}2^{-j}|t-r_j|^{-3/5}$. Minkowski's inequality
+gives $a\in L^{8/5}_{\rm loc}$ because $(3/5)(8/5)<1$ and the
+translated singularities have uniformly bounded local norms. Each interval inside $(-1,1)$
+contains a pole whose square has infinite integral. Take
+$v=\chi(x)a(x_1)$ with a nonnegative smooth compact cutoff equal to one
+on $(-1,1)^3$. Then $v\in X^*$ and $v$ fails to be in $L^2$ on every
+open subbox there. Twice integrating $F''=2a$ gives locally bounded
+$F,F'$. Taking $f=\chi F(x_1)$ leaves
+$b=-\partial_1\chi\,F'-\tfrac12(\Delta\chi)F$ bounded.
+To bind any fixed $N$, add $-M\one_D$ on a disjoint ball $D$.
+The potential is compactly supported in $L^{8/5}$, so the repulsive HVZ
+theorem gives essential threshold $E_{N-1}$ (with $E_0=0$).
+See the journal's Theorem~6, Eq.~(44), p.~3559, and Remark~11 on spin,
+or arXiv:1009.2836v3, Theorem~2.1 and Remark~2.6.\ \cite{Lewin2011}
+Positivity of $T,W$ gives $E_{N-1}\ge-(N-1)M$. A smooth Slater
+determinant supported in $D$ costs $-NM+C_N$ with $C_N$ independent
+of $M$, hence a ground eigenvector exists for $M>C_N$.
+
+Conversely, a smooth compact cutoff of $|x|^{-\alpha}$ equal to this
+power near zero, $1<\alpha<3/2$, lies in $L^p$ for $2<p<3/\alpha$.
+If $h=0$, testing \eqref{eq:hk-gauge-class} with
+$\eta_r=\eta(\cdot/r)$, $0\le\eta\le1$ supported in $B_2$ and equal
+to one on $B_1$, bounds $|\int v\eta_r|$ by $O(r^3+r^2)$ since
+$\|\nabla\eta_r\|_1=O(r^2)$. The power gives a lower bound
+$c r^{3-\alpha}$, a contradiction. Placing this power and the rational
+example on disjoint supports gives a potential in the sum class outside
+both individual classes.
+
+The sum class is still proper in $X^*$. Multiply
+$|x|^{-2}/\log(1/|x|)$ by a smooth cutoff supported in $B_{1/e}$ and
+equal to one near zero. The product belongs to $L^{3/2}$ by radial
+integration. Its integral over $B_r$ is at least $c r/\log(1/r)$
+by restricting to $r/2<|x|<r$. In the sum class the preceding test
+gives at most $O(r^2+r^3+r^{3-3/p})$ by H\"older's inequality on
+the $h$ term. Thus the logarithmic pole lies outside
+\eqref{eq:hk-gauge-class}. For this potential HK1 still holds whenever
+a ground density exists. Remove the configurations with any $x_i=0$.
+Their complement is connected and has full measure, and the pair Coulomb
+factor alone gives locally bounded lower-order coefficients there.
+Regbaoui's theorem and the common-state argument apply on this complement.
+The same reasoning covers the disjoint-support example by removing its
+radial pole and retaining the gauge for the planar poles. The outstanding
+HK1 question concerns arbitrary pairs in $X^*$ for interacting fermions
+with $N\ge3$.

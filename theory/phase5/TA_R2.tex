@@ -1,0 +1,122 @@
+% Phase 5, TA, round 2. Manuscript fragment.
+\subsection*{A spectator shell passes the one-tag test and fails a full redistribution}
+
+Use the two labeled branches of Lemma~\ref{lem:tb-r1-field}, with
+\(0<p\le1/2\), \(\delta=p\), total particle number \(N\), total branch
+densities \(n_A,n_B\) (each of mass \(N\)), and \(n=pn_A+(1-p)n_B\).
+Write \(U_A,U_B\) for the full mean Coulomb pair sums and \(D(f,g)\)
+for the Coulomb bilinear form without a factor of \(1/2\).
+\(\kappa\) includes the Fisher cost of resolving branches and labels.
+
+\begin{lemma}[Redistribution of both branches {\normalfont[Proved here]}]
+\label{lem:p5-ta-two-branch}
+At an exact bosonic minimum with \(\lambda>0\),
+\begin{equation}\label{eq:p5-ta-mix}
+ U_A+U_B \le (1-1/N)D(n_A,n_B)
+                  +(2-1/N)\,\kappa/(\lambda\delta).
+\end{equation}
+Consequently, if \(f=n_A-n_B\) and \(I[n]=\int n^{5/3}\), then
+\begin{equation}\label{eq:p5-ta-charge}
+ \tfrac12D(f,f)+N^{-1}D(n_A,n_B)
+ \le C\sqrt{N}\,p^{-5/6}I[n]^{1/2}+2\kappa/(\lambda\delta).
+\end{equation}
+In particular, suppose \(k\to\infty\), branch \(A\) places \(k\)
+particles in \(B(z,R)\), and
+\[
+ I[n]=o(pk^{5/3}/R^2),\qquad \kappa/(\lambda\delta)=o(k^2/R).
+\]
+An exact minimizing family then requires
+\(N/(p^{2/3}k^{7/3})\to\infty\). For \(p=1/k\) this excludes
+\(N=O(k^{5/3})\), whatever the spectator geometry or correlations.
+\end{lemma}
+
+\begin{proof}
+Use the uniform full-row redistribution from Section~\ref{sec:t4-replica}
+on one independent input of each branch. Remove weight \(\delta\) from
+each input and add weight \(\delta\) of each symmetrized output law.
+The combined empirical measure, hence the target density, is preserved.
+The sum of the two output Fisher energies is at most the input sum:
+permutations preserve joint Fisher energy, and taking row marginals
+and mixing contract it as in Lemma~\ref{lem:tb-r1-field}.
+The final kinetic cost is at most the initial cost plus \(\kappa\).
+Each pooled pair stays together with probability \(q=(N-1)/(2N-1)\).
+The new mean pair sum of both rows is therefore
+\(q[U_A+U_B+D(n_A,n_B)]\), the cross term using row independence.
+Minimality bounds the interaction saving times \(\lambda\delta\) by
+\(\kappa\). Division by \(1-q\) gives \eqref{eq:p5-ta-mix}.
+
+For \(s=A,B\) the Lieb--Oxford inequality gives
+\(U_s\ge\tfrac12D(n_s,n_s)-C\int n_s^{4/3}\)
+\cite{LiebOxford1981} \textnormal{[Imported]}; symmetrization preserves
+both quantities. Cauchy--Schwarz gives
+\(\int n_s^{4/3}\le\sqrt{N}(\int n_s^{5/3})^{1/2}\).
+Each \(n_s\le n/p\). Substitution gives \eqref{eq:p5-ta-charge}.
+
+Choose \(0\le\eta\le1\) equal to one on \(B(z,R)\), supported in
+\(B(z,2R)\), with \(\|\nabla\eta\|_2^2\le CR\).
+By H\"older, \(n_B(B(z,2R))\le C R^{6/5}I[n]^{3/5}=o(k)\),
+where \(n_B(E)=\int_E n_B\) and \(1-p\ge1/2\).
+Thus \(\int\eta f\ge k-o(k)\).
+For \(\phi=|\cdot|^{-1}*f\), integration of
+\(-\Delta\phi=4\pi f\) gives
+\(|\int\eta f|^2\le\|\nabla\eta\|_2^2 D(f,f)/(4\pi)\).
+These identities follow first for smooth compact densities and then
+by Coulomb-energy approximation. Hence \(D(f,f)\ge c k^2/R\).
+Absorbing the assumed Fisher error in \eqref{eq:p5-ta-charge} yields
+\(N I[n]\ge c p^{5/3}k^4/R^2\), which proves the assertion.
+\end{proof}
+
+\paragraph{Common independent spectators {\normalfont[Proved here]}.}
+If, after labeling, both branch laws factor as \(P_s^{\rm act}\otimes P_C\)
+with the same spectator law \(P_C\), use only the \(M\) coordinates in
+the first block for the redistribution. The two fixed spectator blocks
+are independent of every incoming active coordinate. Their summed expected
+interaction with the active coordinates remains
+\(D(n_C,n_A^{\rm act}+n_B^{\rm act})\); their own pair energies also
+remain unchanged. The same Fisher argument applies. Thus
+\eqref{eq:p5-ta-mix} holds with \(M\) and the active-block quantities,
+and the same total \(\kappa\). If the crowded \(k\) belong to that block,
+the proof of \eqref{eq:p5-ta-charge} uses its mass \(M\) and still uses
+the full \(I[n]\), since \(n_s^{\rm act}\le n/p\). It follows that
+\(M/(p^{2/3}k^{7/3})\to\infty\) under the same small-cost hypotheses.
+
+\paragraph{Hostile geometry {\normalfont[Proved here]}.}
+Take \(p=1/k\), \(S=kR\), \(T=k^3R\), \(m=8k^2\) spectators and
+\(N=k+m\). Let \(y=20T e_1\), \(z=40T e_1\).
+In branch \(A\) place \(k\) active particles in \(B(0,R)\) and the
+\(m\) spectators in the shell \(2S<|x-y|<3S\).
+In branch \(B\) the \(k\) donors lie in \(B(y,S)\) and the spectators
+in \(B(z,T)\). In each group use independent samples of a rescaled
+fixed smooth squared orbital, normalized on the unit ball or the
+reference annulus; the active chamber can have a flat central region.
+All four supports are disjoint. After symmetrizing, different
+assignments are either disjoint or identical; hence \(\kappa=0\).
+For every active donor \(Y\) in \(B\), \(V_A(Y)\ge m/(4S)\).
+The unwanted terms \(V_A(X)\) and \(V_B(Y)\) are \(O(m/T)\) and
+\(V_B(X)\ge0\). Thus the signed field of Lemma~\ref{lem:tb-r1-field}
+is at least \(m/(4S)-O(m/T)\ge k/R\) for large \(k\).
+
+A scaled pocket of mean mass \(a\) and width \(s\) contributes at
+most \(C(a^{5/3}+a)/s^2\) to \(J=I+T_W\), with additivity here by
+disjointness. The four mass--width pairs are
+\((1,R),(8k,S),((1-p)k,S),((1-p)m,T)\). Thus
+\(J[n]\le C/R^2=o(pk^{5/3}/R^2)\), spectators included.
+At \(r=Rk^{-1/3}\), also \(K_n(r)+D_n(r)\le Cr^2J[n]=o(pk)\):
+use \(\min(1,t)\le t^{2/3}\) and \((1-e^{-t})^2\le t\)
+in the multipliers of Lemma~\ref{lem:p5-ta-r0}.
+
+Nevertheless the shell alone has
+\(U_A\ge m(m-1)/(12S)\ge c k^3/R\) by its diameter.
+Among cross-branch pairs, the \(mk\) shell--donor pairs have distance
+at least \(S\); all other cross pairs have distance at least \(cT\).
+Consequently
+\[
+ D(n_A,n_B)\le mk/S+C N^2/T\le C k^2/R .
+\]
+This contradicts \eqref{eq:p5-ta-mix} for large \(k\).
+In fact the full redistribution lowers energy by at least
+\(c\lambda\delta k^3/R-\kappa\) for any two branch laws with these
+occupancies and supports. The signed field therefore survives the
+one-tag test even at zero splitting cost, but cannot certify the rare
+chamber at an exact minimum. The argument gives no lower bound on the
+fermionic gap at this density.

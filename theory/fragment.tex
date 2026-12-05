@@ -1,0 +1,165 @@
+Fix $K\ge2$ fragments with nonnegative densities $\mathbf n=(n_1,\ldots,n_K)$,
+$\sqrt{n_k}\in H^1(\R^3)$, $q_k=\int n_k>0$ and $\sum_k q_k=N$.
+Assume $n_k$ vanishes a.e.\ outside a compact carrier $K_k$; the carriers need no boundary regularity. For translations $R_k$ put $C_k=K_k+R_k$,
+$n^R=\sum_k n_k(\cdot-R_k)$, and $\rho=\min_{k\ne l}\operatorname{dist}(C_k,C_l)>0$.
+All isolated fragment densities are expressed in their untranslated coordinates. Write $F_{\mathrm L}^{(j)},F_{\mathrm{LL}}^{(j)}$ for the $j$-electron searches, with vacuum value zero at the zero density and $+\infty$ elsewhere.
+
+\subsection{Occupation laws and the decoupled search}
+Let $\mathcal M=\{m\in\{0,\ldots,N\}^K:\sum_k m_k=N\}$. A probability $p_m$ on $\mathcal M$ has marginals $a_{kj}=\sum_{m:m_k=j}p_m$. Define
+\begin{equation}\label{eq:fragment}
+ \mathfrak F_N^{s}(\mathbf n)=
+ \inf\left\{\sum_{k,j:a_{kj}>0}a_{kj}F_s^{(j)}(r_{kj}):
+       \sum_{j:a_{kj}>0}a_{kj}r_{kj}=n_k \ \text{for each }k\right\},
+ \qquad s=\mathrm L,\mathrm{LL},
+\end{equation}
+where the infimum ranges over $p$ and over admissible $j$-electron densities for its positive marginal weights, with $r_{k0}=0$. Write $\mathfrak F_N=\mathfrak F_N^{\mathrm L}$. Equivalently the ensemble objective is a linear minimization over positive subnormalized fragment states and a joint occupation law, with affine trace and density constraints. Only the occupation indices are finite.
+
+\begin{lemma}[Feasible fragment occupations \proved]\label{lem:occupation}
+An array $(a_{kj})$ of probability rows is feasible for \eqref{eq:fragment} exactly when $\sum_j ja_{kj}=q_k$ for every $k$ and
+\[
+ \sum_{kj}b_{kj}a_{kj}\ \le\ \max_{m\in\mathcal M}\sum_k b_{k,m_k}
+ \qquad\text{for every real array }(b_{kj}).
+\]
+In particular feasible arrays always exist. If all $q_k\le1$, they can be chosen with occupations only zero and one.
+\end{lemma}
+\begin{proof}
+The joint-law marginals are precisely the convex hull of the finitely many vectors $(\one_{m_k=j})_{kj}$. Finite-dimensional separation gives the displayed characterization. Integration of the density constraints gives the means. Conversely at positive weight and $j>0$ set $r_{kj}=jn_k/q_k$. Its square root is in $H^1$ and it has mass $j$, so Theorem~\ref{th:harriman} supplies a finite-energy realization. These choices have the required barycenters. The counts of $N$ independent draws with site probabilities $q_k/N$ give one feasible joint law. If all $q_k\le1$, partition $[0,N)$ into consecutive half-open intervals of lengths $q_k$. For $z$ uniform on $[0,1)$ place one particle in each interval hit by $z,z+1,\ldots,z+N-1$. No interval is hit twice; the expected number of hits in an interval is its length by partitioning the integral into the $N$ unit translates. This gives the claimed law. The mean conditions alone do not prescribe compatible rows: for $K=N=2$ one row equally split between zero and two and the other concentrated at one cannot have constant total two.
+\end{proof}
+\begin{lemma}[Compactness of the fragment search \proved]\label{lem:fragcompact}
+Both infima in \eqref{eq:fragment} are attained. They are equal exactly when the ensemble problem has a minimizer $(p,r)$ for which $F_{\mathrm{LL}}^{(j)}(r_{kj})=F_{\mathrm L}^{(j)}(r_{kj})$ at every positive weight.
+\end{lemma}
+\begin{proof}
+Represent each positive-weight term by an attaining state of the prescribed type (Theorem~\ref{th:attain} in particle sector $j$). Consider a minimizing sequence of bounded total cost, available by Lemma~\ref{lem:occupation}. Finitely many joint probabilities have a convergent subsequence. At limiting marginal weight $a_{kj}>0$ the normalized states in that sector have bounded kinetic energy, since $W\ge0$ and eventually their weights exceed $a_{kj}/2$. Their densities are bounded above by $2n_k/a_{kj}$ because all contributions to the $k$th density are nonnegative. Lemma~\ref{lem:compact} thus supplies trace-norm convergence after extraction, or strong $L^2$ convergence of normalized vectors in the pure case. Extract simultaneously over finitely many indices. The densities converge in $L^1$ and both energy terms are lower semicontinuous by the proof of Theorem~\ref{th:attain}. A sector with limiting weight zero carries $L^1$ mass exactly $ja_{kj}^{(h)}\to0$ at sequence index $h$; its energy is nonnegative and may be dropped in the lower bound. Hence the limiting constraints hold, and the cost of the resulting admissible family is at most the sequence liminf. Minimizing within each limiting density proves attainment. Since each pure cost dominates its mixed cost, an ensemble minimizer with equal component costs gives equality. Conversely a pure minimizer at the common value must minimize also the ensemble objective and every positively weighted difference must be zero.
+\end{proof}
+
+\subsection{Local particle numbers in the continuum}
+\begin{lemma}[Exact splitting into occupation sectors \proved]\label{lem:sectors}
+For any finite-kinetic state of density $n^R$, its norm (trace), density, kinetic energy and Coulomb energy within the individual carriers decompose as sums over the occupation patterns $m\in\mathcal M$. In each occupied pattern the first three local quantities and the intrafragment repulsion are computed by normalized mixed states in the $m_k$-electron spaces of the corresponding carriers.
+\end{lemma}
+\begin{proof}
+For a normalized vector of the state with positive spectral weight, the expected number of particles outside $C=\bigcup_k C_k$ is zero: the weighted sum of these nonnegative expectations is $\int_{C^c}n^R=0$. The configuration probability of at least one outside particle is bounded by that expectation. Each such vector $\psi$ therefore vanishes a.e.\ off $C^N$. For a word $\alpha=(\alpha_1,\ldots,\alpha_N)$ let $B_\alpha=\prod_i C_{\alpha_i}$. Distinct words have configuration distance at least $\rho$. Multiplication of $\psi$ by $\one_{B_\alpha}$ agrees a.e.\ with multiplication by a smooth bounded cutoff identically one on a neighborhood of $B_\alpha$ and zero on neighborhoods of the other word sets. For example mollify the indicator of its $\rho/4$-neighborhood with a nonnegative unit mollifier of radius $\rho/16$. On $C^N$ its gradient vanishes, and $\psi=0$ off $C^N$. The derivative product rule therefore shows the word piece belongs to $H^1$ and has gradient $\one_{B_\alpha}\nabla\psi$ a.e.: the weak gradient of $\psi$ is zero on the open complement of $C^N$, where $\psi$ is zero in distributions. Thus kinetic as well as norm cross terms vanish. Local density tests and Coulomb multipliers split pointwise. These facts use no boundary trace theorem.
+
+The sum of all word pieces with given multiplicities $m$ is an antisymmetric vector. On the canonical word (particles grouped in order of carrier index) its restriction, extended by zero, is antisymmetric in each group. There are $d_m=N!/\prod_k m_k!$ words of those multiplicities. Antisymmetry transports the canonical restriction to each word with a permutation sign and equal norm. Multiplying the canonical restriction by $\sqrt{d_m}$ therefore gives an isometry onto $\bigotimes_k\bigwedge^{m_k}\mathcal H_k$, where $\mathcal H_k=L^2(C_k;\C^2)$ means supported spin orbitals extended by zero and the zeroth exterior power is $\C$. Conversely extend a block-antisymmetric tensor to the words by signed coordinate permutations and the factor $d_m^{-1/2}$. The definition is independent of the permutation taking one word to another because permutations inside a block already carry their signs. The tensor-space identification follows by the product $L^2$ identification on the canonical word followed by antisymmetrization within each block. These two maps are inverses, giving explicitly the direct-sum isomorphism for $\bigwedge^N(\bigoplus_k\mathcal H_k)$. The Sobolev estimates above apply to zero extensions in the ambient Euclidean space.
+
+For a unit tensor-space vector $u$ obtained by this identification in pattern $m$, fix a group $k$ with $j=m_k>0$. In an orthonormal basis $(e_b)$ of the other groups write $u=\sum_b u_b\otimes e_b$. Then $\sum_b\|u_b\|^2=1$. The reduced state on the $j$-electron space is $\Gamma_{k|m}=\sum_b |u_b\rangle\langle u_b|$, a trace-norm convergent positive sum of trace one. In the canonical configuration coordinates, each $u_b$ is obtained by integration against $\overline{e_b}$ in the other blocks. Derivatives in a retained coordinate commute distributionally with this bounded $L^2$ contraction by testing against smooth functions. Parseval and Fubini give $\sum_b\|\nabla_i u_b\|^2=\|\nabla_i u\|^2$ there. Hence the grouped kinetic expectation is exactly the kinetic energy of the reduced state. For a bounded multiplier on that group, Parseval gives the same trace identity. Bounded density tests yield the group's density and truncation from below of the nonnegative Coulomb multiplier yields its repulsion by monotone convergence. Permutation transport reproduces the grouped kinetic, density and Coulomb sums on the whole pattern, since the corresponding sums over particle labels commute with permutations. The vacuum group contributes zero.
+
+Finally, take the spectral ensemble of the original state. For each of its vectors take the pattern with its squared norm as weight, normalizing only the nonzero pieces. Summing the products of spectral weights and pattern weights gives probabilities $p_m$. At fixed $m$ average the reduced states just constructed with these conditional weights to obtain each $\Gamma_{k|m}$ (translate it back to $K_k$). The sums for kinetic and repulsion commute by positivity; bounded density tests follow by absolute convergence. Coherences between distinct patterns make zero contribution to all the observables in the lemma.
+\end{proof}
+
+\begin{theorem}[Exact fragment law and finite-separation bounds \proved]\label{th:fragment}
+For every specified placement,
+\begin{align*}
+ \mathfrak F_N(\mathbf n)&\le F_{\mathrm L}^{(N)}(n^R)
+          \le\mathfrak F_N(\mathbf n)+\binom N2/\rho,\\
+ \mathfrak F_N(\mathbf n)&\le F_{\mathrm{LL}}^{(N)}(n^R)
+          \le\mathfrak F_N^{\mathrm{LL}}(\mathbf n)+\binom N2/\rho .
+\end{align*}
+Consequently the ensemble energy converges to $\mathfrak F_N$ along every sequence of placements with $\rho\to\infty$. The same limit and error bound hold for the pure energy whenever the criterion in Lemma~\ref{lem:fragcompact} holds.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:sectors} to a trial state for either search and discard the nonnegative interfragment interaction. For each $k,j$ with $a_{kj}>0$, average the normalized local states $\Gamma_{k|m}$ over $m_k=j$ with weights $p_m/a_{kj}$. This mixed state has density $r_{kj}$ equal to the corresponding average, and internal cost equal to the average of the conditional costs. It need not be pure even if the initial vector is pure. The density identity reads $\sum_j a_{kj}r_{kj}=n_k$ on translating back. Minimizing the internal cost of each local state at fixed density gives the lower bound; equivalently this averaging uses convexity in each fixed particle sector.
+
+For the upper bound take a minimizing family from Lemma~\ref{lem:fragcompact}. At each positive marginal weight take an attaining local state of the appropriate type. Its density is supported on $K_k$ because $a_{kj}r_{kj}\le n_k$. All its occupied vectors are supported on $K_k^j$ by the outside-particle argument. For each $m$ take the tensor product of its translated local states, mapped by the inverse isometry in Lemma~\ref{lem:sectors}. For a product of normalized form vectors its derivative in a block is the derivative of that block tensored with the other normalized vectors; signed extension over the separated words preserves these grouped costs. For mixed factors take products of their spectral decompositions; Tonelli gives the same cost identities. Mix the resulting states with weights $p_m$. The density equals $n^R$, and the sum of grouped internal energies equals the objective in \eqref{eq:fragment}. Every interfragment pair has separation at least $\rho$ and there are at most $\binom N2$ pairs. More precisely, the trial correction is bounded by $\rho^{-1}\sum_m p_m\sum_{k<l}m_km_l$.
+For pure sector minimizers use a \emph{single} vector, the sum of the normalized product vectors in the respective patterns with coefficients $\sqrt{p_m}$. Distinct patterns have supports at distance at least $\rho$, so their norm, density, kinetic and Coulomb cross terms are zero. This gives the pure upper bound. The lower bound is independent of placement; squeezing proves the limits.
+\end{proof}
+
+\begin{corollary}[Pure dissociation and the leading Coulomb coefficient \proved]\label{cor:firstorder}
+At any one separated reference placement define $B_{\rm p}$ by minimizing the pure internal energy with the interfragment repulsion deleted, subject to the prescribed density. This minimum is independent of the reference placement and satisfies
+\[
+ \mathfrak F_N\le B_{\rm p}\le\mathfrak F_N^{\mathrm{LL}},\qquad
+ 0\le F^{(N)}_{\rm LL}(n^R)-B_{\rm p}\le \binom N2/\rho.
+\]
+Thus every pure search has a placement-independent dissociation limit.
+
+More precisely let $R_k=L b_k$ with distinct fixed vectors $b_k$ and $L\to\infty$. For $s=\mathrm L,\mathrm{LL}$ put $B_{\mathrm L}=\mathfrak F_N$ and $B_{\mathrm{LL}}=B_{\rm p}$. Let $\mathcal P_s^*$ denote the occupation laws realized by minimizers of the corresponding search with the interfragment repulsion deleted. Then
+\[
+ F_s^{(N)}(n^R)
+  = B_s+\frac{1}{L}\min_{p\in\mathcal P_s^*}
+             \sum_{m\in\mathcal M}p_m\sum_{k<l}\frac{m_km_l}{|b_k-b_l|}
+              +o(L^{-1}).
+\]
+For the ensemble search $\mathcal P_{\mathrm L}^*$ is exactly the set of joint laws of the optimizers in \eqref{eq:fragment}.
+\end{corollary}
+\begin{proof}
+Identify the Hilbert spaces for any two separated placements by the word isometry of Lemma~\ref{lem:sectors} and translate each coordinate in each carrier group. This is a bijection of admissible pure vectors, and by conjugation also of ensembles. For the form domains this follows by cutting into finitely many separated zero-extended $H^1$ pieces and translating each whole piece. The translated pieces reassemble with the same signs. The map preserves the prescribed fragment densities in their own coordinates, all occupation probabilities, and the internal form with cross repulsion deleted. At a fixed placement this deleted form is the sum of $T$ and a nonnegative measurable multiplication operator (a pair contributes only when both points lie in the same carrier). Both are lower semicontinuous under the convergence in Lemma~\ref{lem:compact} by positive spectral truncation. As in Theorem~\ref{th:attain}, fixed density and bounded kinetic energy therefore give minima and subsequential compactness of minimizing sequences. Occupation probabilities, being expectations of bounded projections, are continuous under the indicated convergence. Consequently $\mathcal P_s^*$ is nonempty and compact.
+
+The lower-bound and product-state constructions in Theorem~\ref{th:fragment} with the cross interaction deleted give the exact ensemble minimum $\mathfrak F_N$ and the asserted sandwich for $B_{\rm p}$. An ensemble minimizer yields a feasible family in \eqref{eq:fragment} at no greater cost and with the same joint law, so it yields an optimizer. Conversely each optimizer gives an ensemble minimizer with its joint law by the product construction. Inserting the cross interaction in the pure reference minimizer proves the finite-separation bound.
+
+Let $C(p)$ denote the sum appearing in the expansion. All untranslated carriers are contained in a ball about the origin of radius $A$. Write $b=\min_{k<l}|b_k-b_l|>0$. For each interfragment pair the difference between its Coulomb kernel and $(L|b_k-b_l|)^{-1}$ has absolute value at most $2A/[Lb(Lb-2A)]$ for $Lb>2A$, by the reverse triangle inequality. Summing over pairs and patterns gives a uniform error at most $\binom N2\,2A/[Lb(Lb-2A)]$ in replacing the cross energy by $C(p)/L$. Inserting a decoupled minimizer with least $C(p)$ bounds the upper limit of $L(F_s^{(N)}-B_s)$ by that minimum. In the ensemble case there is also a uniform finite-$L$ approximation: minimizing the objective in \eqref{eq:fragment} plus $C(p)/L$ gives a value within $\binom N2\,2A/[Lb(Lb-2A)]$ of the full search. Indeed the deletion and product constructions preserve $p$, so this perturbed objective has exactly the same minimum as the deleted-form search plus the occupation observable. Conversely full minimizing states, transported to the reference placement, have deleted-form costs in $[B_s,B_s+O(L^{-1})]$ by positivity and the trial bound. On any sequence realizing the lower limit, compactness yields a subsequence converging to a deleted-form minimizer with occupation law $p_*$. Its occupation probabilities converge, so $C(p)\to C(p_*)$. The nonnegative deleted-form excess and the uniform kernel estimate give $\liminf L(F_s^{(N)}-B_s)\ge C(p_*)$. This proves the expansion.
+\end{proof}
+
+\subsection{Dual potentials on the fragments}
+\begin{theorem}[Fragment duality \proved]\label{th:fragdual}
+Let $E^{(j)}(v)$ be the usual whole-space $j$-electron energy infimum, with $E^{(0)}(v)=0$. Then
+\[
+ \mathfrak F_N(\mathbf n)=
+ \sup_{\mathbf v\in(X^*)^K}
+ \left\{\min_{m\in\mathcal M}\sum_k E^{(m_k)}(v_k)
+                    -\sum_k\langle v_k,n_k\rangle\right\}.
+\]
+The fields here are independent fragment variables. The same formula holds with $E^{(j)}(v_k)$ replaced by the energy infimum over normalized form vectors vanishing a.e.\ outside $K_k^j$.
+\end{theorem}
+\begin{proof}
+First allow arbitrary inputs $\mathbf h\in X^K$, use \eqref{eq:fragment} without carrier restrictions, and set the value to $+\infty$ for an empty search. This extends $\mathfrak F_N$. Mixtures of joint laws and of the associated subnormalized local states preserve the affine constraints and add their costs with the same weights. Thus the extension is convex. It is proper by Lemma~\ref{lem:occupation} and nonnegative. For norm lower semicontinuity suppose $\mathbf h^{(l)}\to\mathbf h$ in $X^K$ with finite lower limit of the costs. Along a subsequence realizing that limit, use ensembles of bounded cost within $1/l$ of it. Repeat Lemma~\ref{lem:fragcompact}'s compactness argument: each positive limiting sector weight bounds its normalized density by a constant times $h_k^{(l)}$, and $L^1$ convergence makes these nonnegative functions uniformly tight. The kinetic bound and Lemma~\ref{lem:compact} give convergence for those sectors. Zero limiting weights give vanishing weighted $L^1$ mass. The limit states therefore realize $\mathbf h$ at cost at most the liminf. Convexity and separation also give weak lower semicontinuity.
+
+For fixed $\mathbf v$, take the infimum of $\mathfrak F_N(\mathbf h)+\sum_k\langle v_k,h_k\rangle$ over \emph{all} $\mathbf h$. The resulting objective is an average of the pattern energies with common local states for equal $(k,j)$, bounded below by $\min_m\sum_k E^{(m_k)}(v_k)$. Conversely concentrate on one minimizing pattern and choose independent normalized trial vectors in each sector within $\epsilon/K$ of the respective energy infima. Their densities are admissible and the cost is at most this minimum plus $\epsilon$. Sending $\epsilon\downarrow0$ gives the conjugate with the sign in the display. Apply the boxed biconjugation theorem in Section~\ref{sec:duality} to the product Banach space, whose continuous dual is $(X^*)^K$.
+
+For the confined version restrict each $h_k$ to vanish off $K_k$. This is a norm-closed linear support condition on the densities; its intersection with the domain yields a proper lower-semicontinuous convex functional. At the stated query it has the same value, because nonnegative barycenters force every positive-weight component to vanish outside the carrier. The identical conjugate calculation now gives the confined Rayleigh infima. The definition by zero extension does not require equality with the Dirichlet space of the carrier's interior.
+\end{proof}
+
+\begin{corollary}[Sub-unit fragments, pure agreement and rate \proved]\label{cor:subunit}
+If every $q_k\le1$, then
+$\mathfrak F_N=\mathfrak F_N^{\mathrm{LL}}=\sum_k\TW[n_k]=\TW[n^R]$.
+For $R_k=Lb_k$ their common first-order coefficient is the finite linear program
+\[
+ \min_{\substack{p_S\ge0,\ \sum_Sp_S=1\\
+                  \sum_{S\ni k}p_S=q_k\ (1\le k\le K)}}
+       \ \sum_{S:\,|S|=N}p_S\sum_{\{k,l\}\subset S}\frac1{|b_k-b_l|},
+\]
+where $S$ runs over $N$-element subsets. At every placement both searches lie between the dissociation value and this value plus $\binom N2/\rho$. Moreover for $N\le2$ the two fragment functionals agree for \emph{all} fragment charges. The order $\rho^{-1}$ of the uniform estimate cannot be improved.
+\end{corollary}
+\begin{proof}
+At each $k$ the Hilbert-valued norm estimate of Lemma~\ref{lem:ho}, applied to the vector with components $\sqrt{a_{kj}r_{kj}}$, gives $\TW[n_k]\le\sum_j a_{kj}\TW[r_{kj}]$. The same lemma bounds each local search below by its kinetic expression. Disjoint support yields $\sqrt{n^R}=\sum_k\sqrt{n_k(\cdot-R_k)}$ and exact addition of $\TW$: gradients of the zero extensions vanish off their respective closed carriers. For the upper bound use the zero--one law of Lemma~\ref{lem:occupation}. A positively occupied group uses its unit orbital $\sqrt{n_k/q_k}$ in a fixed spin state with probability $q_k$, yielding total internal cost $\sum_k\TW[n_k]$. Apply Theorem~\ref{th:fragment}. In any decoupled minimizer the kinetic energy is already at least $\sum_k\TW[n_k]$. Thus its intrafragment repulsion vanishes. Since this multiplier is strictly positive whenever a carrier contains a pair, all its patterns are binary. Conversely \emph{every} probability on the $N$-element subsets with the required marginals gives the same minimizing product construction, by mixture or pure superposition. Substitution in Corollary~\ref{cor:firstorder} proves the finite program. For $N=2$, $K=3$, each pair has probability one minus the complementary charge. For equally spaced collinear centers with adjacent spacing one and charges $(7/10,3/5,7/10)$ the coefficient is $4/5$.
+
+With four half charges the leading coefficient can select among distinct optimal laws. For centers at $0,1,3,8$ on a line write $p_{ij}$ for the six pair probabilities. Adding the equal-degree equations for $i,j$ and subtracting those for their complementary pair $k,l$ gives $2p_{ij}=2p_{kl}$. Thus the laws are precisely mixtures of the three matchings, each pure matching-law giving weight $1/2$ to each of its two edges. Their coefficients are $(1+1/5)/2=3/5$, $(1/3+1/7)/2=5/21$ and $(1/8+1/2)/2=5/16$. The exact coefficient is $5/21$.
+
+For $N=2$ there is also equality of the pure and mixed \emph{isolated} two-particle searches at arbitrary density. Indeed for a spectral ensemble $(p_l,\psi_l)$ put
+$u(x,y)=(\sum_{l,s_1,s_2}p_l|\psi_l(x,s_1,y,s_2)|^2)^{1/2}$.
+It is symmetric, normalized, and belongs to $H^1(\R^6)$ with kinetic energy at most the ensemble kinetic energy by the Hilbert-valued norm estimate. Multiply by a normalized antisymmetric two-spin singlet. The resulting pure state has the same joint spatial law, hence the same density and Coulomb expectation. One-electron and vacuum equality were already established. Lemma~\ref{lem:fragcompact} now applies for $N\le2$ without any occupancy restriction.
+
+To see sharpness, use two unit blobs of radius $a$ in balls with center distance $\rho+2a$. The diameter of their union is $\rho+4a$. Every admissible pair has separation at most this diameter. Thus the energy excess over $\mathfrak F_2=\TW[n^R]$ is between $1/(\rho+4a)$ and $1/\rho$ for either search. Multiplying by $\rho$ and taking the limit gives one.
+\end{proof}
+
+\subsection{What is interpolated when a charge varies?}
+\begin{theorem}[Two-fragment convex envelope in the charge \proved]\label{th:chargeroof}
+Let $q$ denote the charge of the first of two fragments and $N-q$ that of the second. At prescribed densities \eqref{eq:fragment} is the attained convex envelope in the \emph{pair of densities} of the sector costs $F_{\mathrm L}^{(j)}(r)+F_{\mathrm L}^{(N-j)}(s)$ at masses $(j,N-j)$. If the densities can relax at fixed $q$ in given fields $v_A,v_B$, the exact energy profile is the lower convex hull of the finite array
+\[
+ c_j=E_A^{(j)}(v_A)+E_B^{(N-j)}(v_B),\qquad 0\le j\le N .
+\]
+Here one may use whole-space energies or the confined energies of Theorem~\ref{th:fragdual}, with the same choice for the density relaxation.
+\end{theorem}
+\begin{proof}
+A pattern is uniquely $(j,N-j)$. Thus an occupation law is a probability $p_j$ of mean $q$, and $\mathbf n$ is its barycenter of the sector density pairs. Combining multiple terms at the same $j$ with convexity of each isolated ensemble cost gives precisely \eqref{eq:fragment}; conversely every term family there is already such a finite convex combination. If only the masses are fixed, take the infimum of the internal plus linear field cost over the sector densities. Each positively weighted pair can approach $c_j$ independently by the variational principle. The infimum therefore equals $\min\{\sum_j p_jc_j:\sum p_j=1,\sum j p_j=q,\ p_j\ge0\}$. A linear minimum on this compact polytope occurs at a vertex. Three or more positive weights would allow a nonzero perturbation preserving both constraints, in both signs, hence cannot be a vertex. The minimum is thus the least interpolated value on any chord spanning $q$, including a singleton at integer $q$. If $c_{j+1}-c_j$ are nondecreasing, consecutive chords give the profile by convexity of their polygonal interpolant. More generally, at an interior integer $j$ define
+\[
+ l_j=\max_{i<j}\frac{c_j-c_i}{j-i},
+ \qquad u_j=\min_{i>j}\frac{c_i-c_j}{i-j}.
+\]
+If $l_j<u_j$, the line through $(j,c_j)$ of any slope in $[l_j,u_j]$ lies below all the data, with a left contact at the maximum and a right contact at the minimum for the respective extremal slopes. The hull therefore goes through this integer with left derivative $l_j$, right derivative $u_j$ and strict outward jump. Nonaffinity of a sequence alone would not force a jump at every integer.
+\end{proof}
+There is likewise exact linear interpolation of \emph{specified} density pairs if two minimizing sectors realize the endpoint densities in common fixed potentials and a line supports both of their entries $c_i,c_j$ from below. Mixing their states gives an upper bound equal to the chord including the linear external energy; the relaxed lower hull gives the reverse bound along the same density-pair segment. Subtract the affine external energy. Such a common supporting field is a sufficient hypothesis.
+
+\begin{theorem}[Fixed-shape kink and failure of a universal chord rule \proved]\label{th:chargekink}
+Let $N=2$ and fix compactly supported probability shapes $\sigma,\tau$ with square roots in $H^1$ and carrier diameters $d_A,d_B>0$. The convex function $h(q)=\mathfrak F_2(q\sigma,(2-q)\tau)$ has a derivative jump of at least $d_A^{-1}+d_B^{-1}$ at $q=1$. In general it is strictly below the chord of its integer values at some noninteger $q$.
+\end{theorem}
+\begin{proof}
+Allow an empty fragment at an endpoint by putting it in the vacuum; the compactness and convexity arguments above apply verbatim. Set $t(q)=q\TW[\sigma]+(2-q)\TW[\tau]$. For $q\ge1$ the probability of two electrons in $A$ is at least $q-1$ since its occupation $Z$ obeys $Z\le1+\one_{Z=2}$. Those pairs cost at least $1/d_A$ in the decoupled search. The sector kinetic costs are at least $t(q)$ by the norm argument of Corollary~\ref{cor:subunit}. For $q\le1$ the other fragment gives the analogous bound. Thus
+\[
+ h(q)-t(q)\ \ge\ (q-1)_+/d_A+(1-q)_+/d_B,\qquad h(1)=t(1).
+\]
+Convexity and finiteness give finite one-sided derivatives at this interior point. Subtracting the affine $t$ and using the two bounds yields the stated jump.
+
+For a concrete failure of straight-line interpolation take $\sigma$ to consist of two disjoint equal-radius probability bumps with respective weights $3/4,1/4$, center separation $L=26a$ and radii $a>0$. Let $\tau$ be a single such unit bump. At $q=2$ the first small ball has charge $3/2$, giving $\Pr(Z=2)\ge1/2$ there and $h(2)-t(2)\ge1/(4a)$. At $q=4/3$ the three individual charges are $1,1/3,2/3$. Place the second fragment so far from the first that all three individual balls have mutual support distance at least $L-2a$. The sub-unit trial for these three balls has energy at most $t(4/3)+1/(L-2a)$. The lower bound of Theorem~\ref{th:fragment} for the grouping into \emph{two} fragments therefore gives $h(4/3)-t(4/3)\le1/(24a)$. Linear interpolation between $h(1)$ and $h(2)$ would give an excess at least $1/(12a)$. This strict inequality disproves the fixed-shape chord assertion under compact support alone.
+\end{proof}
+Sector particle numbers are integers even when prescribed fragment charges are fractional. The coupling of those numbers enforces the exact total, and the sector densities may relax separately. Degenerate local spin states may enter the reduced ensembles; the present constraints prescribe only spin-summed densities. The distinction between the charge-relaxed hull and a fixed-shape path matters for interpreting fractional-charge tests of approximate functionals. For relaxed charges, curvature across a straight segment measures a delocalization or localization error, depending on its sign. At dissociation a superposition or mixture of integer configurations can share one prescribed scalar density, the source of static correlation in the elementary two-fragment example. The fractional-number ensemble principle provides the historical comparison. \cite{PPLB1982} In Theorem~\ref{th:finiteorder}, every proper subset of relocations can be grouped into separated fragments of charge at most one. Corollary~\ref{cor:subunit} recovers its upper bound directly. At the all-near corner at least $kq-1$ of the probability is forced to contain an intracluster pair, giving exactly the remaining lower bound in that proof. This explains the nonzero mixed difference without any approximation to a matching problem.
+
+\input{pure-fragments}

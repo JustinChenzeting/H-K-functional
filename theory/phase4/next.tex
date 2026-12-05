@@ -1,0 +1,137 @@
+\section{An extensive bound at constant density on a cubic torus}
+\label{sec:hom-periodic}
+Let $\mathbb T_L^3=\R^3/(L\mathbb Z)^3$, with volume $V=L^3$ and
+geodesic distance $d$. We take the periodic Coulomb potential $w_L$
+to be the mean-zero Poisson Green function
+\[
+ -\Delta w_L=4\pi(\delta_0-V^{-1}).
+\]
+Write $W_L(X)=\sum_{i<j}w_L(x_i-x_j)$, $U_L(P)=\int W_L P$, and
+$D(P)=\tfrac12\int|\nabla\sqrt P|^2$. Let $B^\lambda$ be the infimum
+of $D+\lambda U_L$ over symmetric probabilities with square root in
+periodic $H^1$ and uniform probability marginals. Let $F^\lambda$
+be the spin-$\tfrac12$ fermionic ensemble minimum of $T+\lambda W_L$
+at the same one-body density $\bar n=N/V$. All volume integrals use
+Lebesgue measure on the torus. An additive constant in $w_L$ shifts
+the two energies equally.
+
+\begin{theorem}[Separation at homogeneous density \proved]\label{th:hom-periodic}
+For every $N\ge2$, $L>0$ and $\lambda\ge0$, there is an admissible
+bosonic plan $P$ with
+\[
+ D(P)+\lambda U_L(P)\le B^\lambda+C N\bar n^{2/3},
+ \qquad P\!\left(\min_{i<j}d(x_i,x_j)\le\bar n^{-1/3}/8\right)=0.
+\]
+In particular, for $N\ge3$ and $d_{1,2}$ the distance from the first
+particle to its second-nearest neighbor,
+$\Pr_P(d_{1,2}<r)\le512(r\bar n^{1/3})^3$ for every $r>0$.
+The same construction gives
+$0\le F^\lambda-B^\lambda\le C N\bar n^{2/3}$.
+One may take $C=512\|\nabla g\|_2^2$ for any fixed real
+$g\in C_c^\infty(B_1(0))$ with $\|g\|_2=1$.
+\end{theorem}
+
+\begin{proof}
+\emph{Localization.} Write $\ell=\bar n^{-1/3}$, $R=\ell/2$ and
+$a=R/16$. A minimizing nonnegative bosonic amplitude $s=\sqrt{P_0}$
+exists: $w_L$ is bounded below, compactness on the torus gives strong
+$L^2$ convergence along a minimizing subsequence, and Fatou and weak
+gradient lower semicontinuity give attainment. The marginal and symmetry
+pass to the limit. Here $w_L$ is smooth off zero and differs from
+$1/|x|$ by a smooth function near zero, by its Poisson equation.
+Periodize $g_a(x)=a^{-3/2}g(x/a)$ and for
+$Y=(y_1,\ldots,y_N)$ put
+$u_Y(X)=s(X)\prod_i g_a(x_i-y_i)$. Since $a<L/2$, integrating in $Y$
+gives $\int|u_Y(X)|^2\dd Y=s(X)^2$. Expanding derivatives also gives
+\[
+ \int\tfrac12\|\nabla u_Y\|_2^2\dd Y
+ =D(P_0)+\frac{N}{2a^2}\|\nabla g\|_2^2 .
+\]
+Each cross term vanishes by $\int g_a\nabla g_a=0$. The averaged
+interaction is exactly $U_L(P_0)$. Thus some $Y$ with $\|u_Y\|_2>0$
+has normalized amplitude $u=u_Y/\|u_Y\|_2$ of total energy at most
+$B^\lambda+512\|\nabla g\|_2^2 N/\ell^2$. Its $i$th coordinate is
+supported in the closed ball of radius $a$ about $y_i$.
+
+\emph{Translation of the labeled packets.} Translate the coordinates of
+$u$ separately and minimize their total Coulomb expectation over the $N$
+translation vectors on the torus. The minimum exists. Indeed $w_L$ is
+lower semicontinuous with value $+\infty$ at zero and bounded below,
+so Fatou in the untranslated variables gives lower semicontinuity on a
+compact parameter space. The initial expectation is finite, by the
+three-dimensional Coulomb form bound applied in each coordinate
+(the local Hardy inequality with a cutoff suffices on the torus).
+Translations preserve the kinetic energy. Write $v$ for the translated
+amplitude and $z_i$ for its packet centers.
+
+For $0<R<L/2$, the spherical average $M_R$ over translations of length
+$R$ satisfies, almost everywhere,
+\[
+ M_R w_L(z)-w_L(z)
+ =\frac{2\pi R^2}{3V}
+  -\left(\frac1{d(z,0)}-\frac1R\right)_+ .
+\]
+To see this, lift the radius-$R$ ball about $z$ to Euclidean space.
+It contains at most one lattice pole. Subtract the particular solution
+$(2\pi/3V)|x-z|^2$ and the Coulomb kernel of that pole if present.
+The remainder is harmonic on the ball. The spherical mean of the
+pole's kernel is $1/R$ for a pole inside the sphere, by Newton's
+shell identity (integrate in the polar angle). This gives the formula,
+also for almost every center when the sphere misses every pole.
+
+At the minimizing translations, moving coordinate $i$ by a uniform
+radius-$R$ shift has nonnegative mean energy change. Only its $N-1$
+pair interactions change. Consequently
+\[
+ \sum_{j\ne i}\int |v(X)|^2
+ \left(\frac1{d(x_i,x_j)}-\frac1R\right)_+\dd X
+ \le \frac{2\pi(N-1)R^2}{3V}<\frac1R ,
+\]
+where $2\pi(N-1)R^3/(3V)=(\pi/12)(1-1/N)<1$.
+If $d(z_i,z_j)\le R/2-2a$, the corresponding particle distance would
+be at most $R/2$ throughout the support of $v$. This single pair would
+contribute at least $1/R$, a contradiction. Thus every interparticle
+distance on the packet product exceeds $R/2-4a=\ell/8$. The optimized
+packet has Coulomb expectation no larger than the localized trial's,
+also when $\lambda=0$.
+
+\emph{Restoring the uniform marginal.} Average $|v|^2$ over all label
+permutations and a common uniform translation to obtain $P$. This makes
+$P$ symmetric with uniform marginals, keeps the distance exclusion and
+preserves the Coulomb expectation. Its Fisher cost is at most
+$\tfrac12\|\nabla v\|_2^2$: take the pointwise Hilbert norm of the array
+of translated and permuted amplitudes with normalized averaging measure
+and apply the norm gradient inequality. This proves the first bound.
+Below $\ell/8$ the tagged tail vanishes; above it the displayed bound
+follows from probability at most one.
+
+The final packet balls are pairwise disjoint. Antisymmetrize $v$ with
+all spins up by summing its signed label permutations divided by
+$\sqrt{N!}$. The permuted packet products have disjoint supports, so
+the spinor is normalized and has exactly the same kinetic and Coulomb
+energies as $v$. Mixing its common translations gives a fermionic
+ensemble at the prescribed uniform density and proves the upper gap
+bound. The norm gradient inequality applied to any fermionic ensemble
+gives the bosonic lower bound.
+\end{proof}
+
+Separation of minimizers by a Newton-ball argument is classical for
+classical Coulomb and Green energies: Lieb's argument for jellium is recorded
+in \href{https://arxiv.org/abs/2202.09240}{Lewin, Lemma~25}, and Criado del Rey
+proves $cN^{-1/3}$ separation for discrete Green-energy minimizers on the
+cubic torus (\href{https://arxiv.org/abs/1901.00779}{Thm.~1.4}). Ciccariello
+used antisymmetrized disjoint cell orbitals as crystal trial states
+(\href{https://arxiv.org/abs/0806.0994}{arXiv:0806.0994}). Here the translated
+packets keep the correlations of a localized \emph{quantum} bosonic minimizer
+and their Coulomb expectation can only decrease; this is what makes the error
+uniform in the coupling without assuming a crystal. We found no earlier
+bound on the finite-volume fermion--boson difference uniform in both $N$ and
+$\lambda$.
+
+The argument uses the constant smooth part of $\Delta w_L$ away from
+a lattice pole. The reciprocal of the minimum-image distance used in
+the lattice experiments has additional distributional terms at the
+faces of the periodic cell. The spherical mean formula here is specific
+to the periodic Poisson interaction. Common translation restores a
+constant marginal; an inhomogeneous prescribed marginal still requires
+a different construction.

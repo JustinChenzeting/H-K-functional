@@ -1,0 +1,54 @@
+# VE R4 — collective redistribution and the localized competitor
+
+**[Proved here]** TA's $p^{5/3}k^4/R^2$ lower bound on $N I[n]$ is correct. The gain over $p^{8/3}$ comes from retaining the exact mass $N$ of *each conditional branch* in one interpolation factor. TB proves two different count-event payments. The smooth-mark proof reaches $N\le q^{2/3}k^{7/3}$ with $\lambda R\ge k^{-7/3}$. The sharp-event, conditional Lieb–Oxford proof reaches $N\le qk^{7/3}$ at every $\lambda>0$.
+
+**[Numerical only]** For the round-3 chamber mark, the interacting minimizer had lower cross energy than the count-conditioned product at all three couplings. At $\lambda=256$ the values were **0.151193 versus 0.154143**. The board inequality held before spending any of the marking allowance. This sign persisted on the finer grid.
+
+## TA R2
+
+**[Proved here] Two-row lemma, lines 11–53.** Let $T=U_A+U_B$, $D_{AB}=D(n_A,n_B)$, and $p=\delta\le1/2$. A uniform split of the pooled $2N$ positions into two size-$N$ rows retains each unordered pair with probability $s=(N-1)/(2N-1)$. The combined new interaction is $s(T+D_{AB})$; row independence gives the cross term even if the individual branches have internal correlations. Removing and inserting weight $p$ per row preserves the empirical one-body measure. Joint permutation, marginal contraction and mixing bound the kinetic increase by $\kappa$, including label resolution. Exact minimality gives $(1-s)T\le sD_{AB}+\kappa/(\lambda p)$. The two coefficients after division are exactly $1-1/N$ and $2-1/N$.
+
+**[Proved here] Exponent audit, lines 48–66.** Branchwise Lieb–Oxford and the preceding inequality give
+$$
+\tfrac12D(n_A-n_B,n_A-n_B)+N^{-1}D_{AB}
+\le C_{\rm LO}\sum_{s=A,B}\int n_s^{4/3}+(2-1/N)\kappa/(\lambda p).
+$$
+For *each* branch, $w_s n_s\le n$, $w_s\ge p$, and $\int n_s=N$. Therefore
+$$
+\int n_s^{4/3}=\int n_s^{1/2}n_s^{5/6}
+\le \sqrt N\,(\int n_s^{5/3})^{1/2}
+\le \sqrt N\,p^{-5/6}I[n]^{1/2}.
+$$
+The direct substitution $n_s^{4/3}\le p^{-4/3}n^{4/3}$ loses the branch mass and indeed gives $p^{8/3}$ after squaring. For a unit cutoff on the chamber, the assumed $I[n]=o(pk^{5/3}/R^2)$ implies $n_B(2B_R)\le C R^{6/5}I[n]^{3/5}=o(k)$ since $1-p\ge1/2$. Thus the tested charge is at least $k-o(k)$, and Coulomb duality with $\|\nabla\eta\|_2^2\le CR$ gives $D(n_A-n_B,n_A-n_B)\gtrsim k^2/R$. Absorb the assumed $o(k^2/R)$ splitting term. Squaring gives **$NI[n]\gtrsim p^{5/3}k^4/R^2$**. Writing $I[n]=\epsilon pk^{5/3}/R^2$ forces $N/(p^{2/3}k^{7/3})\gtrsim1/\epsilon\to\infty$. The charge argument needs the mean branch mass in the specified fixed ball to be at least $k$.
+
+**[Proved here] Scope of the examples.** Replacing $N$ by the active block size requires a common spectator law *independent of the active block in each branch*. Equal spectator densities alone do not preserve the original active–spectator interaction. In the explicit shell example, $m/(4S)-O(m/T)\ge k/R$ for large $k$ whereas the shell self-energy is $\gtrsim k^3/R$. The cross-branch energy is at most $mk/S+CN^2/T=O(k^2/R)$. The four disjoint masses and widths indeed give $J[n]=O(R^{-2})$, and the independent, disjoint assignments give $\kappa=0$. The geometry defeats the one-tag test and fails the full-row necessary condition.
+
+## TB R2
+
+**[Proved here] Collective exchange, (1)–(3).** Independent fair swaps at matching indices leave a given pair intact half the time. For unequal coins, the two new interactions average to $2D_{AB}/N^2$ per label pair, using branch symmetry. Summation, exact minimality and division by $1/2$ give TA's interaction comparison with coefficient 2 on $\kappa/(\lambda p)$. The positive $D_{AB}/N$ survives subtraction of the Hartree terms. For (2), test with $f=\sum_j(\int\eta_j\sigma)\eta_j/R_j$. Disjoint gradient supports give $\|\nabla f\|_2^2\le C\sum_j|\int\eta_j\sigma|^2/R_j$; cancellation proves the bound even for nested balls with disjoint transition annuli. The cutoff constant must be uniform. In (3), a mass imbalance of order $k$ therefore costs $k^2/R$. The unsmoothed two-branch payment uses $\lambda R\ge k^{-1/3}$. The separate single-scale conclusion also uses $v_r\|n\|_\infty\le1$ to identify $K_n(r)$ with $v_r\int n^2$.
+
+**[Proved here] Actual count, (4).** Let $q=P(\#B_R\ge k)$ and $m_0=n(2B_R)$. For $m_0\ge k/8$, Hölder pays directly. Otherwise $Z=\sum_i\eta(x_i)$ and the angle mark yield $q\le p\le2m_0/k\le1/4$. The branch contrast in $\int\eta n_s$ is at least $k/2-k/6=k/3$. Each coordinate gradient of $Z$ is just $\nabla\eta(x_i)$, and the angle slope is $O(1/k)$. Thus $\kappa\le C m_0/(k^2R^2)\le CT_W[n]/k^2$ by centered 3D Hardy. Equation (3) now forces either $I[n]\gtrsim p^{5/3}k^4/(NR^2)$ or $T_W[n]\gtrsim\lambda p k^4/R$. These pay $q k^{5/3}/R^2$ under $N\le q^{2/3}k^{7/3}$ and $\lambda R\ge k^{-7/3}$, respectively. The prompt's $N\le qk^{7/3}$ is sufficient and more restrictive for $0<q<1$. The alternative upper bound on $q$ in lines 116–120 follows by solving (3) separately for its two summands.
+
+**[Proved here] Second payment, (5).** The product trial has minimum kinetic energy at fixed density. Exact minimality at positive coupling implies $U(P)\le(1-1/N)D(n,n)/2$. For any finite measurable partition, classical Lieb–Oxford on each conditional law and expansion around $n=\sum_a w_a n_a$ give (5), including $D(n,n)/(2N)$. Only the *weighted* sum of branch Coulomb imbalances is bounded. Sharp events are legitimate because this step never differentiates the conditional amplitudes. Positive weights give $w_an_a\le n$, so all the displayed density integrals are finite. The classical indirect-energy estimate used here is [Imported]. [Lewin, Lieb and Seiringer, classical indirect Coulomb energy](https://jep.centre-mersenne.org/item/10.5802/jep.64.pdf#page=4)
+
+**[Proved here]** On the sparse binary count event, $\int\eta(n_A-n)\ge k-m_0$, so the variance costs $\gtrsim qk^2/R$. Each weighted allowance satisfies $w_a\int n_a^{4/3}\le w_a^{1/6}\sqrt{NI[n]}$. The complementary weight can be close to one. Consequently $I[n]\gtrsim q^2 k^4/(NR^2)$, which pays $q k^{5/3}/R^2$ for **$N\le q k^{7/3}$ with no lower bound on $\lambda R$**. For an arbitrary partition, the sum of $w_a^{1/6}$ is not uniformly bounded by the binary constant. This argument does not sum indefinitely many different decompositions. The Gaussian penalized example at the end is consistent: the density tangent selects $N g^2$, disjoint supports and Sobolev bound the number of marks carrying appreciable mass, and conditioning independent Poisson counts on total $N$ loses only $O(\sqrt N)$. Its small good-word probability alone gives no large energy lower bound.
+
+## Localized product on the four-particle grid
+
+**[Numerical only]** The main case repeats VE R3: 15 interior sites, $h=1/2$ on $(-4,4)$, $w(d)=(1+d^2)^{-1/2}$, and density $p(3C+S_f)+(1-p)(3D+S_n)$ at $p=0.05$. From left to right the four unit-mass sine-squared profiles occupy intervals split at $-2.25,-0.75,2.45$. Each is normalized separately on the grid. I used an independent one-body inside mark of probability $\sin^2\theta(x)$, with $\theta=\pi/2$ to the left of $-3.15$, zero to the right of $-1.35$, and a smooth transition centered at the chamber edge $-2.25$. In the transition use $\theta=(\pi/2)s((-1.35-x)/1.8)$, $s(u)=e^{-1/u}/(e^{-1/u}+e^{-1/(1-u)})$.
+
+**[Numerical only]** Let $U_\times$ count each unlike-mark pair once and let $H_\times=\sum_j w_jD(n_{\rm in}^j,n_{\rm out}^j)$. Conditional densities have masses $j$ and $4-j$; there is no factor $1/2$. $L_h$ is the measured kinetic increment from marking. The last column is the full energy increase of the product competitor after forgetting the marks.
+
+| $\lambda$ | $U_\times(P)$ | $H_\times$ | $U_\times-H_\times$ | $L_h/\lambda$ | Competitor energy increase |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0.14172698 | 0.14205931 | −0.00033232 | 0.15968331 | 0.00025742 |
+| 16 | 0.15154362 | 0.15482662 | −0.00328301 | 0.00961101 | 0.05204261 |
+| 256 | 0.15119252 | 0.15414343 | −0.00295092 | 0.00051447 | 0.67455845 |
+
+**[Numerical only]** At $\lambda=256$ the one-inside sector had weight 0.16787943 and contributed 0.15119250 and 0.15414341 to the two columns. The zero-inside sector, weight 0.83212055, contributes exactly zero. Repeating the chamber test on 11 and 19 sites gave signed differences of −0.005716 and −0.003385 at this coupling. All 36 comparisons across these grids, a rarer input ($p=0.01$ on 15 sites), and two additional mark geometries (a central split and a cloud window) had negative point estimates. A further scan of 78 smooth interval windows per coupling on the main grid also found no positive point estimate; some differences were as small as $7\times10^{-6}$. No universal sign is inferred.
+
+**[Numerical only] Validation.** I recovered the density-matched positive state from the full bosonic occupation-basis Legendre search. For each fixed mark string with $j$ inside, I took the two block marginals of its joint law, formed their independent product at the original string weight, and then summed all assignments. The reconstructed spatial law matched the target site masses to $1.8\times10^{-14}$. Its total interaction change equaled $H_\times-U_\times$ within $3\times10^{-12}$. Direct unlike-pair enumeration agreed with the original sector sum to the same tolerance. I computed $L_h$ from the marked amplitudes and independently from the loss in nearest-site hopping overlap, with bond factor $1-\cos(\theta_{s+1}-\theta_s)$. The two agreed within $2\times10^{-12}$. The largest finite-grid bosonic energy bracket was $8.1\times10^{-10}$ wide. A free product-state control gave cross differences below $5\times10^{-16}$ for all three marks.
+
+**[Proved here] Scope of the board seed.** At fixed mark count, block factorization preserves both within-group interactions, recovers the density after mixing, and contracts the marked Fisher energy. This yields $U_\times-H_\times\le L/\lambda$. For independent one-body amplitudes $(\sin\theta,\cos\theta)$, the continuum $L$ is $\tfrac12\int n|\nabla\theta|^2$. A genuinely configuration-dependent mark requires full configuration gradients. The comparison controls the *upper* side of the cross covariance. A negative cross covariance or a large count-dependent exterior density is compatible with it; cancellation of the global conditional Lieb–Oxford allowance needs another estimate. The small-coupling branch of th:t3f-repair is $C(I+\lambda P_4)$, with the kinetic-scale term present also at zero coupling.
+
+**Retro.** Retaining exact conditional mass resolves the exponent discrepancy. Reconstructing the whole product competitor checks the localized comparison independently of the two cross-energy sums and shows which count sector accounts for the observed difference.

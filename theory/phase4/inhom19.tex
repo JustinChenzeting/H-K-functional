@@ -1,0 +1,406 @@
+\section{Second neighbors and the cost of moving a member of a triple}
+\label{sec:t4d-triples}
+For spin-$\tfrac12$ only the second-nearest neighbour matters. This section controls it for up
+to five particles and shows where the triple test stops at six.
+
+\paragraph{Observable.}
+Lemma~\ref{lem:extensive-spin} gives a spin-$\tfrac12$ ensemble at
+the same spatial diagonal as a symmetric law $P$, with additional
+kinetic energy at most $C S_2(P)$, where
+$S_2(P)=\mathbb E_P\sum_i d_{i,2}^{-2}$ and $d_{i,2}$ is the distance
+to the second other particle. In a three-particle row of diameter $D_X$,
+$D_X/2\le d_{i,2}\le D_X$ by the triangle inequality.
+
+\begin{theorem}[An intrinsic triple test \textnormal{[Proved here]}]
+\label{th:t4d-trimer}
+Let $3\le N\le5$, let $n$ on $\mathbb R^3$ have mass $N$ and
+$\sqrt n\in H^1$, and put $I=\int n^{5/3}$. Write $R_m(x)$ for
+the least radius enclosing mass $m$. Set $r=R_1$ for $N=3,4$ and
+$r=R_{1/2}$ for $N=5$. At every $\lambda>0$, every exact bosonic
+minimizer $P$ satisfies, with universal constants,
+\begin{align}
+ \lambda\,\mathbb E_P\sum_i d_{i,2}^{-1}
+       {\bf1}_{d_{i,2}\le c r(x_i)}&\le CI,
+       \label{eq:t4d-triple-cost}\\
+ \mathbb E_P\sum_i\min\{d_{i,2}^{-2},\lambda^2\}&\le CI .
+       \label{eq:t4d-trunc}
+\end{align}
+Every weak limit of these exact minima at fixed $n$ as $\lambda\to\infty$
+has $d_{i,2}\ge c r(x_i)$ almost surely. At finite coupling there
+exists an exact-density trial $Q$ such that
+\begin{equation}\label{eq:t4d-hard}
+ D(Q)+\lambda U(Q)\le B^\lambda[n]+CI,\qquad
+ d_{i,2}\ge c R_{1/2}(x_i)\quad Q\text{-almost surely}.
+\end{equation}
+For $N=3$ the radius in \eqref{eq:t4d-hard} can be $R_1$.
+In particular $S_2(Q)\le CI$ without truncation.
+The fixed-$N$ gap bound already follows from
+Theorem~\ref{th:t3f-repair}; the assertions
+here describe local triple occupation and distinguish the exact
+minimum from the hard-exclusion trial.
+\end{theorem}
+
+\begin{proof}
+\emph{A selection rule for three points and one nearby donor.}
+Let $x_1,x_2,x_3$ be distinct, of diameter $D$, and let $y$ be any
+point. Write $r_i=|x_i-y|$, $A=\sum_i r_i^2$, and select $i$ with
+probability $r_i^2/A$. Then
+\begin{equation}\label{eq:t4d-four}
+ \sum_i\frac{r_i^2}{A}
+ \left(\sum_{j\ne i}\frac1{|x_i-x_j|}-\frac1{r_i}\right)
+ \ge \frac{c}{D}.
+\end{equation}
+The weighted term at $r_i=0$ is interpreted by continuity.
+If $r_{\max}>4D$, the removed interaction is at least $2/D$ for
+every $i$ and the added interaction is at most $1/(3D)$.
+Otherwise normalize $r_{\max}=1$. The numerator on the left is
+\[
+ \sum_{i<j}\left[\frac{r_i^2+r_j^2}{|x_i-x_j|}
+                         -\frac{r_i+r_j}{2}\right].
+\]
+Each bracket is nonnegative since $|x_i-x_j|\le r_i+r_j$.
+Make it lower semicontinuous at coincidences by assigning $+\infty$
+if the coincident radius is positive and zero if both radii vanish.
+On the compact normalized set the sum has a positive minimum.
+Indeed zero requires all radii equal and every pair of the three
+unit vectors $x_i-y$ antipodal, which is impossible.
+Restoring units and using $A\le3r_{\max}^2$ and $r_{\max}\le4D$
+gives \eqref{eq:t4d-four}.
+
+\emph{Paying for the source spectators.}
+For $3\le m\le5$ donor points $y_1,\ldots,y_m$ and a spectator $z$
+different from them, two indices $a,b$ can be reserved so that for
+every remaining $j$
+\begin{equation}\label{eq:t4d-guards}
+ F_{ab,j}:=\min\{2,|y_j-z|/|y_j-y_a|\}
+          +\min\{2,|y_j-z|/|y_j-y_b|\}\ge1+\gamma
+\end{equation}
+with a universal $\gamma>0$. Use value two for a zero denominator.
+Here is a compactness proof of the uniform margin. Start with the two
+points nearest to $z$. Each truncated ratio is at least $1/2$.
+If no uniform choice existed, take a sequence with the best minimum
+tending to one. Pass to fixed indices and take an offending survivor
+$j$ for the nearest pair. Translate $z$ to zero and normalize
+$|y_j|=1$. Equality in the limiting triangle inequalities forces
+$y_a,y_b$ to approach the antipode of $y_j$ and their radii to
+tend to one. Instead reserve $a,j$. Every survivor now has radius
+at least $1-o(1)$, since $a$ was a nearest point. A survivor of
+unbounded radius sees both truncated ratios tend to one. For a
+bounded survivor, each ratio is at least $1/2-o(1)$, and equality
+in both would force the two newly reserved, asymptotically opposite
+points to approach the same antipode. This contradiction proves
+\eqref{eq:t4d-guards}.
+
+The choice can be made with Sobolev amplitudes. Normalize in
+Euclidean norm the finite vector with components
+$(\min_{j\notin\{a,b\}}F_{ab,j}-1-\gamma/2)_+$, and use its
+squared components as probabilities. Its norm before normalization
+is at least $\gamma/2$. On the unsaturated part of a ratio its
+coordinate gradient has magnitude at most $C/|y_j-z|$ by the
+quotient rule. Thus the summed squared amplitude gradients are
+bounded by $C\sum_j|y_j-z|^{-2}$. The surviving donor's old
+repulsion from the two reserved points pays for its new repulsion
+$1/|y_j-z|$ from the specified spectator, by \eqref{eq:t4d-guards}
+with margin $\gamma/2$. Apply this step successively to distinct
+spectators, removing the two reserved candidates each time. One
+donor remains available if the initial pool size is at least
+twice the number of spectators plus one.
+
+\emph{Test at the exact minimum.}
+Take two independent rows $X,Y$ of law $P$. Fix a source triple of
+labels, tag its first point $x$, and write $D$ for its diameter
+and $r=r(x)$. The other $N-3$ source particles are spectators.
+Retain the triple for the test with probability
+$\sin^2\theta(D/r)$, using a smooth angle equal to $\pi/2$ up to
+$\alpha$ and zero from $2\alpha$ onward, for a small fixed $\alpha$.
+Independently mark donor coordinates conditionally on the positions
+with a smooth angle of $|y_j-x|/r$ equal to $\pi/2$ up to $1/4$
+and zero from $1/2$ onward. Given $X$, the expected number of marks
+is at most $\int_{B(x,r/2)}n$. For $N=3,4$ accept at most one mark;
+for $N=5$ require zero marks. The conditional probability of acceptance
+is at least $1/2$ in both cases. Unmarked donors are at distance
+at least $r/4$ from $x$, and on acceptance there are at least
+$2(N-3)+1$ of them.
+
+On the retained and accepted branch reserve two unmarked donors per
+spectator by the rule above. Take any surviving unmarked index, say
+the first, to enter the source row. If there is one marked donor at
+$y$, choose which triple member to exchange by the squared-radius
+rule \eqref{eq:t4d-four}. If there is none, choose the tagged member.
+All other branches do nothing. The old repulsion of the transferred
+donor from its reserved partners pays for its new interaction with
+every source spectator. The old source interactions with the other
+two triple members, less the new interaction with the marked donor
+if present, give mean gain at least $c/D$. Each remaining new pair
+connects a triple member to an unmarked donor and costs at most
+$(r/4-2\alpha r)^{-1}$. There are at most $N+1$ such pairs.
+The other removed interactions are nonnegative. Choose $\alpha$
+so the conditional gain is at least $c/(2D)$ throughout the gate.
+
+The combined empirical measure is unchanged. Choose one output row
+uniformly and symmetrize. As in \eqref{eq:t4b-vi}
+, twice the possible increase of the trial
+kinetic energy is at most half the mean sum of the squared gradients
+of the splitting amplitudes, weighted by the probabilities of their
+parent branches. This follows by splitting the two-copy amplitude,
+permuting within branches, projecting to row marginals and mixing.
+The source and donor angles cost at most $C\mathbb E r(x)^{-2}$:
+$r$ is $1$-Lipschitz, $D$ is $\sqrt2$-Lipschitz, and $N\le5$.
+The charge-selection vector $(|x_i-y|)_{i\in\mathrm{triple}}/\sqrt A$
+has squared gradient sum at most $6/A$. Together with the reservation
+steps this costs at most $C\mathbb E\sum_{ij}|x_i-y_j|^{-2}$.
+These are independent-row cross distances, even though the costs
+on a selected branch can be large. Their mean sum is
+$\iint n(u)n(v)|u-v|^{-2}\,du\,dv\le C I$: integrating out to
+radius $s$ costs at most $Cs\mathcal M n(u)$ by shells and the
+remainder costs at most $N/s^2$. Optimize, then use H\"older and
+the $L^{5/3}$ maximal inequality \textnormal{[Imported]}, with $N\le5$.
+The amplitudes extend across cross coincidences in the weighted
+kinetic estimate by cutting off at distance $\varepsilon$; the
+extra cost there is dominated by the just-integrable cross
+inverse squares and tends to zero. Finally
+$\int n R_m^{-2}\le C m^{-2/3}I$ follows from
+$m\le |B(0,R_m)|\mathcal M n$ by the same maximal inequality.
+
+Exact minimality now gives
+$\lambda\mathbb E[D^{-1}{\bf1}_{D\le\alpha r(x)}]\le CI$.
+For each tag whose second neighbor lies within $\alpha r(x)/2$,
+the triple formed with its first two neighbors has diameter at most
+$2d_{i,2}$. Summing the finitely many labeled tests proves
+\eqref{eq:t4d-triple-cost}. On this close event,
+$\min(d_{i,2}^{-2},\lambda^2)\le\lambda/d_{i,2}$.
+Elsewhere use $C/r(x_i)^2$. This gives \eqref{eq:t4d-trunc}.
+At fixed density the strict close event with its positive inverse
+distance weight is lower semicontinuous (with infinite weight at
+a triple coincidence). The weak-limit assertion follows from
+\eqref{eq:t4d-triple-cost}.
+
+\emph{Hard exclusion in a trial.}
+Use $h=R_{1/100}$ and a small fixed $\delta>0$. The variable-radius
+cover proof of Theorem~\ref{th:t3-localization}
+gives a smooth square partition with support balls
+$B(b,\delta h(b))$ and summed squared gradients bounded by
+$C_\delta/h(x)^2$: use a disjoint family at radius $\delta h/8$,
+dilate to cover, and normalize the bumps. The Lipschitz bound on
+$h$ ensures comparable sizes on intersections and bounded overlap.
+Independent marking costs $CI$. Minimize at the prescribed
+marked one-body marginals $n\chi_b^2$. Existence follows by the
+marked compactness argument of Theorem~\ref{th:t3b-exclusion}
+. This minimum is at most $B^\lambda[n]+CI$.
+
+Fix source marks, with triple tag center $b$ and
+$t=R_{1/2}(b)$, using $t=R_1(b)$ when $N=3$. Suppose the other
+two triple centers are within $\alpha t$ of $b$. Require every
+donor center to lie outside $B(b,t/3)$ and outside
+$B(c,h(c)/3)$ for each spectator center $c$. The supports of the
+excluded marks lie in $B(b,t/2)$ and $B(c,h(c)/2)$ respectively
+for small $\delta$, by the Lipschitz bound. Their total expected
+donor count is at most $1/2+2/100<1$ when there are spectators.
+For $N=3$ the only excluded mass is strictly less than one by the
+definition of $R_1$. Hence this donor event has positive probability
+for every such source string. The actual donor points are then at
+distance at least $t/4$ from $b$, and the source triple has diameter
+at most $C(\alpha+\delta)t$.
+
+Reserve the donor pairs in \eqref{eq:t4d-guards} using centers
+alone. The strict margin persists for actual coordinates for
+sufficiently small $\delta$. Indeed if $d$ is any donor center
+and $c$ is a spectator center, the changes in their separation vector
+have norm at most $\delta(h(c)+h(d))\le7\delta|d-c|$.
+A truncated ratio $\min(2,|v|/|v-u|)$ changes by $O(\delta)$
+under such relative perturbations of $u,v$: for $|u|>3|v|$
+the denominator is comparable to $|u|$, and otherwise divide by
+$|v|$ and use the Lipschitz property of the truncated reciprocal.
+Take $\delta$ small compared with the margin and $\alpha$.
+Swap a fixed triple member with a surviving donor. Its old two
+triple interactions save at least $2/D$, the reserved donors pay
+for the spectators, and all remaining new interactions cost $C/t$.
+For small $\alpha,\delta$ this saves strictly positive Coulomb
+energy. Every decision now depends only on discrete marks, so the
+swap of complete marked coordinates preserves the prescribed
+marked marginals and adds zero kinetic energy. For $\lambda>0$
+the marked minimum therefore gives these source strings probability
+zero. If $d_{i,2}\le c R_{1/2}(x_i)$ (or $cR_1(x_i)$ at $N=3$),
+the tag and its two neighbors necessarily have centers of the
+excluded kind, by Lipschitz continuity and the support sizes.
+For example $|b-x_i|\le\delta h(b)\le\delta t$, so the radii
+$t$ and $R_{1/2}(x_i)$ are comparable for the half-mass test,
+and likewise for the unit-mass test. Forgetting the marks proves
+\eqref{eq:t4d-hard} and its moment bound. At zero coupling one
+can also take a weak limit of these trials as $\lambda\downarrow0$:
+fixed-density tightness, Fisher lower semicontinuity, the closed
+hard constraint and $B^\lambda[n]\to T_W[n]$ give the same conclusion.
+\end{proof}
+
+\begin{corollary}[The full moment for a ground state in a trap
+\textnormal{[Proved here]}]\label{cor:t4d-submean}
+Let $3\le N\le5$, $\lambda>0$, and let $P=|\psi|^2$ be the law of
+a normalized bosonic ground state with energy $E_\lambda$ for
+$-\frac12\Delta_X+\sum_i v(x_i)+\lambda U(X)$. Suppose $v$ is
+real and locally bounded, $v_0=\inf v>-\infty$, and
+$E_\lambda-Nv_0\le A\lambda^2$. At its density $n$ the exact
+minimum $P$ satisfies $S_2(P)\le C_A I[n]$. For every fixed
+such confining trap the constant is universal for all sufficiently
+large $\lambda$, with the threshold allowed to depend on the trap.
+\end{corollary}
+
+\begin{proof}
+The external potential energy is fixed at density $n$, so $P$ attains the
+constrained minimum (one can choose a real nonnegative ground
+amplitude, or use the diamagnetic inequality).
+Testing the weak eigenvalue equation against $\psi$ times a smooth
+compactly supported real test function and taking real parts gives,
+distributionally,
+\[
+ \Delta_X P=2|\nabla_X\psi|^2+
+      4\bigl(\textstyle\sum_i v(x_i)+\lambda U(X)-E_\lambda\bigr)P
+      \ \ge\ -4A\lambda^2P .
+\]
+Thus $P(X)e^{2\sqrt A\lambda t}$ is subharmonic in $(X,t)$.
+Apply the ball mean-value inequality \textnormal{[Imported]} at
+$(X,0)$ with radius $h=1/\lambda$. Integrating out $t$ bounds
+$P(X)$ by $C_Ah^{-d}\int_{B(X,h)}P(Y)\,dY$ for almost every
+$X$, where $d=3N$. Equivalently one can first mollify $P$ in $X$
+and pass to Lebesgue points.
+
+For distinct labels put $q_{ijk}=\max(|x_i-x_j|,|x_i-x_k|)$, so
+$d_{i,2}=\min_{j<k,\,j,k\ne i}q_{ijk}$. The function $q_{ijk}$ is
+$\sqrt2$-Lipschitz. The average of
+$q_{ijk}^{-2}{\bf1}_{q_{ijk}<h}$ over $B(Y,h)$ vanishes unless
+$q_{ijk}(Y)<3h$, and is at most $Ch^{-2}$. Indeed, fixing the
+other coordinates, the integral of $|x_i-x_j|^{-2}$ over a
+three-dimensional ball of radius $h$ is at most $4\pi h$.
+Integrate the preceding submean bound against these weights, then
+sum over labels and use $N\le5$. This gives
+\[
+ \mathbb E_P\sum_i d_{i,2}^{-2}{\bf1}_{d_{i,2}<h}
+ \le C_A h^{-2}\sum_i\Pr_P(d_{i,2}<3h)
+ \le 9 C_A\,\mathbb E_P\sum_i\min(d_{i,2}^{-2},\lambda^2).
+\]
+Above $h$ the inverse square already equals its truncation. Apply
+\eqref{eq:t4d-trunc}. For a fixed $v$, testing with a fixed smooth
+compactly supported product gives $E_\lambda-Nv_0\le C_v+C'_v\lambda$,
+so $A=1$ suffices eventually. The density here is the ground-state
+density of that trap at each coupling.
+\end{proof}
+
+\begin{proposition}[Six particles and the frozen spectators
+\textnormal{[Proved here]}]\label{prop:t4d-six}
+There are densities of mass six at positive couplings tending to
+infinity and positive-probability sets of an exact minimizer on which
+three source particles have pair distances comparable to
+$s=\sqrt\varepsilon\to0$ and $R_{1/2},R_1\asymp1$ there.
+Against an independent exact donor row, conditional on any such
+source row, even the best reassignment keeping the other three
+source particles in their row has expected Coulomb gain at most
+$C\varepsilon^2$. Allowing one of those three spectators to move
+instead gives an expected gain at least $c/s$. The probability
+assertion concerns the support of the exact minimizer.
+\end{proposition}
+
+\begin{proof}
+Fix three sites $z_1,z_2,z_3$ at distances between two and ten from
+the origin and from one another. At each site put two pocket centers
+$z_a\pm\varepsilon e_3$ with pocket radius $b=\varepsilon^4$.
+Let $G_0$ be the pair energy of the six centers, so
+$G_0=3/(2\varepsilon)+O(1)$. Use the external potential
+$|x|^2+M{\bf1}_{\mathrm{outside\ pockets}}$ with
+$\lambda=\varepsilon^{-12}$ and $M=\varepsilon^{-20}$.
+Harmonic confinement and positivity improvement give a positive
+bosonic ground state \textnormal{[Imported]}, as in the proof of
+Theorem~\ref{th:t4b-buffer}. Its law $P$ is an exact constrained
+minimum at its own density since the external energy is fixed by
+that density. Every nonempty open configuration set has positive
+probability.
+
+Compare with a symmetrized product of one smooth orbital in each
+pocket, all from one translated and dilated profile. Its kinetic
+energy is $O(b^{-2})$, its confinement energy is $O(1)$, and its
+mean interaction differs from $G_0$ by $O(b/\varepsilon^2)$.
+Consequently $\mathbb E U_Y\le G_0+C\varepsilon^2$, and the
+expected number outside the pockets is $O(\varepsilon^7)$.
+Call a donor good if every pocket contains one particle. A double
+occupancy costs at least $1/(2b)$, so the bad probability is
+$O(\varepsilon^3)$. On good donors $U_Y\ge G_0-C\varepsilon^2$.
+Subtracting their contribution from the upper bound gives
+\[
+                \mathbb E[U_Y{\bf1}_{\rm bad}]
+                         \le C\varepsilon^2 .
+\]
+Choose an open set of source rows with an approximately equilateral
+triple of side $s$ near the origin, and one other particle within
+$b$ of each $z_a$. The pocket mass and the bound on mass outside
+give the asserted radius bounds at the triple positions.
+
+If $h\ge1$ donors enter the source row while its spectators stay,
+their new repulsion from the corresponding stationary particles
+is at least $h/(\varepsilon+2b)$ on a good donor. The largest
+possible loss of the old within-site donor interactions is
+$h/(2\varepsilon-2b)$, and intersite donor interactions cost
+$O(1)$. The original source interactions that can change total at
+most $C/s+C$. Thus every such exchange raises the energy for small
+$\varepsilon$. The identity has gain zero. On a bad donor the
+maximum gain is at most $C/s+C+U_Y$. The two bad-donor estimates
+prove the conditional upper bound.
+
+On a good donor, transfer both its particles at site $z_1$ into
+the source row and send the original source particle at that site
+and one central particle in the reverse direction. The donor pair
+retains its exact internal interaction in its new row. At all
+three sites the remaining within-site interactions are unchanged.
+Two central interactions of order $1/s$ are removed, and every
+new intersite or site--center interaction is uniformly bounded.
+Keeping the rows on bad donors proves the stated lower bound.
+Thus the obstruction is specific to keeping the source spectators
+in place. In particular it gives no lower bound on the exchange gap.
+\end{proof}
+
+\paragraph{Earlier examples under the second-neighbor test
+\textnormal{[Proved here]}, using the constructions indicated.}
+In Theorem~\ref{th:t3g-occupancy}, a branch
+of probability $p=s^2/k$ forces $k$ particles into $B(0,s)$ after
+any of the specified count-preserving repairs. For $k\ge3$ the open
+balls $B(x_i,d_{i,2}/2)$ have overlap at most two. Of three balls
+containing a common point, the one of largest radius would have
+both other centers strictly closer than its second neighbor.
+They lie in $B(0,2s)$ on the branch. Thus
+$\sum_i d_{i,2}^3\le Cs^3$ and Jensen gives
+$\sum_i d_{i,2}^{-2}\ge c k^{5/3}/s^2$.
+Triply coincident points give infinite moment directly. The branch
+still contributes at least $c k^{2/3}$ to $S_2$.
+The separate two-central-particle refresh in
+Proposition~\ref{prop:t3g-exterior} has
+a distant third particle. The two central points alone require no
+spin repair.
+
+In Theorem~\ref{th:t4b-buffer}, on the $k=2$ branch of the buffered example, the close
+central pair likewise contributes only bounded second-neighbor
+cost. Its construction also permits three central points forming
+a triangle of side comparable to $N^{-p}$ for any fixed $0<p<1$.
+In the proof take $k=3$ and $U_A=O(N^p)=o(N)$. The same good donor
+still charges $cN$ for moving even one of these points, and the
+same estimates give optimal expected regional gain at most
+$CN^{-2}$ on those rows. This is now a genuine local triple with
+second-neighbor cost of order $N^{2p}$. The specified hostile rows
+have probability at most $CN^{-4}$ by their exterior repulsion,
+so this conditional obstruction does not establish a large mean
+$S_2$ for the exact input. The mass-two boundary example of
+Proposition~\ref{prop:t4b-boundary} has no second neighbor.
+
+For Theorem~\ref{th:t4c-lock} and
+Proposition~\ref{prop:t4c-net}, let $g>0$
+be the fixed distance between fragment supports. There is one original
+particle per fragment. Pooling two conditional interiors and keeping
+one shared exterior permits at most two particles in any output
+fragment. Consequently $d_{i,2}\ge g$ pointwise, including after
+the uniform shuffle, and $S_2\le3/g^2$. The order-$\sqrt\lambda$
+Fisher obstruction for the stated moves persists. Their diverging
+nearest-neighbor moment supplies no obstruction for spin-$\tfrac12$.
+
+\paragraph{Open estimates \textnormal{[Conjecture]}.}
+The unrestricted $C(I+T_W)$ gap bound for arbitrary particle number
+remains open. For three through five particles, controlling the
+exact minimum below distance $1/\lambda$ at an arbitrary prescribed
+density remains open outside the hypotheses of Corollary~\ref{cor:t4d-submean}.
+At larger particle numbers a corresponding gain estimate allowing
+spectators to move is also open.

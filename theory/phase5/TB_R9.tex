@@ -1,0 +1,148 @@
+\section{Screening the error in a fragment induction}\label{sec:tb-r9}
+Write \(D(P)=\frac12\int|\nabla\sqrt P|^2\), \(U(P)=\mathbb E_P\sum_{i<j}|x_i-x_j|^{-1}\),
+\(I[n]=\int n^{5/3}\), \(J[n]=I[n]+T_W[n]\), and denote the Coulomb bilinear form by
+\(\mathcal D(\mu,\nu)\), with no factor \(1/2\).
+The new step is to replace each fragment's empirical measure by its harmonic measure on a surrounding sphere.
+This preserves all interfragment interactions, simultaneously and configuration by configuration.
+Positivity controls the loss of interfragment covariance by a sum of local self energies.
+We first give an induction inequality and then a density class for which no hypothesis on the occupations of a minimizer is needed.
+
+\begin{lemma}[Boundary charge and occupancy fluctuations \textnormal{[Proved here]}]\label{lem:tb-r9-shell}
+Let \(B_j=B(c_j,r_j)\) contain all the particles, with the surrounding open balls
+\(B(c_j,R_j)\) mutually disjoint and \(R_j\ge2r_j\). Let \(P\) be any law on these fragments,
+\(\mu_j\) the empirical measure in \(B_j\), \(K_j=\mu_j(B_j)\),
+\(n_j=\mathbb E\mu_j\), and \(V_j=\int|x-c_j|^2 n_j(x)\,dx\).
+Let \(U_\times(P)\) count the pairs in distinct fragments. There is an absolute \(C_0\) such that
+\[
+ \sum_{i<j}\mathcal D(n_i,n_j)-U_\times(P)
+ \le \tfrac12\sum_j \frac{\operatorname{Var}K_j}{R_j}
+       + C_0\sum_j\frac{\mathbb E[K_j\int |x-c_j|^2\,d\mu_j(x)]}{R_j^3}.
+ \tag{1}
+\]
+In particular the numerator in the second term is at most
+\(V_j+r_j^2\,\mathbb E[K_j(K_j-1)]\).
+\end{lemma}
+\begin{proof}
+On the sphere of radius \(R=R_j\) about \(c=c_j\), let \(\sigma\) be uniform probability.
+Sweep a point \(x\) to a probability \(\omega_x\) of density
+\((1-|a|^2)/|\theta-a|^3\) relative to \(\sigma\), where \(a=(x-c)/R\) and \(y=c+R\theta\).
+This is the ball Poisson formula \textnormal{[Imported, Axler--Bourdon--Ramey, 2001]}:
+integrating a harmonic function's boundary data against \(\omega_x\) gives its value at \(x\).
+Apply this twice to the Coulomb kernel for two different balls. Tangent surrounding spheres are also allowed:
+the second integral has the claimed value off their single contact point, which carries no surface mass, by Tonelli.
+Put \(\beta_j=\int\omega_x\,d\mu_j(x)\), \(\delta_j=\beta_j-\mathbb E\beta_j\).
+The cross difference on the left is exactly \(-\sum_{i<j}\mathbb E\mathcal D(\delta_i,\delta_j)\).
+Positivity of \(\mathcal D(\sum\delta_j,\sum\delta_j)\) bounds it by
+\(\frac12\sum_j\mathbb E\mathcal D(\delta_j,\delta_j)\). In particular there is no sum of absolute pairwise field gradients.
+
+On its own sphere the potential of \(\sigma\) is \(1/R\), as follows by angular integration;
+hence \(\sigma\) is Coulomb-orthogonal to every neutral surface distribution there.
+The constant mode of \(\delta_j\) costs exactly \(\operatorname{Var}(K_j)/R\).
+For \(|a|\le1/2\) the kernel's derivative in \(a\) is uniformly bounded, so
+\(|d(\omega_x-\sigma)/d\sigma|\le C|x-c|/R\).
+For \(\gamma_j=\beta_j-K_j\sigma\), this gives
+\(\mathcal D(\gamma_j,\gamma_j)\le C R^{-3}(\int |x-c|\,d\mu_j)^2\),
+using \(\mathcal D(\sigma,\sigma)=1/R\).
+Centering \(\gamma_j\) only reduces its expected squared norm. Cauchy--Schwarz gives the second term of (1).
+Finally \(K_j\sum |x-c|^2\le\sum |x-c|^2+r_j^2K_j(K_j-1)\) pointwise.
+\end{proof}
+
+For a mass-\(k\) density define the nonnegative quantity
+\[
+ \mathcal A^\lambda[n]=
+ \inf_{Q\mapsto n}\{D(Q)+\lambda U(Q)+S_2(Q)\}-B^\lambda[n],
+\]
+where \(Q\) is a symmetric probability with \(\sqrt Q\in H^1\), and \(S_2=0\) for \(k=1,2\).
+
+\begin{proposition}[Gluing at fixed fragment occupations \textnormal{[Proved here]}]\label{prop:tb-r9-glue}
+If \(P\mapsto n\) has deterministic occupations \(K_j=k_j\) and energy \(B^\lambda[n]+e\)
+in the geometry of Lemma~\ref{lem:tb-r9-shell}, then
+\[
+ \mathcal A^\lambda[n]\le e+\sum_{j:k_j>0}\mathcal A^\lambda[n_j]
+             +4\sum_j k_j/R_j^2 + C_0\lambda\sum_j k_j V_j/R_j^3 . \tag{2}
+\]
+Thus all blocks of size at most five may be repaired simultaneously at a total excess-plus-moment
+bounded by \(e+C I[n]+C_0\lambda\sum_j k_j V_j/R_j^3\).
+\end{proposition}
+\begin{proof}
+Resolve label assignments using cutoffs constant on the separated inner supports. By symmetry their energies agree,
+and there is no kinetic cost at their boundaries. The reduced block laws \(P_j\) satisfy \(\sum D(P_j)\le D(P)\)
+by the marginal gradient inequality; their pair sums are precisely the original within-block sums.
+Use independent, symmetrized near-optimal block laws for \(\mathcal A^\lambda[n_j]\). The kinetic energies add,
+the new cross energy is \(\sum_{i<j}\mathcal D(n_i,n_j)\), and the old and new within-block contributions
+are compared using \(B^\lambda[n_j]\le D(P_j)+\lambda U(P_j)\).
+Every external neighbour of a tag in block \(j\) is distant at least \(R_j/2\), so the squared inverse
+second-neighbour cost is bounded by its internal counterpart plus \(4/R_j^2\), including singleton and double blocks.
+Apply (1) and let the errors in the finite list of block infima tend to zero. For \(3\le k_j\le5\)
+Theorem~\ref{th:t4d-trimer} gives \(\mathcal A^\lambda[n_j]\le C I[n_j]\) at \(\lambda>0\);
+for smaller \(k_j\) the excess is zero. The independent trial gives the same estimate at zero coupling
+as in Theorem~\ref{th:extensive-weak}. H\"older in each inner ball gives \(I[n_j]\ge c k_j^{5/3}/r_j^2\).
+\end{proof}
+
+\begin{theorem}[Arbitrary occupations in unit-mass fragments \textnormal{[Proved here]}]\label{th:tb-r9-unit}
+Assume only that \(n\) has mass one in each inner ball and vanishes off their union, with \(\sqrt n\in H^1\).
+Take \(R_j\ge Lr_j\) for a universal \(L\). Then
+\[
+ \mathcal A^\lambda[n]\le 4\sum_j R_j^{-2}+ C_0\lambda\sum_j V_j/R_j^3 . \tag{3}
+\]
+In particular the desired universal bound holds when
+\(\lambda\sum_j V_j/R_j^3\le J[n]\). A pointwise sufficient condition is
+\(\lambda r_j(r_j/R_j)^3\le1\) for every \(j\), up to an absolute constant.
+Also, every exact minimizing law at \(\lambda>0\) satisfies
+\(\sum_j \mathbb E[K_j(K_j-1)]/r_j\le C\sum_j V_j/R_j^3\).
+\end{theorem}
+\begin{proof}
+Use \(Q\) with one independent draw from each \(n_j\), followed by symmetrization.
+Disjoint supports give \(D(Q)=T_W[n]\le D(P)\) for every comparison law \(P\mapsto n\).
+It has \(S_2(Q)\le4\sum R_j^{-2}\). For the possibly fluctuating input,
+\(\mathbb EK_j=1\) gives \(\operatorname{Var}K_j=\mathbb E[K_j(K_j-1)]\).
+Each input pair within \(B_j\) costs at least \(1/(2r_j)\). Subtracting (1) from the within-ball saving yields
+\[
+ U(P)-U(Q)\ge\sum_j \left(\frac1{4r_j}-\frac1{2R_j}
+                 -\frac{C_0r_j^2}{R_j^3}\right)\mathbb E[K_j(K_j-1)]
+                  -C_0\sum_j V_j/R_j^3 .
+\]
+Take \(L\) so the bracket is at least \(1/(8r_j)\). Comparison with an exact \(P\) proves both claims;
+the count conclusion uses \(U(P)\le U(Q)\), by exact minimality and \(D(P)\ge D(Q)\).
+For the sufficient condition use \(V_j\le r_j^2\) and \(I[n_j]\ge c/r_j^2\).
+For example \(N=m^3\) inner balls of radius \(r\) on a cubic grid of spacing \(3L'r\),
+\(L'\ge L\), admit \(R_j=L'r\). The estimate holds uniformly in \(m\) up to \(\lambda r=(L')^3\).
+Meanwhile \(r^2\max_i\sum_{j\ne i}|c_i-c_j|^{-2}\gtrsim m/(L')^2\)
+by summing grid shells about an interior site. Thus the separation test of Theorem~\ref{th:t3-fragments}
+can fail arbitrarily badly in this class. The profiles inside the balls are arbitrary.
+\end{proof}
+
+\begin{proposition}[A necessary cost of independent gluing \textnormal{[Proved here]}]\label{prop:tb-r9-dimers}
+There are arbitrarily many disjoint unit-mass fragments with exactly one particle in each input fragment,
+for which replacing the joint law by the independent product raises the energy by
+\(\asymp\lambda\sum_j V_j/R_j^3\), with no kinetic change. Both laws have \(S_2\le C I[n]\).
+\end{proposition}
+\begin{proof}
+Pair the fragment centers into dimers \(c,c+de_1\), with different dimers farther than \(4d\).
+In each fragment take an equiprobable mixture of smooth radial unit bumps of radius \(a/10\) about
+its two sites \(c\pm ae_1\) (or the corresponding translate); \(0<a<d/(20L)\).
+Use inner radii \(2a\) and outer radii \(d/3\). Choose the same fair sign in both fragments of a dimer,
+independently across dimers; draw independently within the chosen sites. Disjoint word supports give
+\(D(P)=D(Q)=T_W[n]\). Angular integration makes the mean intersite Coulomb cost equal to the inverse center distance.
+The correlated dimer costs \(1/d\); independent choices give
+\[
+ \frac1{2d}+\frac1{4(d-2a)}+\frac1{4(d+2a)}-\frac1d
+       =\frac{2a^2}{d(d^2-4a^2)}
+\]
+in excess. Different dimers retain all their cross means. Here \(V_j\asymp a^2\), \(I[n]\asymp N/a^2\),
+and every row has interparticle spacing \(\gtrsim d\). The independent trial therefore exceeds the
+bosonic minimum by at least this same energy difference. At large \(\lambda a(a/d)^3\) independence
+alone cannot prove the desired estimate even on these regular carriers. The correlated input is not asserted to be an exact minimum.
+\end{proof}
+
+\noindent\textnormal{[Conjecture]}\quad In its scale-invariant form the remaining problem is
+\[
+ \sup_{N\ge6}\ \sup_{\substack{n\ge0,\ \int n=N\\ \sqrt n\in H^1(\mathbb R^3)}}
+ \frac{\inf_{Q\mapsto n}\{D(Q)+U(Q)-B^1[n]+S_2(Q)\}}{I[n]+T_W[n]}<\infty .
+\]
+The same trial must pay the energy excess and the full, untruncated second-neighbour moment.
+Under \(n_s(x)=s^3n(sx)\) both kinetic terms, \(I\), and \(S_2\) scale by \(s^2\) and \(U\) by \(s\).
+Consequently unit coupling covers every \(\lambda>0\); the independent law covers \(\lambda=0\).
+For \(N\le5\) the bounded estimate already follows as in Proposition~\ref{prop:tb-r9-glue}.
+The remaining induction step would have to control the covariance retained by a repair when
+occupations fluctuate or when \(\lambda\sum_j k_j V_j/R_j^3\) exceeds the density budget.

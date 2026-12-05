@@ -1,0 +1,440 @@
+\section{When the exchange gap is strictly positive}
+\label{sec:strict}
+Write $\Delta_\lambda[n]=F_{\rm L}^\lambda[n]-F_{\rm B}^\lambda[n]$,
+where $F_{\rm B}^\lambda[n]=\min_{P\in\mathcal P_n}
+\{D(P)+\lambda U(P)\}$, and set $\rho=n/N$. In particular,
+$F_{\rm B}^1[n]=B_N[n]$. All couplings below are finite.
+
+\begin{theorem}[Connected regions carrying more than two electrons \proved]
+\label{th:strict-gap}
+Let $N\ge3$, $n\in I_N$, and $\lambda\ge0$. Suppose a connected open
+$\Omega\subset\R^3$ satisfies
+\[
+ 1/n\in L^1_{\rm loc}(\Omega),\qquad \int_\Omega n>2 ,
+\]
+with $1/0=+\infty$. Then $\Delta_\lambda[n]>0$. More generally, if
+$\Delta_\lambda[n]=0$, every minimizing fermionic ensemble assigns zero
+probability to three or more particles in any given connected open
+region with locally integrable $1/n$. In particular, the gap
+is strict for every continuous $n$ with connected positivity set, and
+for any connected open set carrying all the mass on which $n$ is
+locally essentially bounded below by positive constants.
+For each $N\ge3$ and each $\lambda\ge0$ there also exist continuous densities
+with disconnected positivity set and $\Delta_\lambda[n]=0$.
+\end{theorem}
+
+\begin{lemma}[Mixing at a bosonic minimum \proved]\label{lem:strict-mix}
+Let $P=s^2$ attain $F_{\rm B}^\lambda[n]$, $s\ge0$, and
+$Q=q^2=\rho^{\otimes N}$, $q\ge0$. Then
+\[
+ \int_{\{s q>0\}}q^2
+ \left|\frac{\nabla s}{s}-\frac{\nabla q}{q}\right|^2
+ \le 2\big[D(Q)+\lambda U(Q)-F_{\rm B}^\lambda[n]\big].
+\]
+\end{lemma}
+\begin{proof}
+The product has the prescribed marginal and finite cost, since
+$\sqrt\rho\in H^1$ and Coulomb is form bounded on $H^1$.
+For $0<t<1$ put $P_t=(1-t)s^2+tq^2$. Differentiating the norm of
+$(\sqrt{1-t}\,s,\sqrt t\,q)$ gives
+\[
+ (1-t)D(P)+tD(Q)-D(P_t)
+ =\tfrac12 t(1-t)\int\frac{|q\nabla s-s\nabla q|^2}{P_t},
+\]
+where the quotient is zero on $\{P_t=0\}$. The Sobolev gradients of
+$s,q$ vanish almost everywhere on their respective zero sets.
+The Coulomb cost is affine in $P_t$. Minimality therefore bounds
+the left side by $t[D(Q)+\lambda U(Q)-F_{\rm B}^\lambda[n]]$.
+Divide by $t$, restrict the nonnegative integral to $\{s q>0\}$,
+and apply Fatou as $t\downarrow0$.
+\end{proof}
+
+\begin{lemma}[Constancy on a connected region \proved]\label{lem:strict-lines}
+Let $G\subset\R^m$ be connected and open. Take
+$u\in H^1_{\rm loc}(G;\mathcal H)$ with $\mathcal H$ a separable
+Hilbert space, $s=\|u\|$, and $q\ge0$ in $H^1_{\rm loc}(G)$ with
+$q^{-2}\in L^1_{\rm loc}(G)$. Assume
+\[
+ \one_{\{s q>0\}}q^2|\nabla s/s-\nabla q/q|^2\in L^1_{\rm loc}(G).
+\]
+Either $s=0$ almost everywhere or $s>0$ almost everywhere.
+If also $\|\nabla u\|^2=|\nabla s|^2$ almost everywhere and
+$u\ne0$ in $L^2_{\rm loc}$, there is a fixed unit $v\in\mathcal H$
+with $u=s v$ almost everywhere in $G$.
+\end{lemma}
+\begin{proof}
+In a box compactly contained in $G$, restrict to almost every line
+segment parallel to a coordinate axis. The Sobolev representatives of
+$u,s,q$ are absolutely continuous there and the assumed integrals are
+finite by Fubini. The vector-valued slicing statement follows from the
+one-dimensional fundamental theorem applied to the weak derivative
+of $u$ on the segment, tested on a countable orthonormal basis.
+On each such segment $q$ is positive at every interior point. Indeed, a
+zero at $a$ would give $q(t)^2\le |t-a|\int|q'|^2$ and violate
+local integrability of $q^{-2}$. On the open set where $s>0$,
+$h=\log(s/q)$ is locally absolutely continuous and
+\[
+ \int_{\{s>0\}} |h'|
+ \le \left(\int_{\{s>0\}} q^2|h'|^2\right)^{1/2}
+      \left(\int q^{-2}\right)^{1/2}<\infty .
+\]
+A positive interval of $s$ cannot end at an interior zero, since
+$h$ would tend to $-\infty$. Thus $s$ is identically zero or strictly
+positive along the whole open segment. The indicator of $\{s>0\}$
+is constant along almost every such segment in each direction. Testing
+against compactly supported derivatives and using Fubini gives zero
+distributional gradient in every box. Hence the indicator is constant
+on $G$ (mollify on balls and use connectedness).
+
+For the second assertion define $V=u/s$ where $s>0$ and zero elsewhere.
+The coordinatewise norm inequality gives
+$\|\partial_i u\|^2=|\partial_i s|^2$ for each $i$ under equality in
+the sum. On a positive segment $s$ is bounded below on every compact
+subinterval. There $V$ is absolutely continuous and
+$\|V'\|^2=(\|u'\|^2-|s'|^2)/s^2=0$, by the norm derivative formula
+with the real part of the inner product. On a zero segment $V=0$.
+Thus the bounded field $V$ has zero distributional derivative in every
+direction by the same Fubini argument, applied to each scalar component.
+It is constant on $G$, and the constant has norm one since $u\ne0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:strict-gap}, strictness]
+Assume equality and take a minimizing fermionic ensemble
+$\Gamma=\sum_j a_j|\psi_j\rangle\langle\psi_j|$. Attainment follows
+from Theorem~\ref{th:attain}'s compactness proof for $T+\lambda W$,
+including $\lambda=0$. Collect its spin and ensemble amplitudes in
+$u(X)=(\sqrt{a_j}\,\psi_j(X,\sigma))_{j,\sigma}$. Then $u$ is
+Hilbert-valued $H^1$, $s=\|u\|$, and $P=s^2$ is symmetric with
+marginals $\rho$. The inequalities
+\[
+ F_{\rm L}^\lambda[n]=\tfrac12\int\|\nabla u\|^2+\lambda U(P)
+ \ \ge D(P)+\lambda U(P)\ \ge F_{\rm B}^\lambda[n]
+\]
+force $P$ to minimize and $\|\nabla u\|^2=|\nabla s|^2$ almost
+everywhere, since the pointwise defect is nonnegative.
+
+Fix the spectator positions $Y=(x_4,\ldots,x_N)$ and restrict the first
+three positions to $G=\Omega^3$, which is connected. For almost every
+$Y$ with $0<\prod_{i=4}^N\rho(x_i)<\infty$, Sobolev slicing gives
+$u(\cdot,Y),q(\cdot,Y)\in H^1_{\rm loc}(G)$, in their respective
+target spaces. On compact subsets of $G$, $q^{-2}$ is integrable:
+it is a finite spectator factor times $\prod_{i=1}^3\rho(x_i)^{-1}$.
+Lemma~\ref{lem:strict-mix} and Fubini give the other integral in
+Lemma~\ref{lem:strict-lines} for the nine coordinate derivatives on
+almost every such slice. For $N=3$ there is no spectator and the
+empty product is one. Slices with a zero spectator factor carry zero
+$P$-mass by the one-body marginal; infinite factors occur on a null set.
+
+On a slice carrying positive mass in $G$, Lemma~\ref{lem:strict-lines}
+gives $u(\cdot,Y)=s(\cdot,Y)v_Y$ with $v_Y$ a fixed unit vector.
+The scalar $s$ is invariant under permutations of the first three
+positions. Antisymmetry under simultaneous permutations of their
+positions and spins forces $v_Y$ to be alternating in the first three
+spin indices. All its entries vanish: every string of three spin
+indices in $\{\uparrow,\downarrow\}$ has two equal entries, whose
+transposition reverses the sign. This contradicts $\|v_Y\|=1$.
+All permutation identities persist on almost every slice by Fubini.
+Consequently the event $x_1,x_2,x_3\in\Omega$ has $P$-probability zero.
+By symmetry the same holds for every labeled triple. At most two
+particles can be in $\Omega$ almost surely, contradicting
+$\mathbb E_P\sum_i\one_\Omega(x_i)=\int_\Omega n>2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:strict-gap}, equality example]
+Take $N$ open balls of radius $r$ separated by distances at least
+$d>2r\binom N2$ between their closures. Impose Dirichlet conditions
+on their union and let $e_0$ be the lowest eigenvalue of $-\Delta/2$
+in one ball. The labeled configuration space splits into products of
+balls, and its Dirichlet form is the direct sum over these products.
+The kinetic energy is at least $Ne_0$ on each. A product with a
+repeated ball has repulsion at least $1/(2r)$ pointwise. A symmetrized
+product of one ground orbital per ball has kinetic energy $Ne_0$ and
+repulsion at most $\binom N2/d$. For $\lambda>0$ the latter trial
+lies strictly below every sector with a repeated ball. The Dirichlet
+minimum is attained by compactness on the bounded domain. Permutations
+identify the one-per-ball chambers. A nonnegative chamber ground
+state extended symmetrically, with equal weights on the $N!$ chambers,
+attains the bosonic minimum. At $\lambda=0$ use the same symmetrized
+orbital product, which already attains $Ne_0$.
+
+Let $n$ be this state's one-body density. It belongs to $I_N$ by the
+Hilbert-norm gradient bound. Every full-space competitor with density
+$n$ has zero mass outside the union in each coordinate. An $H^1$
+amplitude so supported restricts to $H^1_0$ on each product of balls
+by the zero-extension characterization on Lipschitz domains. This
+applies to each occupied ensemble vector as well. Hence the bosonic
+fixed-density minimum is the Dirichlet ground energy. Multiply the
+bosonic amplitude on each occupied chamber by the sign of its
+permutation from a fixed ordering and give every electron spin up.
+The result is antisymmetric and has the same norm, density and energy.
+Zero trace and separation of the chambers preserve $H^1$ under these
+sign changes. Together with $F_{\rm L}^\lambda\ge F_{\rm B}^\lambda$
+this proves equality. The density has a continuous representative.
+Indeed, on an occupied product chamber $W$ is bounded, so the
+eigenvalue equation puts the ground vector in the operator domain of
+the Dirichlet kinetic energy. In the tensor product of ball eigenbases,
+each one-coordinate kinetic eigenvalue is bounded by their sum. Hence
+each one-coordinate Dirichlet Laplacian of the vector is in $L^2$.
+The Dirichlet $H^2$ estimate on the smooth three-dimensional ball,
+applied componentwise in an orthonormal basis for the other variables,
+puts its slice map in $H^2(B;L^2)$ with zero trace. Sobolev embedding
+makes this map continuous up to the boundary, where it vanishes.
+The marginal on a ball is a finite sum of squared norms of such maps,
+so it extends continuously by zero. It has mass one on each ball
+and vanishes on the open gaps, giving a disconnected positivity set.
+\end{proof}
+
+\begin{proposition}[Component masses at zero and positive coupling \proved]
+\label{prop:strict-components}
+For continuous $n\in I_N$,
+\[
+ \Delta_0[n]=0 \quad\Longleftrightarrow\quad
+ \int_G n\le 2\quad\text{for every connected component }G
+                       \text{ of }\{n>0\}.
+\]
+For every $\lambda>0$ there is a smooth $n\in I_3$ with exactly two
+positivity components, each of mass $3/2$, and $\Delta_\lambda[n]>0$.
+\end{proposition}
+\noindent Both statements were found in referee review.
+\begin{proof}
+At $\lambda=0$ the bosonic energy is $\TW[n]=\tfrac12\int|\nabla\sqrt n|^2$:
+the product $(n/N)^{\otimes N}$ attains the one-body kinetic lower bound.
+A positivity component of mass greater than two has $1/n$ locally
+bounded, so Theorem~\ref{th:strict-gap} gives necessity.
+
+Conversely, let $m_G=\int_G n\le2$ on each component. These open
+components are at most countable, and each has positive mass.
+Write $f=\sqrt n$ and $\phi_G=\one_G f/\sqrt{m_G}$. To see that
+$\phi_G\in H^1$, first restrict $(f-\varepsilon)_+$ to $G$ and extend it
+by zero. It vanishes in a neighborhood of each boundary point because
+$f$ is continuous and zero on $\partial G$. Its weak gradient is
+$\one_{G\cap\{f>\varepsilon\}}\nabla f$. As $\varepsilon\downarrow0$, the
+restricted functions and their gradients converge in $L^2$ by dominated
+convergence, giving $\nabla(\one_G f)=\one_G\nabla f$.
+The $\phi_G$ are orthonormal by disjointness.
+
+Give each spin orbital $\phi_G\otimes e_\sigma$ occupation $m_G/2$.
+These numbers lie in $[0,1]$ and sum to $N$. This is the diagonal case of
+\href{https://doi.org/10.1103/RevModPhys.35.668}{Coleman's ensemble
+one-body representability theorem}. For an explicit ensemble, partition
+$[0,N)$ into consecutive half-open intervals of the prescribed lengths.
+For uniform $t\in[0,1)$ occupy the intervals containing
+$t,t+1,\ldots,t+N-1$ and take their Slater determinant. The $N$ intervals
+are distinct, and each is selected with probability equal to its length.
+Averaging gives density $\sum_G m_G|\phi_G|^2=n$ and kinetic energy
+$\tfrac12\sum_G m_G\int|\nabla\phi_G|^2=\TW[n]$, since $\nabla f=0$
+almost everywhere on $\{f=0\}$. This proves sufficiency.
+
+For positive coupling place six open balls of radius $r=1/100$ at the
+vertices of a regular hexagon of circumradius one. Color the vertices
+alternately. Join the balls of one color by thin tubes above the plane
+and those of the other below it. The two bounded connected open regions
+$G_1,G_2$ can have disjoint closures: use vertical segments out of the
+balls, join their tops at height $+1$ or $-1$, then thicken the paths
+by a sufficiently small radius. Let $P_*$ choose a color with
+probability $1/2$ and put one particle independently in each of its
+three balls, using normalized squared smooth bumps and uniformly
+permuting labels. Same-color centers have mutual distance $\sqrt3$, so
+\[
+ U(P_*)\le H=\frac{3}{\sqrt3-2r}
+ < L=\frac{1}{1+2r}+\frac{2}{2+2r}.
+\]
+Choose a probability $p$ with smooth square root, positive precisely
+on $G_1\cup G_2$ and of mass $1/2$ on each. For instance, form each
+region from finitely many overlapping balls along the paths and sum
+smooth positive bumps on its balls to obtain its square-root profile.
+Normalize the two profiles separately. For $0<\eta<1$ set
+$P_\eta=(1-\eta)P_*+\eta p^{\otimes3}$ and take $n$ to be three times
+one of its marginals. Then $n$ is smooth with the stated component
+masses, and $P_\eta$ is an admissible bosonic trial: its Fisher cost
+is finite by convexity, and its Coulomb cost is finite. Since $U$ is
+linear, choose $\eta$ small enough that $U(P_\eta)<(1-3\eta)L$.
+
+If $\Delta_\mu[n]=0$ at coupling $\mu$, Theorem~\ref{th:strict-gap}
+excludes three particles in either $G_k$
+under the common minimizing diagonal $P$, since $1/n$ is locally
+bounded on each. The marginals give probability at most $3\eta$ of
+any particle outside the six vertex balls. Inside the balls, a
+mixed-color triple has a repeated or adjacent vertex: the only triples
+of distinct pairwise nonadjacent vertices alternate around the hexagon.
+Thus one pair has distance at most $1+2r$ and every pair has distance
+at most $2+2r$, giving $U(P)\ge(1-3\eta)L$. For
+\[
+ \mu>\frac{D(P_\eta)}{(1-3\eta)L-U(P_\eta)}
+\]
+the interaction energy $\mu U(P)$ alone exceeds the total cost of the
+bosonic trial $P_\eta$, a contradiction. Fix any such $\mu$. For the
+prescribed $\lambda>0$ take $s=\lambda/\mu$ and $n_s(x)=s^3n(sx)$.
+Dilation preserves the component masses and gives
+$\Delta_\lambda[n_s]=s^2\Delta_\mu[n]>0$.
+\end{proof}
+
+\begin{theorem}[Component occupations and equality \proved]\label{th:strict-occupations}
+Let $n\in I_N$ be continuous, let $\mathcal G$ be the connected components
+of $\{n>0\}$, and write $K_G(X)=\sum_{i=1}^N\one_G(x_i)$.
+For every $\lambda\ge0$,
+\[
+ \Delta_\lambda[n]=0
+ \quad\Longleftrightarrow\quad
+ \text{some bosonic minimizer }P\text{ satisfies }
+ P\{K_G\le2\ \text{for all }G\in\mathcal G\}=1 .
+\]
+Every such $P$ is the full spatial diagonal of a pure fermionic state
+with kinetic energy $D(P)$. In particular the pure fermionic, ensemble
+fermionic and bosonic minima all agree when the exchange gap vanishes.
+\end{theorem}
+\begin{proof}
+If the gap vanishes, the spatial diagonal of an attained fermionic
+minimizer is a bosonic minimizer by the norm inequality. For $N\ge3$,
+Theorem~\ref{th:strict-gap} excludes triple occupation of each $G$
+because $1/n$ is locally bounded there. The open components are at most
+countable, so these exclusions hold simultaneously. For $N\le2$ the
+occupation bound is automatic.
+
+\emph{Restriction to products of components.}
+Take any $P\in\mathcal P_n$ and set $s=\sqrt P$, $f=\sqrt{n/N}$.
+For each ordered product $A=G_1\times\cdots\times G_N$ put
+$s_A=\one_A s$ on all of $\R^{3N}$. We claim that
+\[
+ s_A\in H^1,\qquad \nabla s_A=\one_A\nabla s,\qquad
+ \sum_A\|\nabla s_A\|_2^2=\|\nabla s\|_2^2 .
+\]
+To prove the restriction, take $h_\varepsilon(t)=
+\min\{1,(t-\varepsilon)_+/\varepsilon\}$ and
+$\chi_{G,\varepsilon}=\one_G h_\varepsilon(f)$.
+Continuity of $f$ and $f=0$ on $\partial G$ make this cutoff zero in
+a neighborhood of each boundary point. It is bounded and locally $H^1$,
+with $|\nabla\chi_{G,\varepsilon}|\le
+\varepsilon^{-1}\one_{\{\varepsilon<f<2\varepsilon\}}|\nabla f|$
+almost everywhere. The marginal identity gives
+\[
+ \int s(X)^2|\nabla\chi_{G,\varepsilon}(x_i)|^2\dd X
+ =\int f^2|\nabla\chi_{G,\varepsilon}|^2
+ \le 4\int_{\{0<f<2\varepsilon\}}|\nabla f|^2\longrightarrow0 .
+\]
+Multiply $s$ by $\prod_i\chi_{G_i,\varepsilon}(x_i)$. The weak product
+rule follows first for $\min(s,M)$ and then by dominated convergence
+as $M\to\infty$, using the displayed bound for every differentiated
+cutoff. As $\varepsilon\downarrow0$ the product multiplier converges
+pointwise to $\one_A$. Its contribution to the gradient tends to zero
+in $L^2$, and the term multiplying $\nabla s$ converges to
+$\one_A\nabla s$ in $L^2$. This proves the first two claims.
+The disjoint products cover $P$-almost every configuration by the
+one-body marginals. On their complement $s=0$ almost everywhere, where
+its Sobolev gradient also vanishes almost everywhere. Summation gives
+the last identity, without any separation of component closures.
+
+\emph{Spin assignment.}
+Now assume the occupation bound. Enumerate the components and sort the
+labels in each tuple to obtain its canonical product $A_0$. For a tuple
+with positive mass, give each singleton slot spin up and each repeated
+pair the unit singlet
+$(\uparrow\downarrow-\downarrow\uparrow)/\sqrt2$.
+Their tensor product $v_{A_0}$ has norm one. For $A=\pi A_0$ let
+$v_A=\operatorname{sgn}(\pi)U_\pi v_{A_0}$, where $U_\pi$ permutes spin
+slots in the same order as positions. The stabilizer of $A_0$ is
+generated by swaps within repeated pairs. Each swap negates the
+singlet, so $v_A$ is independent of the sorting permutation.
+The spinor $\Psi=\sum_{A:P(A)>0}s_Av_A$ converges in $H^1$: the summands
+and their gradients are orthogonal by disjoint support, with total
+squared norms $1$ and $\|\nabla s\|_2^2$, respectively. Symmetry of
+$s$ and the transformation law for $v_A$ give
+$\Psi(\pi X)=\operatorname{sgn}(\pi)U_\pi\Psi(X)$ almost everywhere.
+Thus $\Psi$ is fermionic, with $\|\Psi(X)\|^2=P(X)$ and kinetic energy
+$D(P)$. For a bosonic minimizing $P$ this spinor also has the same
+repulsion $U(P)$, attaining the bosonic energy in the pure search.
+\end{proof}
+
+\begin{corollary}[Kinetic equality and the hexagon \proved]\label{cor:strict-occupation-cases}
+At $\lambda=0$ a bosonic minimizer satisfying the occupation condition
+exists exactly when $m_G=\int_G n\le2$ for every $G$.
+For the hexagon density at its prescribed positive coupling in
+Proposition~\ref{prop:strict-components}, every bosonic minimizer puts
+positive probability on a triple in one of the two components.
+\end{corollary}
+\begin{proof}
+An occupation cap gives $m_G=\mathbb E_P K_G\le2$. The independent
+product $(n/N)^{\otimes N}$ minimizes at zero coupling, but for $N\ge3$
+it puts all $N$ particles in any fixed $G$ with positive probability
+$(m_G/N)^N$. When all $m_G\le2$, draw component counts from the
+spin-orbital occupation law in Proposition~\ref{prop:strict-components}.
+Then $K_G\le2$, $\sum_G K_G=N$ and $\mathbb E K_G=m_G$. Conditional
+on these counts, sample $K_G$ positions independently with density
+$p_G=\one_G n/m_G$ in each component, then permute all labels uniformly.
+The resulting plan has marginal $n/N$. By convexity of $D$, its kinetic
+cost is at most $\tfrac12\sum_G m_G\int|\nabla\sqrt{p_G}|^2=\TW[n]$:
+each conditional product has the sum of its one-position costs, and
+the square roots are the $H^1$ orbitals of Proposition~\ref{prop:strict-components}.
+For the countable mixture, convexity follows by applying the Hilbert-norm
+gradient inequality to its array of weighted square roots. The one-body
+lower bound hence makes this plan a minimizer. For the hexagon, the
+strict gap proved in that proposition and Theorem~\ref{th:strict-occupations}
+exclude every minimizing plan obeying the cap on both components.
+\end{proof}
+
+\begin{corollary}[A density-dependent lower bound \proved]\label{cor:strict-poincare}
+Suppose $\rho=n/N$ is positive and $C^1$ on $\R^3$ and has a finite
+Poincar\'e constant $C_\rho$, in the convention
+$\operatorname{Var}_\rho(f)\le C_\rho\int\rho|\nabla f|^2$.
+Then for $N\ge3$ and $Q=\rho^{\otimes N}$,
+\[
+ \Delta_\lambda[n]\ge
+ \max\left\{0,\frac{N-2}{2C_\rho}-\lambda U(Q)\right\}.
+\]
+In particular this gives an explicit positive bound for
+$2C_\rho\lambda U(Q)<N-2$.
+\end{corollary}
+\begin{proof}
+For any finite-kinetic fermionic ensemble with spatial density $n$,
+regard its amplitude array $u$ as a function $u_i(x_i)$ valued in the
+Hilbert space of the remaining positions, all spins and the ensemble
+index. Its norm is $\sqrt{\rho(x_i)}$ by permutation symmetry.
+Write $u_i=\sqrt\rho\,w_i$. The local positive lower bound on $\sqrt\rho$
+and its $C^1$ regularity give $w_i\in H^1_{\rm loc}$. Since
+$\|w_i\|=1$, the real part of $\langle w_i,\partial w_i\rangle$ vanishes.
+Thus the kinetic contribution of particle $i$ is
+\[
+ \tfrac12\int|\nabla\sqrt\rho|^2+
+ \tfrac12\int\rho\|\nabla w_i\|^2
+ \ \ge\ \tfrac12\int|\nabla\sqrt\rho|^2+
+ \frac{1-\|\Pi_i u\|^2}{2C_\rho}.
+\]
+Here $\Pi_i$ projects the spatial coordinate $x_i$ onto the normalized
+orbital $\sqrt\rho$, leaving spin free, and
+$\|\Pi_i u\|=\|\int\rho w_i\|$. The Poincar\'e inequality applies
+componentwise and by summation. If initially stated on smooth compactly
+supported tests, first cut off the bounded field $w_i$ at radius $R$
+with gradient $O(R^{-1})$, then approximate on compact sets, where
+$\rho$ is bounded above and below. The cutoffs converge in the weighted
+norm and energy.
+
+The projections $\Pi_i$ commute. The product of any three annihilates
+$u$: their spatial orbitals coincide and their three spin indices
+would have to be alternating. In the joint projection decomposition
+at most two coordinates are therefore projected on every nonzero
+component. This gives $\sum_i\|\Pi_i u\|^2\le2$.
+Summing the displayed estimates gives kinetic energy at least
+$D(Q)+(N-2)/(2C_\rho)$. Use $W\ge0$ for the fermionic search and
+the product upper bound $F_{\rm B}^\lambda[n]\le D(Q)+\lambda U(Q)$.
+The nonnegative lower bound also follows from the norm inequality.
+\end{proof}
+
+For $\rho(x)=s^3\pi^{-3/2}e^{-s^2|x|^2}$ the Gaussian Poincar\'e
+constant is $1/(2s^2)$, equivalently the oscillator gap in the proof
+of Theorem~\ref{th:fx-gap} after conjugation by $\sqrt\rho$.
+The corollary recovers that theorem's lower bound at $\lambda=1$.
+There is no strictly positive lower bound depending only on $N$ and
+$\lambda$ across connected densities: dilation $n_s=s^3 n(s\,\cdot)$
+as $s\downarrow0$ sends the upper bound of Theorem~\ref{th:strong-gap}
+to zero like $s^2$.
+
+\paragraph{Prior comparisons \imp.}
+Cotar, Friesecke and Kl\"uppelberg proved the weak fixed-density
+ordering for the pure search and equality for two electrons.\
+\cite[Prop.~3.1]{CotarFrieseckeKlueppelberg2018}
+At zero coupling the gap is the Pauli kinetic energy
+$T_s[n]-\TW[n]$ studied by
+\href{https://doi.org/10.1103/PhysRevA.38.625}{Levy and Ou-Yang (1988)}.
+The literature reviewed for this work yielded no earlier strict
+fixed-density comparison at every finite coupling under the local
+hypotheses of Theorem~\ref{th:strict-gap}.

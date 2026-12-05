@@ -1,0 +1,27 @@
+\begin{theorem}[Second Hohenberg--Kohn principle \known]\label{th:hk2}
+For every $v\in X^*$,
+\[
+ E(v)=\inf_{n\in I_N}\{\FL(n)+\langle v,n\rangle\}
+     =\inf_{n\in I_N}\{\FLL(n)+\langle v,n\rangle\}.
+\]
+Each outer infimum is attained precisely when $E(v)$ is an eigenvalue. The minimizing densities in the respective searches are exactly the ensemble and pure ground-state densities.
+\end{theorem}
+\begin{proof}
+The Rayleigh infimum is unchanged by taking all finite-kinetic-energy mixtures because every spectral average is bounded below by the original infimum and pure vectors are admissible mixtures. For fixed density the expected external energy is $\int vn$ for vectors and mixtures by Section~\ref{sec:setting}, also for unbounded $v$ by truncation and absolute integrability. Partition either search by density. If a density minimizes, Theorem~\ref{th:attain} supplies a minimizing state there. For $A=H_N(v)-E(v)\ge0$, $\mathcal E_A(\Gamma)=0$ iff every spectral vector of positive weight belongs to $\ker A$, by the spectral theorem and nonnegativity of all summands. Conversely all mixtures supported in this kernel have finite kinetic energy: the infinitesimal form bound gives $q_v[u]\ge T[u]/2-C_v\|u\|^2$, uniformly on its form domain, so the kinetic energy of each normalized ground eigenvector is at most $2(E(v)+C_v)$. This proves both directions, including arbitrary ground-space degeneracy.
+\end{proof}
+
+\imported{Ekeland--T\'emam, \emph{Convex Analysis and Variational Problems}, Ch.~I, Prop.~4.1 (biconjugation)}{On a real Banach space a proper lower-semicontinuous convex function equals its Fenchel biconjugate for the pairing with its continuous dual. The biconjugate of a proper function admitting a continuous affine minorant is its greatest lower-semicontinuous convex minorant. Here $f^*(u)=\sup_x(\langle u,x\rangle-f(x))$.}
+\begin{theorem}[Lieb duality, supporting potentials \known]\label{th:dual}
+On all of $X$, $\FL(n)=\sup_{v\in X^*}(E(v)-\langle v,n\rangle)=\FLL^{**}(n)$. In particular $\FL$ is the closed convex envelope of $\FLL$. At each finite $n$, $\partial\FL(n)$ consists exactly of the negatives of all its ensemble-representing potentials in $X^*$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{th:hk2} gives $\FL^*(u)=\FLL^*(u)=-E(-u)$. Apply biconjugation, using Theorem~\ref{th:attain}, properness and the minorant zero. The energy is concave and $\sigma(X^*,X)$-upper semicontinuous as the infimum of weak-star continuous affine functions. The subgradient inequality with slope $-v$ reads $\FL(m)+\langle v,m\rangle\ge\FL(n)+\langle v,n\rangle$ for all $m$. Theorem~\ref{th:hk2} identifies this with representability, and also with attainment of the dual supremum at $v$. All constants may be added to $v$ since admissible densities have fixed mass. When Section~\ref{sec:uniqueness} gives uniqueness relative to a representing $v$, the entire subdifferential is the affine line $\{-v+c:c\in\R\}$. The membership criterion needs no uniqueness theorem.
+\end{proof}
+
+\begin{corollary}[Two-sided differentiability \known]\label{cor:gateaux}
+The extended functional has no finite G\^ateaux derivative on $X$ at any point of $I_N$, even with directions restricted to the zero-mass subspace.
+\end{corollary}
+\begin{proof}
+Choose disjoint unit balls $B_j$ escaping to infinity with $\int_{B_j}n<2^{-3j}$, possible since the $L^1$ tails of $n$ vanish. Take $\xi\ge0$ smooth of unit $L^2$ norm, supported in the open unit ball, and let $\xi_j$ be its translates to the $B_j$. Put $g=\sum_{j\ge1}2^{-j}\xi_j^2$, and choose another disjoint translate $\xi_0$. The nonnegative square root of $g$ is $\sum_{j\ge1}2^{-j/2}\xi_j$, a convergent $H^1$ sum by disjoint support and $\sum_j2^{-j}=1$. Thus $g$ and $\xi_0^2$ each have mass one and $H^1$ square root. The direction $h=\xi_0^2-g$ is a scalar multiple of a difference of two densities in $I_N$ and has zero mass. For any $t>0$ choose $j$ so large that $t2^{-j}>2^{-3j}$. Then $\int_{B_j}(n+th)<0$, and $\FL(n+th)=+\infty$. This already precludes a finite two-sided derivative along directions in the algebraic affine hull.
+\end{proof}
+A derivative defined only on selected admissible paths is a different notion. Lammert discusses such directional derivatives in \emph{Int.\ J.\ Quantum Chem.} 107 (2007), 1943--1953.\ \cite{Lammert2007}

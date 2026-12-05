@@ -1,0 +1,43 @@
+\section{Numerical verification}\label{sec:numerics}
+The Galois proof uses exact finite-field arithmetic, and the enumeration of the first ball shells uses rational sign bounds. The experiments below also include independent floating-point checks. We distinguish certified bounds from grid inversions and numerical agreement. The full run regenerates the numerical results and figures in this section. The script, precision and tolerance for each check are listed in \path{experiments/RESULTS.md}. Floating-point comparisons and grid inversions are graded \emph{[Numerical only]}. The rational enclosures and finite-field certificates use exact arithmetic.
+
+\paragraph{Hubbard dimer.} We evaluated the functional three ways on 130 parameter points: by the constrained search in $s$, by the Legendre maximization over the bias, and as the least real root of the sextic. Mpmath was run at 85 digits. The values agreed to better than $4.5\times10^{-71}$. A full six-state Fock-space search (singlets and triplets, complex amplitudes) confirmed the singlet reduction. All 64 random rational interior specializations gave irreducible sextics with Galois group exactly $S_6$ (Figure~\ref{fig:dimer}).
+
+\begin{figure}[h]\centering
+\includegraphics[width=.49\linewidth]{dimer_roots.pdf}\hfill
+\includegraphics[width=.49\linewidth]{galois_survey.pdf}
+\caption{Hubbard dimer. Left: number of real roots of the sextic over $(U/t,|d|)$, and the gap from the functional to the next real root. On the sampled range $|d|\le0.999999$ the functional stays separated from every other distinct real root; at $|d|=1$ it is a double root. Right: Galois groups of 64 random rational specializations, all $S_6$.}\label{fig:dimer}
+\end{figure}
+
+\paragraph{Separated densities and the finite-point obstruction.} For two half-charge blobs and a distant unit spectator, Figure~\ref{fig:blobs}(a) bounds $F-\TW$ throughout the range of half-blob separations. Panel (b) compares the bounds for two unit blobs with the Hartree cross term for two half-charge blobs. At large separation $R$, the unit-blob bounds have leading term $1/R$ and the half-charge Hartree term has leading term $1/(4R)$. In three-dimensional Coulomb geometry, exact rational linear-programming certificates bracket the third alternating difference as $\Delta F/\gamma\in[0.08978,0.11001]$ at every density scale $\gamma$. Every functional of point order at most two has alternating difference zero. The $k=3$ certificate gives a dilute relative error of at least $0.69$ on this geometry. Figure~\ref{fig:relerr} shows the corresponding bounds at orders one, three and seven.
+
+\begin{figure}[h]\centering
+\includegraphics[width=.8\linewidth]{no_go_blobs.pdf}
+\caption{Finite-width blobs in one dimension with soft Coulomb kernel $w(s)=(1+s^2)^{-1/2}$. (a) Shading marks the interval between the lower and upper bounds on $F-\TW$ for two half charges and a unit spectator. (b) The band gives unit-charge bounds, the curve gives the half-charge Hartree cross term, and the markers show $1/(4R)$.}\label{fig:blobs}
+\end{figure}
+
+\begin{figure}[h]\centering
+\includegraphics[width=.8\linewidth]{relative_error.pdf}
+\caption{Certified lower bounds on the worst-case relative error of any functional of point order $m$ ($m=1,3,7$) on the relocation witnesses, against density scale. (a) Co-scaled soft Coulomb in one dimension. (b) Three-dimensional Coulomb. The bound tends to a positive constant as $\gamma\to0$; letting the geometry vary drives it to one (Theorem~\ref{th:quantitative}).}\label{fig:relerr}
+\end{figure}
+
+\paragraph{The fragment law.} The occupation-law value and the two-sided bound were tested in 56 exact-diagonalization lattice comparisons and 96 one-dimensional soft-Coulomb inversions. The maximum primal--dual discrepancy was $7.75\times10^{-11}$ on lattices and $2.23\times10^{-14}$ on the soft-Coulomb grids. Sub-unit charges reproduced $\TW$. For four half charges at centers $(0,1,3,8)$ the predicted first-order coefficient is $5/21$; the scaled excess at spacing 2048 was $0.23810223$, within $7\times10^{-6}$. Figure~\ref{fig:fragment} shows the full inversion inside the proved band, and the charge profile with its kink at integer charge.
+
+\begin{figure}[h]\centering
+\includegraphics[width=.8\linewidth]{fragment_law.pdf}\\[4pt]
+\includegraphics[width=.8\linewidth]{fragment_charge_profile.pdf}
+\caption{Top: full constrained-search inversions (points) inside the proved band $[\mathfrak F_N,\mathfrak F_N+\binom N2/\rho]$ for four sets of fragment charges. Bottom: the fragment energy against transferred charge $q$, with its derivative discontinuity at $q=1$. The fixed shape lies strictly below the integer-occupation chord.}\label{fig:fragment}
+\end{figure}
+
+\paragraph{Pure versus ensemble on lattices.} These lattice models complement Corollary~\ref{cor:nonconvex}. On the line graph of the complete graph $K_6$ (15 sites, unit real hopping, three electrons, uniform density $1/5$), the noninteracting open shell is five-fold degenerate. At $U=0$, a pure ground state has a valence matrix of rank at most four. Exact rational bounds give
+\[
+ \FLL-\FL\ \ge\ \tfrac1{4320}-\tfrac{2U}{15}>0\qquad(0\le U<1/576).
+\]
+This is a flux-free interacting three-electron example with certified gap at least $1/8640$ at $U=1/1152$. On a 15-site complex-hopping cluster with a doubly occupied core, the isolated pure--ensemble gap is the exact radical
+$\tfrac45\big[2-\sqrt{1+1/(2\sqrt2)}-\sqrt{1-1/(2\sqrt2)}\big]=0.0260462637\ldots$
+In the fragment setting a single spectator spin closes this gap. Entanglement with the spectator, with Schmidt weights $(2/3,1/3)$, purifies the fragment's mixed state, and two Schmidt states are necessary. A closed-shell spectator does not close it. This illustrates Theorem~\ref{th:gaptransfer}: whether a fragment's ensemble value is reached in the pure dissociation limit depends on what it can entangle with.
+
+\paragraph{The exchange-constrained transport at three electrons.} [Numerical only] Theorem~\ref{th:fx-ensemble} was tested head-on for three spin-$\tfrac12$ electrons on a one-dimensional nearest-neighbour Dirichlet chain with a diagonal interaction. One evaluation maximizes Lieb's dual over site potentials with exact diagonalization in all four spin sectors. The other minimizes the convex Fisher cost over a single probability on the ordering chamber of the same-spin pair, the discrete form of the transport; on such node-aligned grids the two problems are equal by an exact argument recorded with the code. For three densities on grids of 7 and 11 sites the two values agree to $1.1\times10^{-14}$ hartree. Removing the exchange constraint lowers the minimum by $0.310$--$0.624$ hartree, least for a two-lobed density.
+
+\paragraph{Reproducibility.} \texttt{experiments/run\_all.sh} runs 22 scripts in full mode, including the Dirichlet-ball shell check, with fixed seeds and single-threaded BLAS. The timing and exit status for each script are recorded in
+\path{experiments/run_logs/full/timing.csv}. Two further checks in \path{experiments/phase4}, namely \texttt{form\_check.py} and \texttt{test\_transport.py}, are run separately.

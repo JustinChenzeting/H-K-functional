@@ -1,0 +1,232 @@
+\section{Stable triples at a marked minimum}
+\label{sec:t5-marked}
+This section shows that a uniform positive-probability exclusion of close triples at the
+half-mass radius cannot be forced by mark-chosen redistributions; the scale, not the gap
+conjecture, is what fails.
+\begin{theorem}[Failure of uniform marked exclusion \textnormal{[Proved here]}]
+\label{th:t5-marked}
+For every $c>0$ there are a finite $N$, a compactly supported density
+$n$ of mass $N$ with $\sqrt n\in C_c^\infty(\mathbb R^3)$, and a finite
+$\lambda>0$ such that every marked minimum of the construction in
+Section~\ref{sec:t4d-triples} has
+\[
+ \Pr\{d_{i,2}<cR_{1/2}(x_i)\text{ for some }i\}>1/20 .
+\]
+At that minimum, every mark-chosen redistribution of finitely many
+independent rows into rows of size $N$ has mean total Coulomb energy
+at least that of the input. In the underlying finite-site example the
+stability holds for every repartition of every pool of supported rows.
+\end{theorem}
+
+\begin{proof}
+\emph{The two competing occupations.}
+Fix $0<s<\min(1/4,c/4)$. Place three sites forming a horizontal
+equilateral triangle of side $s$ about $(0,0,1)$, and three more
+at their reflections in the plane $z=0$. Call these the upper and
+lower triangles. The other sites are close pairs on a smooth simple
+closed planar curve $\gamma$ in the unit disk, parametrized by arc
+length on $\mathbb R/L\mathbb Z$. Its length $L$ may be arbitrarily
+large. The polar graphs $r(\theta)=1/2+\sin(k\theta)/4$ have length
+at least $\int_0^{2\pi}|r'(\theta)|\,d\theta=k$.
+Set $a=L/m$, $z_j=\gamma(ja)$, $v_j=\gamma'(ja)+\eta e_3$,
+$\eta=1/10$, and form $m$ pairs of sites
+\[
+ z_j^\pm=z_j\pm ta v_j/2,\qquad j=0,\ldots,m-1.
+\]
+We first choose a small universal $t>0$, then a sufficiently long
+curve for the chosen $s$, then take $m$ sufficiently large for that
+fixed curve. Put $N=m+3$, half the total number of sites.
+
+For binary occupations $o_u\in\{0,1\}$ of the sites $u$, use the
+centered energy
+\[
+ H(o)=\sum_{u<v}\frac{(o_u-1/2)(o_v-1/2)}{|u-v|}
+     =U(o)-\sum_u \ell_u o_u+C_0.
+\]
+Here $\ell_u=\tfrac12\sum_{v\ne u}|u-v|^{-1}$, $u<v$ denotes any
+ordering, and $C_0$ is constant. The linear
+term has fixed expectation at prescribed one-body marginals.
+We prove that among size-$N$ occupations there are precisely two
+minima. One occupies all minus sites and the upper triangle, the
+other its complement.
+
+\emph{Cost of defects and orientation changes.}
+Write $K(\mu,\nu)$ for the mutual Coulomb interaction of two
+signed measures. Set $C_j=(\delta_{z_j^+}+\delta_{z_j^-})/2$ and
+$D_j=(\delta_{z_j^+}-\delta_{z_j^-})/2$. The centered charge on a
+pair is $q_j C_j+\sigma_j D_j$. A single occupation gives
+$q_j=0$, $\sigma_j=\pm1$. An empty or double occupation gives
+$q_j=\pm1$, $\sigma_j=0$. Call it a defect and denote their number
+by $M$. Relative to a singly occupied pair its internal energy
+increases by $1/(2ta|v_j|)$. Let $W$ count consecutive, cyclically
+indexed pairs that are both single with opposite signs.
+
+The following estimates use universal constants $A,b_0>0$ for all
+sufficiently small $t$; constants with a subscript $\gamma$ may
+depend on the fixed curve. Let $h_{jk}$ be cyclic arc distance.
+For some $h_0>0$ depending on the curve and all sufficiently small
+$a$, one has
+\begin{align*}
+ J_{jk}:=K(D_j,D_k)&\le0 &&(0<h_{jk}\le h_0),&
+ J_{j,j+1}&\le-b_0t^2/a,\\
+ \sum_{j<k:\ h_{jk}>h_0}|J_{jk}|&\le A_\gamma,&
+ \sum_{k\ne j}|K(C_j,D_k)|&\le At/a+A_\gamma .
+\end{align*}
+Indeed choose $h_0<L/2$ so the tangents on any arc of length $h_0$
+differ by at most $1/20$. A chord on such an arc has length at least
+$0.95h_{jk}$ and its direction, up to sign, is within $1/10$ of both
+tangents. The mixed derivative of $|x-y|^{-1}$ along $v_j,v_k$ is
+$[v_j\cdot v_k-3(v_j\cdot e)(v_k\cdot e)]/|x-y|^3$, with
+$e=(x-y)/|x-y|$. Its numerator is bounded above by a negative
+universal constant throughout the two short pair segments:
+$ta\le t h_{jk}$, so their displacement changes the chord direction
+by at most $4t$ for small $t$. Integrating the mixed derivative
+over both segments, with factor $1/4$, gives the sign and the
+nearest-pair bound. The first derivative likewise gives
+$|K(C_j,D_k)|\le At a/h_{jk}^2$ there; sum $\sum_{l\ge1}l^{-2}$.
+On the compact set of arc separations at least $h_0$ the unshifted
+chords have a positive minimum by simplicity. The first and mixed
+derivatives are then bounded by curve-dependent constants.
+Summing $O_\gamma(ta)$ over $m$ or $O_\gamma(t^2a^2)$ over $m^2$
+terms gives the stated far bounds.
+
+For the interaction among defects we also have
+\[
+ \sum_{j<k}q_jq_k K(C_j,C_k)\ge -AM/a .
+\]
+To see this, replace each point charge in $C_j$ by a uniform ball
+of radius $a/10$ and the same mass. Balls from distinct pairs are
+disjoint for small $a$, by the two chord bounds just proved.
+Newton's theorem preserves their mutual interactions. Each smeared
+$C_j$ has self-interaction at most $A/a$ by scaling and the uniform
+potential bound for a ball. Positivity of the Coulomb quadratic form
+for the smeared signed sum gives the inequality on subtracting its
+self-interactions (Newton's theorem and Coulomb positivity
+\textnormal{[Imported]}).
+
+Let $o_*$ be the occupation of all minus sites and the upper
+triangle. The dipole interaction minus its value in $o_*$ equals
+$\sum_{j<k}J_{jk}(\sigma_j\sigma_k-1)$. Every short-arc term is
+nonnegative and each of the $W$ sign changes gains at least
+$2b_0t^2/a$ in this difference. The far terms cost at most
+$2A_\gamma$. The mixed defect--dipole terms cost at most
+$(At/a+A_\gamma)M$. Triangle sites are at distance at least $1/2$
+from every pair for small $a$. Their interactions with defects
+cost at most $AM$, and their interactions with dipoles are bounded
+in absolute total by $A mta$ by the first derivative bound.
+The energy internal to the six triangle sites has absolute value
+at most $15/(4s)$. Thus, enlarging constants, for every occupation
+\[
+ H(o)-H(o_*)\ \ge \left[\frac{1}{2ta\sqrt{1+\eta^2}}-\frac{A(1+t)}{a}
+              -A_\gamma\right]M
+ +\frac{2b_0t^2}{a}W-A_{\gamma,s}.
+\]
+Choose $t$ universally small so the coefficient of $1/a$ inside
+the brackets is positive. For each fixed $\gamma,s$, taking $a$
+small now rules out every occupation with $M+W>0$ as a minimum.
+In the remaining occupations all pairs are single, their signs
+agree, and exactly three of the six triangle sites are occupied.
+
+\emph{Field of a coherent orientation.}
+At any of the six triangle sites $x$ the field of the plus
+orientation (its Coulomb potential) converges as $a\to0$ to
+\begin{align*}
+ \Phi(x)&=\lim_{a\to0}\sum_j K(D_j,\delta_x)\\
+  &=\frac{t}{2}\int_0^L
+  (\gamma'(u)+\eta e_3)\cdot\nabla_z |x-z|^{-1}
+                        \big|_{z=\gamma(u)}\,du\\
+  &=\frac{t\eta x_3}{2}\int_0^L |x-\gamma(u)|^{-3}\,du .
+\end{align*}
+This is a Riemann sum of directional derivatives at distance at
+least $1/2$ from their singularities. The tangent term integrates
+to zero around the closed curve. Since $|x-\gamma(u)|\le3$ and
+$x_3=\pm1$, the signed potentials on the two triangles have
+opposite signs and magnitudes at least $t\eta L/54$ in the limit.
+Choose the curve long enough that this exceeds $20/s$. Then choose
+$a$ small enough to meet all preceding estimates and make each
+finite potential exceed $10/s$ in the indicated sign.
+For the plus orientation the lowest field energy occupies all three
+lower sites. Any different choice replaces at least one lower site
+by an upper site, raising that energy by at least $20/s$.
+The entire variation of energy internal to the six sites is at
+most $15/(2s)$. This proves strict optimality for this orientation.
+Complementation preserves $H$ and proves the assertion for the
+minus orientation as well. Finiteness gives a gap $g>0$ above the
+two minima, whose common value we denote by $H_*$.
+
+For any pool of these two types of rows, a repartition into binary
+rows cannot lower the sum of $H$, and the sum of the linear terms
+is preserved. Two particles on exactly the same site in any output
+row give infinite bare Coulomb energy. This proves the finite-site
+stability for pools of arbitrary finite size and composition.
+
+\emph{Smooth pockets at finite coupling.}
+Fix $p=1/10$. Give each site occupied in $o_*$ mass $p$, each other
+site mass $1-p$, using disjoint translates of one smooth squared
+orbital of unit mass supported in a ball of radius $\rho$.
+The resulting density has the claimed square-root regularity when
+the orbital is chosen nonnegative. For a row in the pockets write
+$k_u$ for the count in pocket $u$ and set
+$\widetilde H=U(X)-\sum_u\ell_u k_u+C_0$. Call a row good when
+its counts are one of the two minimizing occupations.
+For this fixed finite set of sites, uniform continuity of each
+inter-pocket kernel gives an error $\omega(\rho)\to0$ for the
+total pair energy on all binary rows. A repeated pocket costs at
+least $1/(2\rho)$, and its row has $\sum_u\ell_u k_u\le N\max_u\ell_u$.
+Hence for all sufficiently small $\rho$ every row satisfies
+\[
+ \widetilde H\ge H_*+g{\bf1}_{\rm bad}-\omega(\rho),\qquad
+ \widetilde H\le H_*+\omega(\rho)\quad\text{on good rows}.
+\]
+
+As a trial, mix the two symmetrized product laws, one independent
+orbital density in each occupied pocket, with weights $p,1-p$.
+Apply the spatial marking of Section~\ref{sec:t4d-triples}
+independently to the coordinates. This gives the prescribed
+marked marginals and finite marked Fisher energy $K_\rho$
+(the square-partition estimate there).
+For clarity, attainment for these marginals follows from the
+direct method: at bounded Fisher energy the square-root components
+for each fixed mark string are bounded in $H^1$, have common
+compact spatial support, and are precompact in $L^2$. The fixed
+one-body mark marginal and the union bound make the mass outside
+finite mark-string sets uniformly small. Diagonal extraction
+therefore preserves all marginals, and lower semicontinuity of
+Fisher and positive Coulomb energy gives a minimum
+(Rellich compactness \textnormal{[Imported]}).
+The mean of the linear correction in $\widetilde H$ is fixed.
+Comparing any marked minimum with the trial and dropping its
+nonnegative Fisher energy yields
+\[
+ g\Pr({\rm bad})\le 2\omega(\rho)+K_\rho/\lambda .
+\]
+Take $\rho<s/4$ small and then $\lambda$ large and finite so
+$\Pr({\rm bad})<3p/(2N)$. The expected number in the upper
+triangle is $3p$. Its count is three on good upper rows, zero on
+good lower rows, and at most $N$ on bad rows. Thus good upper rows
+have probability at least $p-N\Pr({\rm bad})/3>p/2$.
+On these rows each upper tag has $d_{i,2}\le s+2\rho$. For small
+$a,\rho$, a ball of radius $1/2$ about any such tag meets only
+upper pockets, of total mass $3p<1/2$. Hence $R_{1/2}\ge1/2$ and
+$d_{i,2}<cR_{1/2}$ by the choice of $s$.
+
+Finally, take any finite number of independent copies of the marked
+minimum. Conditional on their discrete marks a redistribution is a
+coordinate permutation, or a position-independent mixture of such
+permutations. Permute the complete marked coordinates, choose an
+output row uniformly, and symmetrize. This preserves every marked
+one-body marginal. The joint Fisher energy before permutation is
+additive; permuting within discrete branches, taking row marginals
+and mixing gives at most the original Fisher energy per row
+(the marked permutation argument of Section~\ref{sec:t4d-triples}).
+A strictly lower mean total Coulomb energy
+would therefore contradict marked minimality at $\lambda>0$.
+\end{proof}
+
+\paragraph{Scope \textnormal{[Proved here]}.}
+The example rules out the proposed universal positive-probability
+test. The estimates use successively chosen finite parameters and
+give no divergent ratio of $S_2$ to $\int n^{5/3}$ and no lower
+bound on the fermionic gap.
+\textnormal{[Conjecture]} The all-density $C(\int n^{5/3}+T_W)$
+gap bound remains open.

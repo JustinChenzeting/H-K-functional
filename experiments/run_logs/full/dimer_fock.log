@@ -1,0 +1,4 @@
+cols 1 points 130 max best error, residual 6.924425477450313e-10 5.551115123125783e-16 min feasible restarts 3 max worst error, dual error 0.22275569678308865 5.426770144367765e-13
+max triplet population 1.0928149798742714e-16 points with a restart >1e-7 above F 19
+cols 6 points 130 max best error, residual 6.830941211982688e-10 4.440892098500626e-16 min feasible restarts 3 max worst error, dual error 0.27055336529176255 5.426770144367765e-13
+max triplet population 1.1271955258879228e-16 points with a restart >1e-7 above F 2

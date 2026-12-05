@@ -1,0 +1,31 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\small, >={Stealth[length=2.2mm]}, node distance=7mm and 6mm,
+  agent/.style={draw, rounded corners=2pt, fill=gray!8, align=center, inner sep=4pt, text width=#1},
+  agent/.default=27mm,
+  lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt},
+  flow/.style={->, thick, gray!70!black}]
+\node[agent=60mm, fill=gray!20] (dir) {\textbf{Director} (Claude)\\[-1pt]\scriptsize designs briefs, synthesizes rounds,\\[-2pt]\scriptsize re-derives key lemmas, integrates};
+\node[agent=27mm, below=12mm of dir, xshift=-23mm] (ta) {\textbf{Theorist A}\\[-1pt]\scriptsize proofs, constructions};
+\node[agent=27mm, below=12mm of dir, xshift=23mm] (tb) {\textbf{Theorist B}\\[-1pt]\scriptsize proofs, adversaries};
+\node[agent=27mm, left=8mm of ta] (in) {\textbf{Innovator}\\[-1pt]\scriptsize routes, kill tests,\\[-2pt]\scriptsize literature (web)};
+\node[agent=31mm, right=8mm of tb] (ve) {\textbf{Verifier}\\[-1pt]\scriptsize hostile referee,\\[-2pt] numerical lemma tests};
+\node[draw, dashed, rounded corners=2pt, align=center, text width=60mm, below=11mm of $(ta)!.5!(tb)$, inner sep=4pt] (board)
+  {\textbf{Shared board}\\[-1pt]\scriptsize graded claims, critiques, questions,\\[-2pt]\scriptsize proofs in separate files};
+\node[agent=72mm, fill=white, below=9mm of board, line width=0.8pt] (ms) {\textbf{Manuscript}\\[-1pt]\scriptsize every statement graded: Proved here, Imported,\\[-2pt]\scriptsize Numerical only, or Conjecture};
+\draw[flow] (ta.north |- dir.south) -- node[lab, pos=.45]{briefs} (ta.north);
+\draw[flow] (tb.north |- dir.south) -- (tb.north);
+\draw[flow] (dir.west) -| (in.north);
+\draw[flow] (dir.east) -| (ve.north);
+\draw[<->, thick, gray!70!black] (ta.east) -- node[lab, above=1pt]{debate} (tb.west);
+\draw[flow] (ta.south) -- (ta.south |- board.north);
+\draw[flow] (tb.south) -- (tb.south |- board.north);
+\draw[flow] (in.south) |- node[lab, pos=.25]{ideas} ([yshift=2mm]board.west);
+\draw[<->, thick, gray!70!black] (ve.south) |- node[lab, pos=.25]{reports} (board.east);
+\draw[flow, dashed] ([yshift=-3mm]board.west) -- ++(-48mm,0) node[lab, pos=.55, below=1pt]{read each round} |- ([yshift=2mm]dir.west);
+\draw[flow] (board.south) -- node[lab, right=2pt]{refereed and verified results only} (ms.north);
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,392 @@
+\section{Variable widths for rough atomic profiles}
+\label{sec:t3d-widths}
+
+Let $R(x)$ be the radius enclosing one electron, and write
+$I=\int n^{5/3}$, $P_4=\int n^{4/3}$, $w(x)=|x|^{-1}$.
+All searches below have bare Coulomb interaction on $\mathbb R^3$,
+integer mass $N\ge2$, and $\sqrt n\in H^1$.
+We first give a field estimate at $R(x)$ and then prove an
+inverse-square contact estimate using marks at the widths on which an
+atomic envelope varies. These widths can exceed $R(x)$ in the bulk.
+
+\paragraph{A limitation of contrast at $R(x)$ \textnormal{[Proved here]}.}
+No positive finite-mass density satisfies $n(y)\le K n(x)$ on every
+$B(x,R(x))$ for fixed $K$. Indeed $1\le K |B(0,1)| R(x)^3 n(x)$
+and ball inclusion gives $R(x)\le R(0)+|x|$. The resulting lower
+bound on $n$ has divergent integral. This argument also rules out
+the condition outside any fixed compact set for a positive density.
+
+\paragraph{Label-dependent heat times at the one-electron radius
+\textnormal{[Proved here]}.}
+Assign the square-partition marks of Theorem~\ref{th:t3-localization}
+to any unmarked law $P$ of finite Fisher energy at $n$, producing
+$P_{\rm m}$ with one-body components $n_j$. Give mark $j$ any time
+$t_j>0$, in particular $t_j=R_j^2$. Apply the forward heat and
+conditional return of Bindini \cite{Bindini2020Smoothing} at that time
+independently to each coordinate of that mark. The returned law has the
+same marked one-body marginal and satisfies
+\[
+ D(P_{\rm ret})\le D(P_{\rm m})+
+       \sum_j\big(T_W[n_j]-T_W[G_{t_j}*n_j]\big)
+       \le D(P)+T_W[n]+C I .
+\]
+For positive components this is the proof of \eqref{eq:t3c-fisher}:
+on a mark string its product convolution has fixed, possibly different,
+times, still commutes with every gradient, and still takes the input
+product reference to the forward reference. To justify zeros of the
+partition, first convolve all input coordinates with $G_\epsilon$.
+This lowers the input Fisher energy, makes each nonzero marked
+component positive, and converges in $L^1$ on the joint marked space.
+At each mark the one-body density $G_\epsilon*n_j$ converges to $n_j$
+in $L^1$, also after summing the errors over marks by dominated
+convergence. The returned laws converge in total variation: the joint
+observation/return kernel at one mark has mass density
+$G_{t_j}(y-z)n_j(z)$. Upon replacing $n_j$ by $G_\epsilon*n_j$, its
+$L^1$ change is precisely the one-body error. The change of conditional
+return probabilities, integrated against the observation marginal, is
+at most twice that error by adding and subtracting the changed marginal.
+Telescoping the product of the $N$ kernels gives convergence of the
+joint return, using its exact observation marginals. Finally use Fisher
+lower semicontinuity for the return and for the subtracted forward
+terms (Fatou over marks), and the partition estimate for the last bound.
+
+\begin{lemma}[Field and first contact moment at local radii
+\textnormal{[Proved here]}]\label{lem:t3d-field}
+Use the marks of Theorem~\ref{th:t3-localization}. Mark $j$ is
+supported in $B(c_j,R_j/4)$, where $R_j=R(c_j)$. Replace a point
+at $x_i$ of mark $k_i$ by uniform surface probability on the sphere
+of radius $b_i=R_{k_i}/16$ about $x_i$. Denote the resulting empirical
+measure by $S$, and let $\mathcal C$ be the Coulomb bilinear form.
+For every marked law with the prescribed marked marginals and
+$U(P)\le H[n]=\mathcal C(n,n)/2$,
+\[
+ \mathbb E\,\mathcal C(S-\mathbb ES,S-\mathbb ES)
+ +\mathbb E\sum_{i<j}\frac{{\bf1}_{|x_i-x_j|\le(b_i\vee b_j)/2}}
+                              {|x_i-x_j|}
+ \le C P_4 .
+\]
+In particular this holds at a positive-coupling marked minimum, by
+comparison with the marked product and the one-body Fisher lower bound.
+\end{lemma}
+
+\begin{proof}
+For a spherical pair the smeared kernel is at most both $w(x-y)$ and
+$1/(b_i\vee b_j)$, and equals $w$ for $|x-y|\ge b_i+b_j$ by Newton's
+shell theorem. The expected self sum is $\sum_j m_j/(R_j/16)\le C P_4$:
+on the support $R_j\asymp R(x)$ and $R(x)^{-1}\le C(\mathcal M n(x))^{1/3}$,
+where $\mathcal M$ is the centered maximal operator. H\"older and the
+$L^{4/3}$ maximal inequality give the asserted integral bound.
+The mean interaction lost by smearing the deterministic density is
+also at most $CP_4$. Charge each lost pair to the endpoint with the
+larger radius. At that endpoint $x$ the other point lies within
+$2b_i\le R(x)$. The enclosed mass up to distance $v\le R(x)$ is
+at most $\min(1,|B(0,1)|v^3\mathcal M n(x))$. Radial layer cake
+therefore bounds its local Coulomb potential by
+$C(\mathcal M n(x))^{1/3}$. Integrate against $n(x)$.
+Expansion of the centered square gives
+\begin{align*}
+ U(P)-H[n]&=\mathbb E\sum_{i<j}(w_{ij}-w^{\rm sm}_{ij})
+ +\tfrac12\mathbb E\mathcal C(S-\mathbb ES,S-\mathbb ES)\\
+ &\quad-\tfrac12\mathbb E\sum_i b_i^{-1}
+ -\big(H[n]-\tfrac12\mathcal C(\mathbb ES,\mathbb ES)\big).
+\end{align*}
+The first term saves at least $w_{ij}/2$ on the indicated close
+pairs and the centered square is nonnegative. This proves the lemma.
+Dropping both positive terms gives the Lieb--Oxford lower bound
+$U(P)\ge H[n]-CP_4$ without
+the hypothesis $U(P)\le H[n]$. Independent conditional marking leaves
+$U(P)$ unchanged, so this lower bound holds for unmarked laws as well.
+\end{proof}
+
+\begin{theorem}[Marks with several exponential widths
+\textnormal{[Proved here]}]\label{th:t3d-widths}
+Let $g=\sum_k\widetilde m_k e_k$ be a finite positive mixture of
+translated probability densities
+$e_k(x)=(8\pi h_k^3)^{-1}\exp(-|x-c_k|/h_k)$, with mass $N$.
+Suppose $K^{-1}g\le n\le K g$. Put
+\[
+ n_k=n\widetilde m_k e_k/g,\quad m_k=\int n_k,\quad
+ h_* =\min_k h_k,\quad V=\|w*n\|_\infty ,
+\]
+and define
+\[
+ E=T_W[n]+\sum_k m_k/h_k^2,\qquad
+ A_q=\sum_k(m_k/h_k^2)(1+h_k V)^q .
+\]
+For every $\lambda\ge0$ there is a symmetric law $Q$ of exact density
+$n$, with nearest-neighbor distances $d_i$, satisfying
+\begin{align*}
+ &D(Q)+\lambda U(Q)-B^\lambda[n]+\mathbb E_Q\sum_i d_i^{-2}\\
+ &\hspace{15mm}\le C_K\left[I+E+A_{2/3}
+                   +\sqrt{E(A_1+h_*^{-1}P_4)}\right].
+\end{align*}
+The same right side, with a universal change of constant, bounds
+$F^\lambda[n]-B^\lambda[n]$. The component densities $n_k$ can be
+rough and need not be radial.
+\end{theorem}
+
+\begin{proof}
+Constants below may depend on $K$. The normalized laws $n_k/m_k$
+are between fixed multiples of $e_k$, and $m_k\asymp\widetilde m_k$.
+Assign marks with probabilities $p_k=n_k/n$. Their kinetic cost
+is $\tfrac12\int n\sum_k|\nabla\sqrt{p_k}|^2
+\le K\sum_kT_W[\widetilde m_ke_k]\le C\sum_k m_k/h_k^2$.
+It follows that $\sum_k T_W[n_k]\le CE$. Let $P$ be a marked
+minimizer at $\lambda>0$; existence and the comparison with
+$B^\lambda[n]$ are as in Section~\ref{sec:inhom-marked}.
+
+\emph{A test at the width of one mark.}
+Fix $k$; use units of length $h=h_k$ and coupling $\kappa=\lambda h$.
+Sum over ordered pairs $(i,j)$ with mark $k$ at $i$, integrate
+over $P$ and divide by $m=m_k$. Write $\nu$ for this measure and
+$d=|x_i-x_j|/h$ for the dimensionless distance. Define
+\[
+ M(r)=\nu\{d\le r\},\quad J_r=\int(d\vee r)^{-2}d\nu,\quad
+ u=1+2hV,\quad b=1+h^2 T_W[n_k]/m .
+\]
+The two-row incident-energy bound \eqref{eq:atom-test-swap} gives
+$M(v)\le uv$ for every $v$. We next prove
+\begin{equation}\label{eq:t3d-local}
+ M(r)\le C r^3 J_r+C(b/\kappa)r,\qquad
+ J_r\le C\big(u+b/(\kappa r)\big)\quad (0<r\le1).
+\end{equation}
+Thin the coordinates of mark $k$, independently conditional on
+positions, to an active subdensity $\epsilon m e_k$. A constant
+$\epsilon$ depending only on $K$ makes the conditional active
+probability lie between $c_K$ and $1/2$. The new binary marking
+costs at most $Cmb$ in the rescaled kinetic energy: use the
+square-root marking rule and the logarithmic gradient of the
+probability, $\nabla\log e_k-\nabla\log n_k$, as in
+Theorem~\ref{th:t3c-contrast}. All other marks are frozen.
+Move the active coordinates by heat for time $t=r^2$ and return
+them using the conditional heat kernel for their active density.
+The resulting total increase in kinetic energy over $P$ is at most
+$Cmb$ by \eqref{eq:t3c-fisher}; the active marginal has bounded
+logarithmic gradient in these units.
+
+Here are the Coulomb estimates for this test. For a pair with
+$l=1$ or $2$ active endpoints the free increment over both legs is
+$e^{2lt\Delta}w-w=-4\pi\int_0^{2lt} G_v\,dv$, at most
+$-(c/r){\bf1}_{d\le r}$. The return drift is
+$2\nabla\log(G_{t-v}*e_k)$ at elapsed return time $v$, and is
+bounded in rescaled units. During the return an active endpoint
+has conditional density, given its initial position, bounded by
+$C G_{C't}$ about that position. Indeed the return transition from
+observation $y$ is $G_v(y-z)(e_k)_{t-v}(z)/(e_k)_t(y)$; its ratio
+is at most $C\exp(|y-z|)$, and one convolves with the forward
+$G_t$. Here $G_v$ denotes the heat kernel and subscripts on densities
+denote heat convolution. The free heat-averaged Coulomb gradient at
+any remaining time is bounded by $C|z|^{-2}$ by Newton's shell
+theorem. Convolving this with the pair Gaussian majorant gives
+$C(d\vee r)^{-2}$. This last bound follows by scaling if $d\le2r$;
+otherwise split at $|z|=d/2$ and use the Gaussian tail on the inner
+part. Consequently the total drift correction is at most $CmtJ_r$.
+These generator comparisons follow by applying the time-dependent
+generator to the remaining free heat average, first with $w_\delta$
+and then by monotone convergence as $\delta\downarrow0$. No drift
+acts before the forward smoothing. A pair incident to $k$ has an
+active endpoint with conditional probability at least $c_K$;
+passing from ordered to unordered pairs costs at most a factor two.
+Minimality after erasing the thinning bit gives the first inequality
+of \eqref{eq:t3d-local}.
+
+For $r\le v\le1$ use $J_v\le J_r$ and also $M(v)\le uv$. In
+$J_r=2\int_r^\infty v^{-3}M(v)\,dv$ the part above one is at
+most $2u$. Below one integrate
+$\min(uv,Cv^3J_r)+C(b/\kappa)v$.
+Splitting the first term at its crossing gives
+$J_r\le C[u+\sqrt{u J_r}+b/(\kappa r)]$, proving the second bound.
+
+\emph{Simultaneous return and the mixed pairs.}
+Choose any common physical resolution $0<\sigma\le h_*$.
+Move every coordinate by free heat of duration $\sigma^2$ and return
+it using its own true density $n_k/m_k$. Erase the marks to obtain
+$Q$. The kinetic increase above the marked input is at most
+$\sum_kT_W[n_k]\le CE$ by the marked version of
+\eqref{eq:t3c-fisher}; its proof applies the heat convolution on each
+mark string and sums the one-body terms. Along this return the drift
+of any endpoint has physical magnitude at most
+$C(\sigma^2-v)^{-1/2}$. Indeed for $q=n_k/m_k$,
+$q(z)/q(y)\le C\exp(|z-y|/h_k)$ and
+$|\nabla G_a|\le C a^{-1/2}G_{2a}$; $G_a*q\asymp q$ for
+$a\le2\sigma^2$. As above the conditional endpoint densities on
+the return leg are bounded by $C G_{C'\sigma^2}$ about the starting
+positions. The constants apply to a mixed pair regardless of the
+ratio of its two label widths. The nonpositive free increment and
+the same gradient estimate, integrated in return time, imply
+\begin{align}
+ U(Q)-U(P)&\le C\sigma\sum_k(m_k/h_k^2)J_{\sigma/h_k}\nonumber\\
+           &\le C\sigma A_1+CE/\lambda .
+ \label{eq:t3d-energy}
+\end{align}
+For rough densities the conditional return formulas can first be used
+up to time $\sigma^2-\eta$ with a heat-smoothed Coulomb kernel.
+At fixed smoothing the explicit transitions converge at the endpoint
+by $L^1$ heat approximation; the drift majorant is integrable.
+Then remove the Coulomb smoothing as in \eqref{eq:t3c-change}.
+
+For clarity we estimate the final nearest distances separately.
+Return to the units of label $k$ and write $r=\sigma/h_k$,
+$e=b/\kappa$. For every fixed $c>0$,
+\[
+ B_r:=\int e^{-cd^2/r^2}d\nu\le C_c\{r^3(J_r+u)+er\}.
+\]
+To verify this, integrate the Gaussian in layers. Below $r$ use
+$M(r)$; on $[r,1]$ use $M(v)\le C v^3 J_r+Cev$; above one use
+$M(v)\le uv$. The last contribution is at most $C_c u r^3$ for
+$r\le1$. Let $M_Q(v)$ denote the ordered pair count per unit mark mass
+after the return, before forgetting marks. For $v\le r$ integration
+of the final Gaussian majorant over the ball gives
+$M_Q(v)\le C(v/r)^3 B_r$, with a fixed Gaussian exponent.
+For $r\le v\le1/2$ it gives $M_Q(v)\le M(2v)+C B_r$,
+splitting at initial distance $2v$. The final tagged
+nearest-neighbor count per unit mark mass is bounded by
+$\min(1,M_Q(v))$. On $(0,1/2]$ the cubic contribution
+$Cv^3(J_r+u)$, capped by one, integrates against $2v^{-3}$ to
+at most $C(J_r+u)^{2/3}$. The error contributes at most $C e/r$:
+below $r$ use $Cev^3/r^2$ and above $r$ use $Cev$. The part above
+$1/2$ costs at most four. By \eqref{eq:t3d-local} the resulting
+dimensionless nearest moment is bounded by $C(u^{2/3}+e/r)$
+since $u\ge1$. Restoring units and summing proves
+\begin{equation}\label{eq:t3d-contact}
+ \mathbb E_Q\sum_i d_i^{-2}\le C(A_{2/3}+E/(\lambda\sigma)).
+\end{equation}
+
+Set $\tau=\sqrt{E/(A_1+h_*^{-1}P_4)}$. For $\lambda\ge\tau/h_*$
+take $\sigma=\tau/\lambda$ in \eqref{eq:t3d-energy} and
+\eqref{eq:t3d-contact}. The costs $\tau A_1$ and $E/\tau$ have
+the stated bound. For $0\le\lambda<\tau/h_*$ use the unmarked
+product. Its energy is at most $B^\lambda[n]+C\lambda P_4$ by
+Lemma~\ref{lem:t3d-field}, and its nearest moment is at most $CI$ by
+the maximal-function estimate in Section~\ref{sec:t3-localization}.
+Finally apply the diagonal-preserving nearest-neighbor lift as in
+Section~\ref{sec:inhom-cusp}.
+\end{proof}
+
+\begin{corollary}[A hydrogenic core, Thomas--Fermi bulk and exponential tail
+\textnormal{[Proved here]}]\label{cor:t3d-atom}
+Use atomic units. For an integer $N=Z\ge2$ put $b=Z^{-1}$,
+$R_*=Z^{-1/3}$ and define the comparison profile
+\[
+ \Phi_Z(r)=
+ \begin{cases}
+ Z^3 e^{2(1-Zr)}, &0\le r<b,\\
+ (Z/r)^{3/2}, & b\le r<R_*,\\
+ r^{-6}, &R_*\le r<1,\\
+ e^{1-r}, & r\ge1.
+ \end{cases}
+\]
+Suppose $K^{-1}\Phi_Z(|x|)\le n(x)\le K\Phi_Z(|x|)$ and
+$T_W[n]\le K Z^2$. Then at every coupling there is a bosonic
+near-minimizer with exact density satisfying
+\[
+ D(Q)+\lambda U(Q)-B^\lambda[n]+\mathbb E_Q\sum_i d_i^{-2}
+ \le C_K Z^{7/3}\le C'_K\int n^{5/3}.
+\]
+In particular the exchange gap obeys this bound. The pointwise
+comparison permits angular and radial modulations. The normalized
+profile $n=Z\Phi_Z/\int\Phi_Z$ itself satisfies all the hypotheses.
+This is a theorem for prescribed densities.
+\end{corollary}
+
+\begin{proof}
+Take the dyadic widths $h=2^j b\le1$, $j\ge0$, adjoining $R_*$ and $1$
+as needed. Give each width mass proportional to
+$\min((Zh)^{3/2},h^{-3})$, with the total normalized to $Z$.
+The proportionality factor is bounded above and below because the two
+geometric sums peak at $R_*$ with size $Z$. Use reference exponential
+components centered at the origin. Their sum $g$ is comparable to
+$\Phi_Z$. Indeed the density amplitude at width $h$ is comparable to
+$D(h)=\min(Z^{3/2}h^{-3/2},h^{-6})$.
+For $b\le r\le1$ a width in $[r,2r]$ contributes at least $cD(r)$.
+Widths above $r$ sum to at most $C D(r)$ by geometric decay; below
+$r$, $D(h)\le D(r)(r/h)^6$ and the exponential $e^{-r/h}$
+sums the bound. Below $b$ the smallest width gives the lower bound
+and all amplitudes sum to $O(Z^3)$. For $r\ge1$ the width-one term
+is comparable to $e^{-r}$; for the upper bound sum
+$e^{-r} h^{-6}e^{-(1/h-1)}$ over widths. Thus $n$ and $g$ have
+bounded ratio even though the individual true components need not be
+exponentials.
+
+Direct radial integration gives $I\asymp_K Z^{7/3}$ and
+$P_4\asymp_K Z^{5/3}$. The shell masses also give
+\[
+ \sum_k m_k h_k^{-2}\le C Z^2,\qquad
+ \sum_k m_k h_k^{-1}\le C Z^{4/3},\qquad
+ \sum_k m_k h_k^{-4/3}\le C Z^{13/9}.
+\]
+In the inner sum a shell with weight $h^{-p}$ costs at most
+$C Z^{3/2}h^{3/2-p}$, and in the outer sum it costs at most
+$C h^{-3-p}$. There are a bounded number of widths per octave.
+The potential of a unit exponential of width $h$ is bounded by $C/h$
+by Newton's formula. Hence $V\le C Z^{4/3}$,
+$A_1+h_*^{-1}P_4\le C Z^{8/3}$, and
+$A_{2/3}\le C(Z^2+Z^{8/9}Z^{13/9})\le C Z^{7/3}$.
+The assumed kinetic bound gives $E\le C Z^2$. Theorem~\ref{th:t3d-widths}
+proves the claim; one may equivalently choose $\tau=Z^{-1/3}$ in
+its proof, using the product for $\lambda<Z^{2/3}$.
+
+The reference profile has mass comparable to $Z$ by the comparison
+with $g$. Its pieces meet continuously. For its kinetic integral the
+core costs $O(Z^2)$ by its mass and logarithmic slope $-2Z$.
+The inner bulk costs $O(Z^{3/2}\int_b^{R_*}r^{-3/2}dr)=O(Z^2)$.
+The outer bulk costs $O(\int_{R_*}^1 r^{-6}dr)=O(Z^{5/3})$ and
+the exponential tail costs $O(1)$. These calculations verify the
+Sobolev and kinetic assumptions after normalization.
+For fixed $K$ and large $Z$, the order of the exchange bound is
+necessary at zero coupling: the spin-$\tfrac12$ Lieb--Thirring
+inequality \textnormal{[Imported]} gives $F^0[n]\ge c I$, whereas
+$B^0[n]=T_W[n]\le K Z^2$.
+\end{proof}
+
+\paragraph{The three local scales \textnormal{[Proved here]}.}
+For the densities of Corollary~\ref{cor:t3d-atom}, the one-electron
+radius is comparable to $Z^{-1}$ at $|x|=O(Z^{-1})$.
+The upper density bound gives the lower radius bound, and a ball of
+radius $C_K/Z$ there encloses unit mass by the inner bulk lower bound
+for large $Z$. In the region $b\ll r=|x|\ll R_*$ the one-electron
+radius is of order $(r/Z)^{1/2}$. In $R_*\ll r\ll1$ it is of
+order $r^2$. In each bulk region this follows by integrating on balls
+with radii a small and a large constant times $n(x)^{-1/3}$: these
+radii are $o(r)$, so the comparison profile varies by a bounded factor
+on each ball. The heat tests above use envelope widths of order $r$
+in these regions. Tests up to those larger widths provide the bounds
+\eqref{eq:t3d-local}; the final operation uses one common physical
+resolution to handle pairs with different marks.
+
+For $u\ge1$ the mass outside $u$ is at most
+$C_K(1+u^2)e^{-u}$ and its contribution to $I$ is at most
+$C_K(1+u^2)e^{-5u/3}$. The unmodulated profile also has tail kinetic
+energy bounded by $C(1+u^2)e^{-u}$; for a modulated density the
+hypothesis is on its actual total $T_W$, not on a derivative inferred
+from pointwise comparison. Choose $D_K$ so the mass outside $D_K$
+is below $1/2$. For $|x|>D_K$ the enclosed-mass definition gives
+$|x|-D_K\le R(x)\le |x|+D_K$. Along the inward radial segment the
+density ratio on this ball can thus grow exponentially. The tail
+hypothesis used in the corollary is two-sided comparability to
+$e^{1-r}$ for $r\ge1$, with unit decay length independent of $Z$;
+no contrast across $R(x)$ is required there.
+
+\paragraph{Other tail rates \textnormal{[Proved here]}.}
+Replace the outer tail of $\Phi_Z$ by $e^{a(1-r)}$ for a fixed $a>0$, keeping the inner pieces.
+The dilate $\widehat n(y)=a^{-3}n(y/a)$ is comparable to $e^{1-|y|}$ beyond both tail junctions.
+Inside, the inner profile has $|r\,\partial_r\log\Phi_Z|\le6$ and the junctions lie in a
+fixed annulus, so the comparison constants change by factors depending on $a$ only. Since
+$T_W[\widehat n]=a^{-2}T_W[n]$, applying Corollary~\ref{cor:t3d-atom} to $\widehat n$ at coupling
+$\lambda/a$ and multiplying by $a^2$ gives the bound $C_{K,a}Z^{7/3}$, uniformly for $a$ in a
+compact subset of $(0,\infty)$.
+
+\paragraph{Real atoms.}
+Corollary~\ref{cor:t3d-atom} is a theorem for prescribed densities. We do not know a result
+establishing a two-sided pointwise comparison of this form, uniform in $Z$ and at all radii,
+for ground-state densities of neutral atoms. Even a known decay rate
+$a=2\sqrt{2I_{\rm ion}}$ allows an algebraic prefactor $r^\beta$, which no two-sided bound by
+$e^{-ar}$ absorbs when $\beta\ne0$.
+
+\paragraph{Open step \textnormal{[Conjecture]}.}
+The sharp all-coupling bound for arbitrary densities remains open.
+Lemma~\ref{lem:t3d-field} controls a first inverse-distance moment and
+a centered field energy at the actual one-electron radii. An
+inverse-square moment at those same radii does not follow by
+layer cake from a first moment. The corollary obtains the stronger
+moment using an exponential envelope and its width distribution.

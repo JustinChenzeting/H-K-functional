@@ -1,0 +1,7 @@
+# Exact two-site Hubbard functional F(d; U, t), d=(n1-n2)/2, is the lowest real root (to be proven) of P(F)=0:
+P = F**6 - 2*F**5*U + F**4*(-2*U**2*d**2 + U**2 + 12*d**2*t**2 - 4*t**2) + F**3*(4*U**3*d**2 - 52*U*d**2*t**2 + 4*U*t**2) + F**2*(U**4*d**4 - 2*U**4*d**2 + 20*U**2*d**4*t**2 + 76*U**2*d**2*t**2 + 48*d**4*t**4 - 32*d**2*t**4) + F*(-2*U**5*d**4 - 44*U**3*d**4*t**2 - 36*U**3*d**2*t**2 - 176*U*d**4*t**4 + 144*U*d**2*t**4) + U**6*d**4 + 24*U**4*d**4*t**2 + 4*U**2*d**6*t**4 + 120*U**2*d**4*t**4 - 108*U**2*d**2*t**4 + 64*d**6*t**6 - 64*d**4*t**6
+# Derivation: char poly p(E,x) = -E^3 + 2E^2U - EU^2 + 4Et^2 + Ex^2 - 4Ut^2 (x = Delta v);
+# eliminate x from p(F+xd, x)=0 and (d p_E + p_x)(F+xd, x)=0 via resultant in x; spurious factors d, d-1, d+1 dropped.
+# Check: U=0 -> (F^2+4d^2t^2)^2 (F^2 + 4d^2 t^2 - 4t^2): F = -2t sqrt(1-d^2) correct.
+# Numerics: U=t=1, d=1/3: constrained search = Legendre = -1.3733472573985771841 = lowest real root.
+# sympy galois_group at (U,t,d) in {(1,1,1/3),(3,1,1/2),(2,1,2/5),(5,1,1/7),(7/3,1,3/11)}: S6 each time.

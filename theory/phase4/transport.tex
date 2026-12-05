@@ -1,0 +1,396 @@
+\section{Fisher transport with fermionic exchange}\label{sec:fisher-exchange}
+
+Fix $n\in I_N$ and the spin-independent continuum Hamiltonian of
+Section~\ref{sec:setting}. In this section $Q$ denotes a probability density
+on $(\R^3)^N$. Its summed marginal $m_Q$ and cost $\mathcal C(Q)$ are
+\begin{align}
+ \int b\,m_Q &= \int \Big(\sum_{i=1}^N b(x_i)\Big) Q(X)\dd X,
+       && b\text{ bounded and measurable}, \label{eq:fx-marg}\\
+ \mathcal C(Q)&=\tfrac12\int |\nabla\sqrt Q|^2\dd X+\int WQ\dd X .
+       \label{eq:fx-cost}
+\end{align}
+The gradient uses all $3N$ coordinates. Its contribution equals one eighth
+of the Fisher information $\int_{\{Q>0\}}|\nabla Q|^2/Q$ when
+$\sqrt Q\in H^1$, by the product rule and the zero-set identity proved below.
+
+For $0\le k\le N$ let $G_k=S_k\times S_{N-k}$ permute the first $k$ and
+last $N-k$ positions separately. Parity is the sign in $S_N$, so simultaneous
+odd permutations in both blocks have even parity. Let $\mathcal A_k$ consist
+of the measurable $Q\ge0$ of integral one with $\sqrt Q\in H^1$, satisfying
+\begin{align}
+ Q\circ g&=Q &&(g\in G_k\text{ even}),\label{eq:fx-even}\\
+ Q\,(Q\circ\tau)&=0 &&\text{if }G_k\text{ has an odd element }\tau .
+       \label{eq:fx-odd}
+\end{align}
+Equalities hold almost everywhere. It suffices to test one fixed odd
+transposition in \eqref{eq:fx-odd}, since all odd elements lie in the same
+coset of the even subgroup. The full physical configuration probability
+within a sector will generally differ from $Q$. The summed marginal in
+\eqref{eq:fx-marg} accounts for this distinction.
+
+\begin{theorem}[Fermionic Fisher transport \proved]\label{th:fx-ensemble}
+For every $N\ge1$ and every $n\in I_N$,
+\begin{equation}
+ \boxed{\displaystyle
+ \FL(n)=\min\left\{\sum_j a_j\mathcal C(Q_j)\ \middle|\
+ \begin{gathered}
+ a_j\ge0,\quad \sum_j a_j=1,\quad Q_j\in\mathcal A_{k_j},\\[-2pt]
+ 0\le k_j\le N,\qquad \sum_j a_jm_{Q_j}=n
+ \end{gathered}\right\}.}
+ \label{eq:fx-ensemble}
+\end{equation}
+The minimum allows countably many terms. Finite mixtures with exactly the
+same marginal give the same infimum.
+\end{theorem}
+
+\begin{proof}
+\emph{Spin sectors.} Let $\sigma^k$ have $k$ up spins followed by $N-k$
+down spins and let $c_k=\binom Nk$. In the sector with $k$ up spins an
+antisymmetric spinor is identified with the scalar amplitude
+$u(X)=\sqrt{c_k}\,\psi(X,\sigma^k)$, which satisfies
+$u\circ g=\operatorname{sgn}(g)u$ for $g\in G_k$. Conversely set
+\[
+ \psi(X,\pi\sigma^k)
+   =c_k^{-1/2}\operatorname{sgn}(\pi)u(\pi^{-1}X)
+ \qquad(\pi\in S_N)
+\]
+and set other spin strings to zero. The stabilizer of $\sigma^k$ is $G_k$,
+so alternation makes this independent of the chosen representative.
+Relabeling coordinates in the finite spin sum preserves the $L^2$ norm,
+Dirichlet integral, Coulomb expectation and all the tests in
+\eqref{eq:fx-marg}. The identities also hold for unnormalized components.
+The sector projections multiply by indicators in a finite discrete space,
+and every permutation is a measure-preserving linear isometry on positions.
+Thus these operations preserve measurability and $H^1$. All almost-everywhere
+identities may be used simultaneously over the finite permutation group.
+
+\emph{Real scalar amplitudes.} For a real $H^1$ function $v$, the weak
+gradient vanishes almost everywhere on $\{v=0\}$, and
+$\nabla v_+=\mathbf1_{\{v>0\}}\nabla v$,
+$\nabla v_-=-\mathbf1_{\{v<0\}}\nabla v$, where $v_\pm=\max(\pm v,0)$.
+Indeed on almost every coordinate line a Sobolev representative is absolutely
+continuous. At a differentiability point that is an accumulation point of
+its zeros the derivative vanishes by difference quotients along the zeros.
+Isolated zeros are countable on a line. The ordinary chain rule away from
+zero, absolute continuity of the truncations, and Fubini give the identities.
+
+Take a normalized real alternating $u$, and fix an odd transposition $\tau$
+if one exists. Then $u_+\circ\tau=u_-$ and
+$Q=2u_+^2\in\mathcal A_k$. In particular, $\int u_+^2=\int u_-^2=1/2$
+and $\int|\nabla u_+|^2=\int|\nabla u_-|^2$ by the isometry. The truncation
+identities give $\int|\nabla\sqrt Q|^2=\int|\nabla u|^2$.
+Conversely, for $Q\in\mathcal A_k$ put $h=\sqrt Q$, $h'=h\circ\tau$ and
+$u=(h-h')/\sqrt2$. Both $h$ and $h'$ are invariant under the even subgroup
+by its normality, and $\tau$ exchanges them, so $u$ alternates under $G_k$.
+The disjointness condition gives
+\[
+ |u|^2=(Q+Q\circ\tau)/2,\qquad
+ \nabla h\cdot\nabla h'=0\quad\text{a.e.}
+\]
+The gradient statement follows by applying the zero-set identity to each
+factor. Thus $\|u\|_2=1$ and $\|\nabla u\|_2^2=\|\nabla h\|_2^2$.
+In both directions $W$ and $\sum_i b(x_i)$ are permutation invariant,
+so their integrals against $Q$ and $u^2$ agree. When $G_k$ has no odd
+element it is trivial. In that case use $Q=u^2$ in the forward construction
+and $u=\sqrt Q$ in the reverse one. The identity for $|u|$ preserves the
+Dirichlet integral. These arguments use no smoothness of nodal boundaries.
+
+\emph{Ensembles and attainment.} Take a minimizer supplied by
+Theorem~\ref{th:attain}. Its positive eigenvalues have a countable spectral
+resolution. Split each normalized eigenvector first into the finite sectors
+above, then split each scalar amplitude into its real and imaginary parts.
+Squared norms, squared gradients, and expectations of real multiplication
+operators add under these two operations. Weight each nonzero real component
+by its original eigenvalue times its squared norm and normalize it. The
+weights sum to one. The construction above gives a feasible family of the
+same cost. Its marginals sum in $L^1$ since they are nonnegative of common
+mass $N$. Tonelli applies to both energy terms.
+
+Conversely, lift each $Q_j$ to a real normalized spinor $\psi_j$ in its
+sector. The series $\sum_j a_j|\psi_j\rangle\langle\psi_j|$ converges in
+trace norm by the summability of the weights. It is a state of density $n$
+by testing against bounded $b$. Bounded spectral truncations of $T$ and $W$,
+followed by monotone convergence, give its stated cost even if the
+$\psi_j$ are nonorthogonal. This proves equality and attainment.
+Corollary~\ref{cor:finiteconvex} gives finite pure-state mixtures at exact
+density and cost tending to $\FL(n)$. Splitting each of these finitely many
+vectors as above proves the finite-infimum assertion.
+\end{proof}
+
+\paragraph{Coincidence sets in three dimensions \proved.}
+Requiring a pointwise zero only when $x_i=x_j$ imposes no restriction on
+an $H^1$ equivalence class. Even locally in $H^1$ capacity that diagonal
+has size zero. Near a fixed compact piece, multiply a smooth compact cutoff
+equal to one there by a transverse cutoff equal to one for
+$|x_i-x_j|\le\epsilon$ and zero for $|x_i-x_j|\ge2\epsilon$, with
+gradient bounded by $C/\epsilon$. The squared $L^2$ norm is
+$O(\epsilon^3)$ and the squared gradient norm is $O(\epsilon)$ by
+integration in the three transverse coordinates. In comparison, a positive
+product density overlaps its odd image almost everywhere.
+Condition~\eqref{eq:fx-odd} tests that overlap without assigning a
+dimension to a general Sobolev nodal set.
+
+\begin{corollary}[Bosons and two electrons \proved]\label{cor:fx-bosons}
+For spinless bosons of any particle number, both the pure and ensemble
+functionals equal
+\begin{equation}
+ B_N(n)=\min\{\mathcal C(P):P\text{ a symmetric probability density},
+           \ \sqrt P\in H^1,\ P_1=n/N\}, \label{eq:fx-boson}
+\end{equation}
+where $P_1$ is the first marginal. For spin-$\tfrac12$ electrons,
+$\FL=\FLL=B_N$ at $N=1,2$. For all $N$, dropping
+\eqref{eq:fx-odd} from \eqref{eq:fx-ensemble} gives precisely $B_N$.
+\end{corollary}
+\begin{proof}
+For any finite-cost mixture of probabilities, form $P$ by averaging
+$\sum_j a_jQ_j$ over all permutations. This preserves Coulomb expectation and
+summed marginal, and makes each marginal $n/N$. Its square root is the
+pointwise Hilbert norm of the vector with entries
+$\sqrt{a_j/N!}\sqrt{Q_j\circ\pi}$, indexed by $j$ and $\pi\in S_N$.
+The Hoffmann--Ostenhof bound (Lemma~\ref{lem:ho}) uses the Hilbert-norm
+inequality, which bounds the Dirichlet integral of $\sqrt P$ by the
+corresponding mean. The same norm argument applied to the amplitudes
+of any bosonic ensemble gives the lower bound in \eqref{eq:fx-boson}.
+Conversely $\sqrt P$ is itself a normalized symmetric pure trial of cost
+$\mathcal C(P)$ and $P$ is feasible as one component of the relaxed problem.
+A product with factors $n/N$ is a finite-cost symmetric trial by
+$\sqrt n\in H^1$ and the Coulomb form bound. For attainment, take a minimizing
+sequence of $\sqrt P$. Fixed $n$ gives spatial tightness and bounded cost
+bounds the $H^1$ norm. The pure-vector compactness proof of
+Lemma~\ref{lem:compact} applies verbatim in the closed symmetric subspace.
+Strong $L^2$ convergence preserves the marginal, symmetry and positivity.
+Weak lower semicontinuity for gradients and Fatou for Coulomb give a minimizer.
+For two electrons multiply its square root by the normalized spin singlet
+$(\uparrow\downarrow-\downarrow\uparrow)/\sqrt2$. This pure trial attains
+the bosonic lower bound. For one electron use a fixed spin.
+\end{proof}
+
+\paragraph{Prior forms \imp.}
+Rousset minimizes a Dirichlet energy on a positive nodal region for a
+specified Hamiltonian and reconstructs the negative part by odd symmetry.
+Delle Site, Ghiringhelli and Ceperley combine a fixed-density Fisher search
+with paths restricted by a trial nodal surface. In
+\eqref{eq:fx-ensemble} the probabilities themselves determine the allowed
+regions and only their weighted summed marginal is prescribed.
+\href{https://www.numdam.org/item/10.1051/m2an/2010049.pdf}{Rousset, Eqs.~(1.14)--(1.17) and \S5}.
+\href{https://people.physics.illinois.edu/Ceperley/papers/233.pdf}{Delle Site et al., Eqs.~(5)--(8), (17)--(18)}.
+
+Furche gives the exact two-electron pair-density kinetic functional.
+Cotar, Friesecke and Kl\"uppelberg use the singlet lift in the proof of
+their semiclassical Theorem~5.2, \S5.5. Di Marino, Gerolin and Nenna
+write the bosonic problem in probability and Fisher variables in
+Eqs.~(1), (10)--(11).
+\cite{CotarFrieseckeKlueppelberg2013}
+\href{https://doi.org/10.1103/PhysRevA.70.022514}{Furche (2004)}.
+\href{https://cvgmt.sns.it/media/doc/paper/5924/Wavefunction_after_reports_second_round.pdf}{Di Marino, Gerolin and Nenna}.
+
+\begin{theorem}[Pure states and the number of components \proved]\label{th:fx-pure}
+In the spatial formulation \eqref{eq:fx-ensemble}, at most one component
+in each occupied spin sector gives the real pure-state minimum.
+At most two in each occupied sector gives the usual complex pure-state
+minimum $\FLL$. If the spin sector $k$ is prescribed, these statements
+use respectively one or at most two members of $\mathcal A_k$.
+
+Equivalently, take a single probability density on
+$(\R^3\times\{\uparrow,\downarrow\})^N$ with counting measure in spin.
+Apply \eqref{eq:fx-even}--\eqref{eq:fx-odd} to simultaneous permutations
+of whole particles in $S_N$. Sum over spin in \eqref{eq:fx-marg} and
+\eqref{eq:fx-cost}, taking only spatial gradients. In this formulation
+the real pure minimum uses one such probability, the complex pure minimum
+uses at most two, and the ensemble minimum allows countably many.
+\end{theorem}
+\begin{proof}
+A real spinor has one real amplitude per sector. Conversely lift each
+chosen component to its sector, multiply by the square root of its weight,
+and sum the vectors. Distinct sectors have disjoint spin strings, so this
+single real spinor has exactly the specified density and cost. For a complex
+spinor split each sector into real and imaginary parts. Conversely any two
+weighted real sector vectors $v,w$ combine as $v+iw$. Its squared norm,
+density, and kinetic and Coulomb energies are sums of the corresponding
+quantities for $v$ and $w$, regardless of their overlap. Summing over sectors
+completes the reconstruction. Complex attainment is Theorem~\ref{th:attain}.
+The real class has finite trials at every $n$: the conjugate orbital pairs
+in Theorem~\ref{th:harriman} can be replaced by normalized real cosine and
+sine combinations, a unitary orbital change preserving the determinant up
+to constant phase. The proof of Theorem~\ref{th:attain} applies to a real
+minimizing sequence since the real subspace is closed in $L^2$.
+
+On joint position--spin space repeat the positive-part construction in the
+proof of Theorem~\ref{th:fx-ensemble} for the full spinor and an exchange
+of two whole particles. Permutations preserve the product measure and the
+sum of spatial Dirichlet integrals. Sobolev truncation holds on each spin
+slice, so the same norm, cost, and summed marginal identities apply. For
+$N=1$ use the trivial-group construction. Splitting and recombining the
+real and imaginary parts now requires at most two joint probabilities
+for a complex spinor. Spectral resolution gives the ensemble assertion.
+\end{proof}
+
+\paragraph{The phase contribution \proved.}
+For a complex scalar amplitude $z=a+ib$ in a fixed spin sector, set
+$p=|z|^2$, $J=a\nabla b-b\nabla a$. Almost everywhere,
+\[
+ |\nabla z|^2=|\nabla\sqrt p|^2+
+          \mathbf1_{\{p>0\}}\,|J|^2/p ,
+\]
+with the last summand defined to be zero on $\{p=0\}$.
+On $\{p>0\}$ the chain rule gives
+$\nabla\sqrt p=(a\nabla a+b\nabla b)/\sqrt p$ (localize the norm away
+from zero). Expanding squares gives the identity. On the zero set both
+real gradients vanish. Wherever $z=\sqrt p\,e^{i\theta}$ has a differentiable
+local phase, the last term is $p|\nabla\theta|^2$. The current formula
+also covers phases without a global angle. Thus a strict gap $\FLL>\FL$
+compares at most two joint probabilities with an unrestricted ensemble.
+Comparing a single joint probability with the ensemble tests the real pure
+minimum. A single \emph{spatial} probability as in
+\eqref{eq:fx-ensemble} further fixes the spin sector.
+
+\begin{theorem}[Cost of dropping exchange \proved]\label{th:fx-gap}
+For $N\ge3$ take the densities $n_s(x)=Ns^3\pi^{-3/2}e^{-s^2|x|^2}$
+with $s>0$. They satisfy
+\[
+ \FL(n_s)-B_N(n_s)\ \ge\
+ (N-2)s^2-\binom N2\sqrt{2/\pi}\,s .
+\]
+In particular the error of the unrestricted transport formula is unbounded
+at each fixed $N\ge3$.
+\end{theorem}
+\begin{proof}
+Use the one-particle oscillator $h_s=-\Delta/2+s^4|x|^2/2$ as a form
+comparison. Its bottom is $3s^2/2$, with two spin orbitals there and every
+other spin orbital at energy at least $5s^2/2$. To see the gap, dilate to
+$s=1$. In one dimension the Gaussian $e^{-t^2/2}$ has energy $1/2$.
+The operator $t-\partial_t$ raises energy by one by its commutator with
+$h_1$ in that dimension. Its iterates on the Gaussian are polynomials of
+successive degrees times the Gaussian, with nonzero leading coefficients.
+They are complete: a function in $L^2$ orthogonal to all these functions
+has $\int f(t)e^{-t^2/2}e^{zt}\dd t$ entire with all derivatives zero at
+zero, by Cauchy--Schwarz and Gaussian decay. Fourier uniqueness on imaginary
+$z$ implies $f=0$. Products in three dimensions give the stated levels.
+In the determinant basis, at most two fermions occupy the lowest spatial
+orbital, so $\sum_i h_s(i)\ge (3N/2+N-2)s^2$. The bound extends from the
+basis to its form domain and to ensembles. The trap is integrable against
+$n_s$, and its expectation, by truncation in \eqref{eq:fx-marg}, is
+$\int s^4 |x|^2 n_s(x)/2\dd x=3Ns^2/4$. Subtract this common trap
+expectation and use $W\ge0$ to obtain $\FL(n_s)\ge(3N/4+N-2)s^2$.
+
+For $B_N$, take the product of $N$ copies of $n_s/N$. Its kinetic cost is
+$3Ns^2/4$. Two independent draws have difference density
+$s^3(2\pi)^{-3/2}e^{-s^2|x|^2/2}$. Integration in radial coordinates gives
+mean Coulomb cost $\sqrt{2/\pi}\,s$ per pair. Subtracting this trial upper
+bound yields the result.
+\end{proof}
+
+\begin{theorem}[No uniform finite number of spatial components \proved]
+\label{th:fx-rank}
+Write $F^{[m]}(n)$ for the infimum in \eqref{eq:fx-ensemble} restricted to
+at most $m$ spatial components. For each integer $m\ge1$ there are a particle
+number $N$ and compactly supported $n_s\in I_N$ for which
+$F^{[m]}(n_s)-\FL(n_s)\to\infty$ as $s\to\infty$. Even the restriction
+to one component per spin sector can give an unbounded error.
+\end{theorem}
+\begin{proof}
+Use the unit Dirichlet ball and a shell of angular degree $\ell$ with
+$d=2\ell+1>m$. Such shells exist for arbitrary $\ell$ by radial separation,
+and Lemma~\ref{lem:ballshell} excludes coincidences of distinct degrees.
+Fill all lower shells with both spins, then add one valence electron.
+Write $N$ for the resulting particle number and $E_0$ for its ground
+kinetic energy. For a real orthonormal shell basis $f_1,\ldots,f_d$, the
+equal mixture of the $d$ real determinants with valence $f_a\uparrow$
+has energy $E_0$ and density
+\[
+ n_0=n_{\rm core}+d^{-1}\sum_{a=1}^d f_a^2 .
+\]
+By Theorem~\ref{th:fx-ensemble}, each spatial component $Q_j$ lifts to
+a normalized real amplitude in its prescribed spin sector, with the same
+kinetic energy and summed marginal.
+Each real ground vector in a fixed spin sector uses a single real valence
+orbital, with definite spin since the filled core has equal spin counts.
+This follows by expanding in the determinant eigenbasis. The coefficient
+matrix of its valence density in the products $f_af_b$ is therefore $vv^t$
+for a unit real vector $v$. A mixture of $m$ such terms has matrix rank at
+most $m$. Lemma~\ref{lem:products} gives independence of the products for
+$a\le b$, hence $n_0$ requires matrix $I_d/d$, of rank $d$.
+
+For clarity the rank obstruction gives a \emph{positive} gap in the
+fixed-density kinetic infimum. Any trial of density $n_0$ has all its
+positive-weight sector vectors supported in the closed product of balls,
+by the summed marginal and nonnegativity. Their zero extensions belong
+to $H^1_0(B^N)$ upon restriction, as in Theorem~\ref{th:open-shell-gap}.
+Pad to $m$ terms with zeros and absorb the square roots of the weights into
+the real vectors. A bounded-energy sequence has bounded $H^1$ norm in
+each of these finitely many slots. Pass to a subsequence with fixed sector
+labels and weak $H^1$ and strong $L^2$ limits by compactness on the ball.
+The limits retain summed norm one and density $n_0$ by $L^2$ convergence
+of vectors and $L^1$ convergence of their squares. Their kinetic energy is
+at most the lower limit. A total energy $E_0$ would put every nonzero
+vector in the ground eigenspace, contradicting the rank bound. The
+restricted class has a finite trial by the real determinant construction.
+Its minimum is thus $E_0+g_m$ for some $g_m>0$.
+
+Dilation gives $n_s(x)=s^3n_0(sx)$ and scales that kinetic minimum by $s^2$.
+The $d$-determinant trial has finite mean Coulomb energy $w_0$ at $s=1$
+and cost $s^2E_0+s w_0$ after dilation. Hence
+$F^{[m]}(n_s)-\FL(n_s)\ge s^2g_m-s w_0$. This rules out a fixed bound
+independent of $N$. For the one-per-sector restriction,
+Theorem~\ref{th:fx-pure} identifies its value with the real pure minimum,
+which is at least $\FLL$. Theorem~\ref{th:open-shell-gap} already gives
+an unbounded difference from $\FL$ at $N=9$.
+\end{proof}
+
+\paragraph{A distinction already at three electrons \proved.}
+The same ball argument shows concretely what the pure-state qualifications
+change. Fill the lowest orbital with both spins. The next shell has three
+real orbitals $f_1,f_2,f_3$ of degree one. For $r=2,3$ prescribe valence
+density $r^{-1}\sum_{a=1}^r f_a^2$. Product independence forces its
+coefficient matrix to have rank $r$. For $r=2$ the real valence spinor
+$(f_1\uparrow+f_2\downarrow)/\sqrt2$ attains the ground kinetic energy.
+A single real sector vector has rank at most one. For $r=3$ the complex
+valence spinor $((f_1+if_2)\uparrow+f_3\downarrow)/\sqrt3$ attains that
+energy, while any real pure spinor gives a sum of two real outer products
+and has rank at most two. In both examples the indicated spinor is wedged
+with the filled core. Compactness in the restricted real class gives a
+strict kinetic gap by the preceding proof (real pure vectors form a closed
+class). Dilation and the finite Coulomb cost of the displayed trial make
+each respective difference unbounded for the interacting functional:
+single real sector versus unrestricted real pure in the first example,
+and real pure versus complex pure in the second.
+
+\begin{theorem}[Proper marginals do not decide exchange admissibility \proved]
+\label{th:fx-propermarginals}
+In every sector with an odd exchange there exist two spatial probabilities
+whose square roots are smooth and compactly supported, and whose labeled
+marginals on every proper subset of the $N$ coordinates agree. Exactly
+one of the two probabilities belongs to $\mathcal A_k$.
+\end{theorem}
+\begin{proof}
+Take $2N$ disjoint translates $b_1,c_1,\ldots,b_N,c_N$ of the same
+nonzero nonnegative smooth compactly supported bump on $\R^3$. Put
+$d_j=b_j^2-c_j^2$ and $D(X)=\det[d_j(x_i)]_{i,j=1}^N$.
+The determinant alternates in the coordinates. Its integral in any one
+coordinate vanishes at fixed other coordinates by expansion along the
+corresponding row, since every $d_j$ has zero integral. The determinant
+is nonzero on a product of bump interiors. Write $Z=\int |D|>0$ and set
+\[
+ Q=2D_+/Z,\qquad P=|D|/Z .
+\]
+Odd exchange interchanges $D_+$ and $D_-$, so both probabilities have
+unit mass. Expansion of $D$ gives signed products of squared bumps on
+pairwise disjoint Cartesian supports. Thus $\sqrt Q$ and $\sqrt P$ are
+finite sums of smooth bump products with constant coefficients.
+$Q$ has even invariance and odd-image disjointness. The symmetric $P$ is
+positive on a set of positive measure and overlaps its odd image there.
+Finally $Q-P=D/Z$ integrates to zero in every coordinate, which gives
+equality of all proper marginals. This obstruction concerns the admissibility
+of an individual component in \eqref{eq:fx-ensemble}. Other variational
+formulations may use different variables or a different cost.
+\end{proof}
+
+\paragraph{Continuum and lattice kinetic energies \proved.}
+On a graph edge with real endpoint values $u(x)>0>u(y)$,
+\[
+ |u(x)-u(y)|^2
+ -|u_+(x)-u_+(y)|^2-|u_-(x)-u_-(y)|^2=2u_+(x)u_-(y)>0 .
+\]
+A lattice hop can therefore give a nonzero cross term between the two
+parts. A discrete transport formula must account for these edges.
+The continuum proof uses locality of weak derivatives on zero sets.

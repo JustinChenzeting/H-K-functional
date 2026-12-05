@@ -1,0 +1,196 @@
+\section{An extensive exchange bound for periodic layers}
+\label{sec:inhom-layers}
+This section extends Theorem~\ref{th:hom-periodic} beyond constant density.
+For a density constant on parallel planes and repeating within
+$K$ mean spacings, the fermion--boson gap is at most
+$C_K N\bar n^{2/3}$ at every coupling. A bosonic near-minimizer with
+the exact density has a hard pair exclusion. The layer profile can have
+order-one contrast. The bound for general
+$\bar n/2\le n\le2\bar n$ and the independent-row exterior-cost
+estimate remain open here.
+
+Use the cubic torus $\mathbb T_L^3$, $V=L^3$, its geodesic distance $d$,
+and the mean-zero Green function $-\Delta w_L=4\pi(\delta_0-1/V)$.
+Write $\bar n=N/V$, $\ell=\bar n^{-1/3}$, $W_L=\sum_{i<j}w_L(x_i-x_j)$,
+$U(P)=\int W_L P$, and $D(P)=\tfrac12\int|\nabla\sqrt P|^2$.
+The bosonic search $B^\lambda[n]$ minimizes $D+\lambda U$ over
+symmetric probability densities with $\sqrt P\in H^1$ and one-body
+density $n$ (each probability marginal is $n/N$). The fermionic search
+$F^\lambda[n]$ uses spin-$\tfrac12$ ensembles at the same density.
+
+\begin{theorem}[Separation for a layered marginal \proved]
+\label{th:inhom-layers}
+Let $N\ge2$, $K\ge1$, $\int n=N$, $n\ge0$, and $\sqrt n\in H^1$.
+Suppose $n(x)=f(k\cdot x/L)$ for a one-periodic profile $f$ and
+$k\in\mathbb Z^3\setminus\{0\}$, with layer period $h=L/|k|\le K\ell$.
+Set $q=\ell/(2+2\pi K^2)$. For every admissible bosonic plan $P$ there
+is an admissible plan $Q$ at the same $n$ such that
+\[
+ Q\bigl(\min_{i<j}d(x_i,x_j)\le q/2\bigr)=0,\qquad
+ U(Q)\le U(P),\qquad D(Q)\le D(P)+C_K N\ell^{-2}.
+\]
+There is also a fermionic ensemble at $n$ with interaction $U(Q)$
+and kinetic energy at most $D(P)+C_K N\ell^{-2}$. Consequently
+\[
+ 0\le F^\lambda[n]-B^\lambda[n]\le C_K N\bar n^{2/3}
+ \qquad(\lambda\ge0).
+\]
+One may take $C_K=288\pi^2(2+2\pi K^2)^2$.
+\end{theorem}
+
+\begin{proof}
+Let $H=\{t\in\mathbb T_L^3:k\cdot t/L\in\mathbb Z\}$, the compact
+group of translations preserving the layer phase. The argument has two
+uses for $H$. Planes in its lift bound a slab on which the Coulomb
+potential obeys a minimum principle. Averaging over $H$ recovers the
+density after localized configurations have moved independently.
+
+\emph{Localize and retain every component.}
+Set $a=q/8$, $M=\lceil\sqrt3 L/a\rceil$, and $b=L/M$.
+On each coordinate circle use the $M$ translates, centered at $jb$,
+of $\cos(\pi t/(2b))$ on $[-b,b]$, extended by zero and periodized.
+Their squares sum to one, and their squared derivatives sum to
+$\pi^2/(4b^2)$ almost everywhere. Their three-dimensional tensor
+products $\chi_\alpha$ are supported in balls of radius $\sqrt3 b\le a$.
+They satisfy $\sum_\alpha\chi_\alpha^2=1$ and
+$\sum_\alpha|\nabla\chi_\alpha|^2=3\pi^2/(4b^2)\le9\pi^2/a^2$,
+since $b\ge a/(2\sqrt3)$.
+For a multi-index $A=(\alpha_1,\ldots,\alpha_N)$ localize $\sqrt P$ by
+$\prod_i\chi_{\alpha_i}(x_i)$. Call its squared norm $p_A$ and its
+normalized amplitude $u_A$, omitting zero weights. Then
+\[
+ \sum_A p_A |u_A|^2=P,\qquad
+ \sum_A \frac{p_A}{2}\|\nabla u_A\|_2^2
+ \le D(P)+\frac{9\pi^2 N}{2a^2}.
+\]
+The kinetic bound follows by expanding the squares and using
+$\sum_\alpha\chi_\alpha\nabla\chi_\alpha=0$.
+
+\emph{The slab estimate.}
+For each $A$, translate its $N$ packet coordinates independently by
+elements of $H$, minimizing the total interaction on $H^N$. The minimum
+exists. Translation is continuous in $H^1$, and expectation of a pair
+potential is continuous in that norm by the local three-dimensional
+Hardy inequality \textnormal{[Imported]} in $x_i$ about $x_j$
+(the remainder after cutting off the Coulomb pole is bounded).
+Write $v$ for this translated normalized amplitude and $z_i$ for its
+packet centers. Holding the other packets fixed, define on displacement space
+\[
+ p_i(t)=\int |v(X)|^2\sum_{j\ne i}w_L(t+x_i-x_j)\,dX,\qquad
+ \beta=\frac{2\pi(N-1)}{V}.
+\]
+Then $p_i(t)\ge p_i(0)$ for $t\in H$. On the lift to $\mathbb R^3$,
+$\Delta p_i\le 2\beta$ in distributions: each translated Green pole
+subtracts a positive measure from the constant background.
+
+Put $\nu=k/|k|$, $s=\ell/2$ and $D_0=h\lceil s/h\rceil$.
+Thus $s\le D_0\le K\ell$: if $h\le s$ then $D_0<2s$, and if $h>s$
+then $D_0=h$. Both faces $\nu\cdot t=\pm D_0$ project into $H$.
+On the slab between them the continuous function
+$p_i(t)+\beta(D_0^2-(\nu\cdot t)^2)$ is superharmonic and has boundary
+values at least $p_i(0)$. Taking the quotient by the rank-two lattice
+$L\mathbb Z^3\cap\nu^\perp$ makes the closed slab compact. The
+superharmonic minimum principle \textnormal{[Imported]} therefore gives
+\begin{equation}\label{eq:inhom-slab}
+ p_i(t)\ge p_i(0)-\beta\bigl(D_0^2-(\nu\cdot t)^2\bigr)
+ \qquad (|\nu\cdot t|\le D_0).
+\end{equation}
+Equivalently, mollify $p_i$ periodically, apply the classical minimum
+principle with the uniform mollification error on the faces, and pass
+to the limit.
+
+Average \eqref{eq:inhom-slab} over $|t|=s$. The mean of $(\nu\cdot t)^2$
+is $s^2/3$. Since $s<L/2$, the spherical Green-function identity in
+the proof of Theorem~\ref{th:hom-periodic} gives the same mean as
+\[
+ p_i(0)+\frac{\beta s^2}{3}-
+ \int |v(X)|^2\sum_{j\ne i}
+ \left(\frac1{d(x_i,x_j)}-\frac1s\right)_+\,dX .
+\]
+Indeed the quadratic background has mean increment $2\pi s^2/(3V)$
+per pair, and the spherical mean of the Coulomb pole inside the sphere
+is $1/s$ by \href{https://www.math.utoronto.ca/courses/apm346h1/20151/L25.html}{Newton's shell theorem}
+\textnormal{[Imported]}. A sphere missing the pole has no pole correction.
+Subtracting the two formulas yields
+\[
+ \int |v|^2\sum_{j\ne i}
+ \left(\frac1{d(x_i,x_j)}-\frac1s\right)_+\,dX
+ \le\beta D_0^2
+ \le(1-1/N)\frac{2\pi K^2}{\ell}
+ <\frac1q-\frac1s .
+\]
+If $d(z_i,z_j)\le q-2a$, the corresponding particle distance is at most
+$q$ throughout the packet support. That term alone contradicts the
+strict inequality. Thus every pair of packet balls has distance greater
+than $q-4a=q/2$. Translations preserve the kinetic energy, and their
+minimization can only decrease the interaction of each component.
+
+\emph{Recover the complete marginal.}
+Mix the translated densities $|v_A|^2$ with their original weights
+$p_A$, symmetrize the labels, and average over a common translation
+with normalized Haar measure on $H$. For a continuous one-body test
+$\phi$ write $\phi_H(x)=\int_H\phi(x+t)\,dt_H$. Each individual
+packet displacement leaves $\phi_H$ invariant. The output $Q$ satisfies
+\[
+ \int \sum_i\phi(x_i) Q(X)\,dX
+ =\sum_A p_A\int\sum_i\phi_H(x_i)|u_A(X)|^2\,dX
+ =\int\phi_H n=\int\phi n .
+\]
+The last equality uses the $H$-invariance of $n$. Keeping every
+localization weight is what retains the prescribed distribution of the
+layer phase. Common translation and label permutations preserve both
+pair distances and interaction. The square root of the mixture is the
+pointwise Hilbert norm of the component amplitudes, so its gradient
+cost is bounded by their averaged cost.
+
+For the fermionic ensemble, antisymmetrize each $v_A$ with all spins up
+using the normalized signed permutation sum. Distinct permuted products
+of packet balls are disjoint with positive separation. The spinor
+therefore has the symmetrized diagonal, the original kinetic energy
+and the original interaction of $v_A$. The same mixture and common
+translation give the asserted ensemble. Substitution of $a=q/8$
+gives $C_K$. Taking the infimum over $P$ proves the upper gap bound.
+For the lower bound the spin and ensemble norm of any fermionic trial
+amplitude yields a bosonic square root with the same diagonal and no
+larger gradient cost.
+\end{proof}
+
+\paragraph{Tagged tail and a nonconstant example \proved.}
+The product trial has finite energy, and compactness of $H^1$ into
+$L^2$ on the configuration torus and lower semicontinuity of the
+bounded-below interaction give a bosonic minimizer at the fixed
+marginal. Applying the theorem to it gives a $C_K N\bar n^{2/3}$-near-minimizer.
+For $N\ge3$ the distance $d_{1,2}$ to the second neighbor has
+$\Pr_Q(d_{1,2}<r)=0$ for $r\le q/2$ and hence
+$\Pr_Q(d_{1,2}<r)\le(2r/q)^3$ for all $r>0$.
+For example, $N=m^3$, $m\ge2$, and
+$n(x)=\bar n[1+\tfrac12\cos(2\pi m x_3/L)]$ give $h=\ell$ and $K=1$
+at every system size.
+
+\paragraph{The independent-row exchange \proved.}
+For general $n\le2\bar n$, condition on an entire first row $X$ and
+select its point $x$ in a triple of diameter $r<L/2$. Draw an independent
+row $Y$ and choose its label $J$ uniformly. The probability of a point
+of $Y\setminus\{Y_J\}$ in $B_r(x)$ is at most $\int_{B_r(x)}n$.
+The probability of $Y_J$ lying within $r$ of any point of
+$X\setminus\{x\}$ is at most $(N-1)2\bar n|B_r|/N$. Hence with
+conditional probability at least $1-4\bar n|B_r|$ the swap breaks the
+chosen triple and neither inserted point makes a new pair at that scale.
+
+The mean energy change before imposing geometric success has an exact
+form. Write $A=X\setminus\{x\}$, $\Phi_A(t)=\sum_{a\in A}w_L(t-a)$
+and $u=w_L*(n/N)$. If the independent row has law $P$, then
+\[
+ \mathbb E[\Delta W\mid X,x]
+ =\sum_{a\in A}u(a)+(N-1)u(x)-\Phi_A(x)-2U(P)/N .
+\]
+Indeed, for $y=Y_J$ and $B=Y\setminus\{y\}$ the change in the sum of
+the two row energies is $\Phi_A(y)-\Phi_A(x)+\Phi_B(x)-\Phi_B(y)$.
+The incoming point has law $n/N$, the expected empirical measure of
+$B$ is $(N-1)n/N$, and averaging $\Phi_B(y)$ over the label counts
+each original pair twice with weight $1/N$.
+\textnormal{[Conjecture]} A uniform positive probability of geometric
+success together with an exterior cost below the close-triple saving
+remains unproved. The two close neighbors contribute to $\Phi_A(x)$,
+but the union bounds give no estimate at scale $1/r$ on the remaining
+field conditional on the triple, or on its correlation with success.

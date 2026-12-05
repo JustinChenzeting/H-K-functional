@@ -1,0 +1,12 @@
+\begin{corollary}[Charge comparison for every bilinear term \proved]\label{cor:bilinear}
+More generally, let $A$ be any functional defined on the test fragments and additive on disjoint supports, and $B$ any fixed bilinear form defined on their linear span. Then $A[n]+B(n,n)$ cannot agree with $F[n]$ on $I_2$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{th:structure}'s cancellation already proves this: disjoint additivity writes $A[n_b]$ as a sum of terms depending on at most one bit, and bilinearity writes $B(n_b,n_b)$ as a sum of terms depending on at most two. A second proof identifies the two different charge coefficients directly. Write $\rho_u=\phi_u^2$, $\kappa(u,v)=B(\rho_u,\rho_v)+B(\rho_v,\rho_u)$, and $\delta H=H(u,v)+H(u',v')-H(u,v')-H(u',v)$. For unit blobs $\rho_u+\rho_v$ the candidate has $\delta G=\delta\kappa$. For $\tfrac12(\rho_u+\rho_v)+\rho_C$, with $C$ fixed through the four evaluations, it has $\delta G=\tfrac14\delta\kappa$. These equations allow arbitrary position dependence in $A$ and $B$.
+
+Taking $C$ to infinity in the second test gives $\delta F\to0$ by Lemma~\ref{lem:blobs} and constancy of $\TW$. Thus exactness would force $\delta\kappa=0$ for every four disjoint candidate sites. In the unit-blob test, at separation $R>2a$, every occupied pair distance is at most $R+2a$ since both positions lie in the support union. The singlet $S(\phi_u,\phi_v)$ gives the matching upper bound
+\[
+ \frac1{R+2a}\le F[\rho_u+\rho_v]-\TW[\rho_u+\rho_v]\le\frac1{R-2a}.
+\]
+Take $a=1$ and $u=0,u'=100,v=10,v'=110$ on an axis. The two positive terms have separation ten and the other two have separations $110,90$. Hence $\delta F\ge2/12-1/108-1/88>0$. This contradicts the first test identity with $\delta\kappa=0$.
+\end{proof}

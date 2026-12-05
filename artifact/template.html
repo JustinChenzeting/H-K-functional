@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hohenberg–Kohn universal functional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE work: a mathematical paper to be read and checked, conclusion first
+   IDEA a journal offprint: the boxed answer, a ledger of what is proved, then the paper itself
+   PICTURE the universal formula set large in a ruled panel, with the two-column ledger "what it is / what it cannot be"
+   COLOUR white paper, ink #15171c, one deep blue #1d3fa0 for structure and links, grade chips in blue, grey, teal, magenta; night #0e1116
+   TYPE Source Serif 4 for text and titles, Inter for labels and chips, KaTeX for mathematics
+   LAYOUT title and conclusion across the top, formula band full width, ledger in two columns (stacked under 760px), section links, then a 72ch text column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#15171c,#e6e8ee);--mute:light-dark(#5a606c,#a3a9b6);--rule:light-dark(#d9dce3,#2a303b);--blue:light-dark(#1d3fa0,#8fa8ff);--panel:light-dark(#f3f5fa,#151a24);--thm:light-dark(#f6f8fd,#131926);--imp:light-dark(#f4f4f2,#171a1f);--teal:light-dark(#0f6e6e,#6fd3cf);--mag:light-dark(#a3135f,#ff8ac4)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Source Serif 4",Georgia,"Times New Roman",serif;overflow-x:clip}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header h1{font-size:clamp(32px,4.4vw,50px);line-height:1.06;letter-spacing:-.02em;font-weight:700;margin:0 0 18px;max-width:20ch;text-wrap:balance}
+.lede{font-size:19px;max-width:66ch;margin:0 0 14px}
+.note{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);margin:0;max-width:80ch}
+.formula{border-top:2px solid var(--blue);border-bottom:1px solid var(--rule);background:var(--panel);margin-top:28px;padding:22px clamp(12px,3vw,32px) 18px}
+.formula .eq{overflow-x:auto;overflow-y:hidden;font-size:clamp(15px,2.1vw,22px);padding:4px 0}
+.parts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:10px;font:14px/1.45 Inter,system-ui,sans-serif;color:var(--mute)}
+.parts b{display:block;color:var(--ink);font-weight:600;font-size:15px}
+.ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;margin-top:30px}
+.ledger h2{font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+.ledger ol{list-style:none;margin:0;padding:0}
+.ledger li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:11px 0;border-top:1px solid var(--rule);font-size:16px;line-height:1.45}
+.ledger li a.sec{font:13px Inter,system-ui,sans-serif;white-space:nowrap;justify-self:end;align-self:start;padding-top:3px}
+.ledger li .chip{grid-column:1;justify-self:start}
+.chip{display:inline-block;font:500 12.5px/1.2 Inter,system-ui,sans-serif;padding:3px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;vertical-align:1px}
+.chip.proved{color:var(--blue)}
+.chip.imported{color:var(--mute)}
+.chip.numerical{color:var(--teal)}
+.chip.conjecture,.chip.conditional{color:var(--mag)}
+.chip.other,.chip.known{color:var(--mute)}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--bg);z-index:5}
+nav.toc .scroll{display:flex;gap:6px 22px;flex-wrap:nowrap;padding:12px max(5vw,16px);font:14px Inter,system-ui,sans-serif;white-space:nowrap}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--blue);text-decoration:underline}
+@media(min-width:900px){nav.toc{position:sticky;top:0}}
+main{padding:clamp(20px,3vw,40px) max(5vw,16px) 64px}
+article{max-width:74ch;margin:0 auto}
+article h2{font-size:30px;line-height:1.12;letter-spacing:-.015em;margin:56px 0 14px;padding-top:18px;border-top:2px solid var(--ink);text-wrap:balance}
+article h3{font-size:21px;line-height:1.2;margin:34px 0 10px}
+article h4{font-size:18px;margin:26px 0 8px}
+.header-section-number{color:var(--blue);margin-right:.45em;font-variant-numeric:tabular-nums}
+article p{margin:0 0 14px}
+.theorem,.lemma,.corollary{background:var(--thm);border-left:3px solid var(--blue);padding:14px 18px 4px;margin:22px 0;border-radius:0 6px 6px 0}
+.importedthm{background:var(--imp);border:1px solid var(--rule);padding:14px 18px 4px;margin:22px 0;border-radius:6px;font-size:16px}
+.proof{margin:10px 0 22px;padding-left:18px;border-left:1px solid var(--rule)}
+.proof>p:last-child::after{content:"\220E";float:right;color:var(--mute);margin-left:12px}
+.math.display{display:block;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex{font-size:1.06em}
+.katex-display{margin:.7em 0}
+figure{margin:28px 0;padding:14px;background:#fff;border:1px solid var(--rule);border-radius:6px}
+figure img{max-width:100%;height:auto;display:block;margin:0 auto 6px}
+figure p{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0}
+figure p img{flex:1 1 300px;width:0;min-width:240px}
+figcaption{font:14px/1.5 Inter,system-ui,sans-serif;color:#3d424c;margin-top:8px}
+.scroll,pre{overflow-x:auto}
+table{border-collapse:collapse;font:14px/1.45 Inter,system-ui,sans-serif;width:100%;margin:18px 0}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-weight:600}
+#refs{font-size:15px}
+#refs .csl-entry{margin:0 0 8px;padding-left:1.6em;text-indent:-1.6em}
+.abstract{max-width:74ch;margin:0 auto;font-size:16.5px}
+.abstract h2{font:600 15px Inter,system-ui,sans-serif;color:var(--mute);margin:0 0 6px;border:0;padding:0}
+@media(max-width:760px){.ledger{grid-template-columns:minmax(0,1fr);gap:26px}.parts{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:600px){body{font-size:16.5px}article h2{font-size:25px}table{font-size:13px}th,td{padding:6px 4px}.theorem,.lemma,.corollary,.importedthm{padding:12px 12px 2px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.author{margin:.4rem 0 .2rem;font-size:1.05rem}
+</style>
+</head>
+<body>
+<header class="band">
+<div class="wrap">
+<h1>The universal functional of the second Hohenberg–Kohn theorem</h1>
+<p class="lede">The universal functional is Lieb’s ensemble constrained search. It equals the Legendre–Fenchel transform of the ground energy and, as proved here, an attained minimum of Fisher-information kinetic energy plus Coulomb repulsion over many-electron position probabilities, with antisymmetry entering as one explicit constraint. Dropping that constraint leaves a convex bosonic transport. The difference, the cost of exchange, is bounded at every coupling strength, and for smooth densities of bounded contrast, periodic or in open space, it is extensive: at most a constant times the Thomas–Fermi kinetic scale. For continuous densities it vanishes exactly when some bosonic optimum has at most two electrons in each connected piece of the density. The paper proves every property the second Hohenberg–Kohn theorem needs. It then shows the functional cannot be simplified in four precise senses: not to the pure-state search for any <span class="math inline">N\ge3</span>, not to radicals even on two sites, not to any formula of bounded point order, and not to a polynomial-time algorithm unless QMA&nbsp;⊆&nbsp;NP.</p>
+<p class="author"><strong>Justin Chen</strong> · Cornell University · <a href="mailto:zc565@cornell.edu">zc565@cornell.edu</a></p>
+<p class="note">5 December 2026 · <a href="Chen_HK_universal_functional.pdf">PDF (171 pp.)</a>. Prepared with substantial AI assistance (see Acknowledgements); not peer reviewed. Every result carries a grade; “Proved here” means a complete proof in this document, not a claim of priority.</p>
+<div class="formula">
+<div class="eq"><span class="math display">\boxed{\begin{aligned}F_{\mathrm L}[n]&=\min_{\Gamma\mapsto n}\operatorname{Tr}\big[(T+W)\Gamma\big]=\sup_{v\in L^{3/2}+L^\infty}\Big(E_N(v)-\int vn\Big)\\&=\min_{\sum_j a_j m_{Q_j}=n}\ \sum_j a_j\Big(\tfrac12\int|\nabla\sqrt{Q_j}|^2+\int W\,Q_j\Big),\qquad Q_j(X)\,Q_j(\tau X)=0\end{aligned}}</span></div>
+<div class="parts">
+<div><b>Constrained search</b>Minimum over mixed <span class="math inline">N</span>-electron states with density <span class="math inline">n</span>; attained for every <span class="math inline">n\in I_N</span>.</div>
+<div><b>Dual form</b>Supremum over potentials in Lieb’s space. The energy <span class="math inline">E_N(v)=\inf_n(F_{\mathrm L}[n]+\int vn)</span> is attained exactly when a ground state exists.</div>
+<div><b>Fisher transport</b>Mixtures of position probabilities <span class="math inline">Q_j</span> in fixed spin sectors, even-permutation symmetric, disjoint from their image under one same-spin swap <span class="math inline">\tau</span>; their summed marginals give <span class="math inline">n</span>.</div>
+</div>
+<div class="ledger">
+<section>
+<h2>What the functional is</h2>
+<ol>
+<li><span>An attained Fisher-information transport over position probabilities with an explicit exchange constraint; for two electrons and bosons the constraint disappears.</span><a class="sec" href="#sec:fisher-exchange">§{{sec:fisher-exchange}}</a><span class="chip proved">Proved here</span></li>
+<li><span>Bracketed by two convex Fisher transports over the full position probability <span class="math inline">P</span>, differing by <span class="math inline">C_N\int P\sum_{i&lt;j}|x_i-x_j|^{-2}</span> with <span class="math inline">C_N&lt;23</span> for every <span class="math inline">N</span>.</span><a class="sec" href="#sec:diag-lift">§{{sec:diag-lift}}</a><span class="chip proved">Proved here</span></li>
+<li><span>At every coupling <span class="math inline">\lambda\ge0</span>, within <span class="math inline">A_N\|n\|_3</span> of the bosonic Fisher transport with no exchange constraint; the strong-coupling expansion is statistics-blind above order one.</span><a class="sec" href="#sec:strong-exchange">§{{sec:strong-exchange}}</a><span class="chip proved">Proved here</span></li>
+<li><span>For uniform density on a periodic cube, exchange costs at most <span class="math inline">CN\bar n^{2/3}</span> with one <span class="math inline">C</span> for every <span class="math inline">N</span> and every coupling, and the same holds for every smooth density of bounded contrast, at any modulation wavelength, by letting one electron diffuse at a rate that leaves the density fixed; in open space the same Thomas–Fermi-scale bound holds for every dilate of a smooth Gaussian-like or exponential-tail profile. Densities with nuclear cusps, such as sums of hydrogenic orbitals at separated centres, cost at most order N Z², and any superposition of Gaussian or hydrogenic shells, at any centres, whose mass by width follows the Thomas–Fermi profile reaches the sharp order Z<sup>7/3</sup>. For every density the cost is at most C(∫n<sup>5/3</sup> + λ∫n<sup>4/3</sup>), the Thomas–Fermi kinetic plus local-exchange scale, and, as a separate bound uniform in λ, at most C N<sup>4/7</sup>log<sup>2</sup>(eN) ∫n<sup>5/3</sup>; and at bounded local contrast it is C(∫n<sup>5/3</sup> + T<sub>W</sub>) with no factor of N. For densities within a fixed factor of an atom-shaped profile it is the sharp C Z<sup>7/3</sup>, and the profile can be replaced by conditions on the density alone, allowing holes and algebraic tails. For every density, that sharp bound follows with the same constant from one explicit inequality about selecting a single spatial configuration of a penalized bosonic minimum in a confining trap; the inequality is proved at zero coupling and in classes of traps at small and at large coupling. Arbitrary densities remain open, and whether real atomic densities satisfy these conditions is not known.</span><a class="sec" href="#sec:hom-periodic">§{{sec:hom-periodic}}–{{sec:gap-numerics}}</a><span class="chip proved">Proved here</span></li>
+<li><span>For continuous densities and every coupling, exchange costs nothing exactly when some bosonic minimizer puts at most two particles in each connected component; in particular it is strictly positive whenever a connected region carries more than two electrons.</span><a class="sec" href="#sec:strict">§{{sec:strict}}</a><span class="chip proved">Proved here</span></li>
+<li><span>Review of the established Levy–Lieb theory, with complete proofs for self-containedness: attained, convex, dual to the ground energy; <span class="math inline">F_{\mathrm L}=T_{\mathrm W}</span> at one electron. Due to Levy, Harriman and Lieb; see the Lewin–Lieb–Seiringer review.</span><a class="sec" href="#sec:review">§{{sec:review}}</a><span class="chip other">Known</span></li>
+<li><span>A ground density fixes the potential in all of <span class="math inline">L^{3/2}+L^\infty</span> for <span class="math inline">N\le2</span> and bosons; for any <span class="math inline">N</span> if <span class="math inline">\sqrt n&gt;0</span> quasi-everywhere or one potential is <span class="math inline">h+b+\tfrac12\Delta f</span> (<span class="math inline">h\in L^{p}_{\rm loc}</span>, <span class="math inline">p&gt;2</span>), molecules included.</span><a class="sec" href="#sec:uniqueness">§{{sec:uniqueness}}, §{{sec:hk-gauge}}</a><span class="chip proved">Proved here</span></li>
+<li><span>For separated fragments, within <span class="math inline">\binom N2/\rho</span> of an exact occupation-law optimum, with dual, sub-unit law, <span class="math inline">1/L</span> coefficient and charge kinks.</span><a class="sec" href="#sec:fragment">§{{sec:fragment}}</a><span class="chip proved">Proved here</span></li>
+<li><span>On the Hubbard dimer: the least real root of an explicit sextic.</span><a class="sec" href="#sec:dimer">§{{sec:dimer}}</a><span class="chip proved">Proved here</span></li>
+</ol>
+</section>
+<section>
+<h2>What it cannot be</h2>
+<ol>
+<li><span>The pure-state search, for any <span class="math inline">N\ge3</span>: <span class="math inline">F_{\mathrm{LL}}=F_{\mathrm L}</span> exactly at <span class="math inline">N=1,2</span>, and for every <span class="math inline">N\ge3</span> the gap is unbounded and <span class="math inline">F_{\mathrm{LL}}</span> is not convex.</span><a class="sec" href="#sec:fx-classification">§{{sec:fx-classification}}</a><span class="chip proved">Proved here</span></li>
+<li><span>A radical expression: the dimer sextic has Galois group <span class="math inline">S_6</span> over <span class="math inline">\mathbb Q(U,t,d)</span>.</span><a class="sec" href="#sec:dimer">§{{sec:dimer}}</a><span class="chip proved">Proved here</span></li>
+<li><span>Any formula in local density jets of bounded point order: unbounded error, worst-case relative error at least one.</span><a class="sec" href="#sec:structure">§{{sec:structure}}, §{{sec:quantitative}}</a><span class="chip proved">Proved here</span></li>
+<li><span>Efficiently computable: an evaluator would give QMA&nbsp;⊆&nbsp;NP on lattices, and conditionally in the continuum.</span><a class="sec" href="#sec:complexity">§{{sec:complexity}}</a><span class="chip proved">Proved here</span></li>
+</ol>
+</section>
+</div>
+</div>
+</header>
+<nav class="toc" aria-label="Sections"><div class="scroll">
+<!--NAV-->
+</div></nav>
+<main>
+<div class="abstract"><h2>Abstract</h2><!--ABSTRACT--></div>
+<article>
+<!--BODY-->
+</article>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+  const opts = {throwOnError:false, strict:'ignore'};
+  const render = () => {
+    if (!window.katex) return;
+    for (const el of document.querySelectorAll('.math')) {
+      if (el.dataset.done) continue;
+      const tex = el.textContent;
+      try { katex.render(tex, el, Object.assign({displayMode: el.classList.contains('display')}, opts)); el.dataset.done = '1'; }
+      catch (e) { el.title = 'Could not typeset'; }
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
+}
+</script>
+</body>
+</html>

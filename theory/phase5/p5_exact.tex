@@ -1,0 +1,297 @@
+\section{Chamber occupations at exact Coulomb minima}\label{sec:p5_exact}
+\proved\ At positive coupling an exact bosonic minimum bounds the Coulomb variance of its conditional densities.
+Exchanging particles between two independently drawn configurations gives stronger bounds when a crowded chamber faces a remote cloud or paired spectators.
+We prove these bounds and construct exact minima that violate a fixed-neighbourhood payment and two particle-number tests.
+A near-minimizing example isolates the cost of pooling, and a trap example isolates the signed cost of selecting a word.
+We also verify selection at large coupling for traps with classical concentration on a set of zero volume. The universal exchange bound remains \textnormal{[Conjecture]}.
+
+The kinetic energy is \(T(P)=\frac12\int|\nabla\sqrt P|^2\) and the pair energy is \(U(P)=\mathbb E_P\sum_{i<j}|x_i-x_j|^{-1}\).
+For a density write \(T_W[n]=\frac12\int|\nabla\sqrt n|^2\), \(I[n]=\int n^{5/3}\), \(J=I+T_W\), and \(P_4[n]=\int n^{4/3}\).
+Let \(D(f,g)=\iint f(x)g(y)/|x-y|\,dx\,dy\), \(H[f]=D(f,f)/2\).
+A branch density always counts all its particles unless an active group is specified.
+
+\begin{lemma}[Conditional variance \textnormal{[Proved here]}]\label{lem:p5-in-r2-variance}
+Let \(P\) attain \(B^\lambda[n]\), \(\lambda>0\). For every finite probabilistic resolution into laws with
+weights \(w_a>0\) and densities \(n_a\), allowing permutation averaging after mixing,
+\[
+ \tfrac12\sum_a w_aD(n_a-n,n_a-n)+H[n]/N\le C_{\rm LO}\sum_a w_aP_4[n_a].
+\]
+If \(q=P(\#B(z,R)\ge k)>0\), then \(qk^{5/3}/R^2\le C I[n]\) whenever \(N\le qk^{7/3}\).
+\end{lemma}
+\begin{proof}
+The independent trial of orbital \(\sqrt{n/N}\) has kinetic energy \(T_W[n]\le T(P)\) by marginal contraction
+and pair cost \((1-1/N)H[n]\). Thus \(U(P)\le(1-1/N)H[n]\). On each branch Lieb--Oxford
+(1981) \textnormal{[Imported]} \cite{LiebOxford1981} gives \(U_a\ge H[n_a]-C_{\rm LO}P_4[n_a]\).
+Average and expand the square about \(n=\sum w_an_a\). No differentiation of branch indicators is involved.
+For the count claim, mass at least \(k/8\) on \(2B\) pays by H\"older. Otherwise use the event and its complement.
+A cutoff \(\eta=1\) on \(B\), zero outside \(2B\), \(0\le\eta\le1\), has \(\int|\nabla\eta|^2\le CR\).
+Integration by parts against the Newton potential gives
+\(|\int\eta f|^2\le D(f,f)\|\nabla\eta\|_2^2/(4\pi)\), first by smoothing, then by energy convergence.
+Thus \(D(n_A-n,n_A-n)\ge ck^2/R\) for the event branch.
+The two weighted allowances sum to at most \(C\sqrt{NI[n]}\), since
+\(wP_4[n_a]\le w^{1/6}\sqrt{N I[wn_a]}\) and \(\sum I[w_an_a]\le I[n]\).
+It follows that \(I[n]\ge c q^2 k^4/(NR^2)\), as required.
+\end{proof}
+
+In the next four results \(P=\operatorname{Sym}(pP_A+(1-p)P_B)\) is exact,
+\(0<p\le1/2,\ \lambda>0,\ s=\kappa/(\lambda p)\), where
+\(\kappa=pT(P_A)+(1-p)T(P_B)-T(P)\ge0\). The labeled branches have finite energy.
+An exchange between independent rows of these two laws removes weight \(p\) from each branch and
+adds the same weight of each output row. Any position-independent redistribution of the resolved labels
+preserves total density after symmetrization. For each permutation, the joint Fisher energy is unchanged.
+The sum of the two marginal energies is at most the joint energy by Cauchy--Schwarz applied to
+\(\nabla\sqrt{\int u^2}=(\int u\nabla u)/\sqrt{\int u^2}\) in each block.
+Mixing lowers Fisher energy by the same inequality. Hence the competitor costs at most \(\kappa\) extra
+kinetic energy, and the expected pair increment summed over both rows is at least \(-s\)
+\textnormal{[Proved here]}.
+
+\begin{lemma}[A signed exterior field \textnormal{[Proved here]}]\label{lem:tb-r1-field}
+Suppose the first \(k\ge3\) labels are exchangeable in each branch with tag densities \(\mu_A,\mu_B\);
+\(\mu_A\) is supported in \(B(z,R)\) with \(\mu_A\le M/R^3\).
+For first tags \(X,Y\) in independent \(A,B\) rows, let \(V_A,V_B\) be the potentials of their respective remaining \(N-k\) spectators.
+Put \(L=\mathbb E[V_A(Y)-V_A(X)+V_B(X)-V_B(Y)]\). Either \(L+s\ge(k-1)/(4R)\)
+or \(\int_{B(z,17R)} n\ge c_M k\). In the latter case for every \(r>0\),
+\(K_n(r):=\int n\min(1,|B_r|n)\ge c_M k\min(1,kr^3/R^3)\).
+\end{lemma}
+\begin{proof}
+Exchange \(X,Y\). The new active pairs incident to them cost \(2(k-1)D(\mu_A,\mu_B)\).
+Old incident pairs in \(A\) alone cost at least \((k-1)/(2R)\).
+The signed spectator change is \(L\), so failure of the first alternative forces \(D(\mu_A,\mu_B)\ge1/(8R)\).
+The potential of \(\mu_A\) is at most \((2\pi M+1)/R\) by splitting at distance \(R\),
+and at most \(1/(16R)\) outside \(17B\). Hence \(\mu_B(17B)\ge c_M\).
+Both active groups then contribute at least \(c_M k\) there before weighting.
+For mass \(m\) in volume \(V\), Jensen on the convex minorant \(v t^2/(1+vt)\),
+\(v=|B_r|\), gives \(K_n(r)\ge vm^2/(V+vm)\).
+\end{proof}
+
+\begin{lemma}[Redistribution of both branches \textnormal{[Proved here]}]\label{lem:p5-ta-two-branch}
+With total branch densities \(n_A,n_B\) and \(\sigma=n_A-n_B\),
+\[
+ U_A+U_B\le(1-1/N)D(n_A,n_B)+(2-1/N)s,\qquad
+ \tfrac12D(\sigma,\sigma)+D(n_A,n_B)/N\le C p^{-5/6}\sqrt{NI[n]}+2s .
+\]
+In particular if \(n_A(B_R)\ge k\), \(I[n]=o(pk^{5/3}/R^2)\), and \(s=o(k^2/R)\) along a family with \(k\to\infty\),
+then \(N/(p^{2/3}k^{7/3})\to\infty\).
+\end{lemma}
+\begin{proof}
+Randomly repartition all \(2N\) labels into rows of size \(N\). Each pair stays together with probability
+\(t=(N-1)/(2N-1)\), so the new sum is \(t(U_A+U_B+D(n_A,n_B))\). Use the exchange bound
+and divide by \(1-t\). The branchwise Lieb--Oxford bound used in Lemma~\ref{lem:p5-in-r2-variance},
+\(P_4[n_a]\le\sqrt{NI[n_a]}\), and \(n_a\le n/p\) give the second inequality.
+Under the small-cost hypotheses \(n_B(2B_R)\le C R^{6/5}I[n]^{3/5}=o(k)\).
+The ball cutoff from Lemma~\ref{lem:p5-in-r2-variance} gives \(D(\sigma,\sigma)\ge ck^2/R\).
+Absorbing \(s\) and squaring gives \(NI[n]\ge cp^{5/3}k^4/R^2\), which yields the stated divergence.
+\end{proof}
+
+\begin{lemma}[Transferring half a remote chamber \textnormal{[Proved here]}]\label{lem:tb-r3-remote}
+Branch \(A\) has exactly \(k\ge3\) particles in \(B(0,R)\) and the rest outside \(B(0,d)\),
+\(d\ge2R\). All \(N\) particles in \(B\) (the other branch) lie outside \(B(0,d)\).
+Resolve these groups in the splitting cost. Then \(I[n]\ge cpk^{5/3}/R^2\) or \(s\ge ck^2/R\)
+if \(N\le p^{-16/3}k^{7/3}\). The same alternative holds at all \(N\) if at least a fraction
+\(\beta>0\) of the entire \(B\)-branch density lies in \(B(0,Ad)\), with \(c=c(A,\beta)>0\).
+\end{lemma}
+\begin{proof}
+Write \(I=I[n]\), \(k\mu\) for the core density, \(\nu_A,\nu_B\) for the remote densities,
+\(b=\nu_B/N,\ E=D(k\mu+\nu_A-\nu_B,k\mu+\nu_A-\nu_B)\), and \(u=N^{-5/6}\sqrt I\).
+By Lemma~\ref{lem:p5-ta-two-branch}, \(E\le C(p^{-5/6}\sqrt{NI}+s)\).
+Splitting the potential of \(\nu_B\le2n\) at \(l\) gives \(CI^{3/5}l^{1/5}+N/l\) by H\"older.
+Taking \(l=1/u\) bounds the potential of \(b\) by \(Cu\).
+Exchange \(h=\lfloor k/2\rfloor\) uniform core tags for \(h\) uniform \(B\) tags. Divide all changes by \(h\).
+The split core loses at least \((k-h)/(2R)\). The remote--remote change is
+\(D(b,\nu_A)-(N-h)2U_B/[N(N-1)]\): only incoming donors and split donor pairs enter.
+By the branchwise indirect bound it is at most \(C(\sqrt{uE}+hu+\sqrt{I/N})\).
+Indeed \(D(b,\sigma)\le\sqrt{D(b,b)E}\), the remaining positive self coefficient is
+\(N(h-1)/(N-1)\) on \(D(b,b)\), and \(P_4[\nu_B]/N\le C\sqrt{I/N}\).
+The mixed change is \(D(\mu,\nu_B)-C_A/k+(k-2h)D(\mu,b)\), where \(C_A\) is the old core--remote cost:
+the surviving old core--remote pairs have fraction \(1-h/k\), and the two new core--donor
+groups have sizes \((k-h)h\) and \(h(N-h)\).
+For \(L\ge2R\) set \(f_L=(\max(|y|,L)+R)^{-1}\). We have \(C_A/k\ge\int f_L\nu_A\)
+even with correlated spectators, and \(\|\nabla f_L\|_2^2\le4\pi/L\).
+Using the Newton potential estimate in Lemma~\ref{lem:p5-in-r2-variance} gives
+\[
+ (k-h)/(2R)\le C(\sqrt{uE}+\sqrt{E/L}+ku+\sqrt{I/N}+H_L)+k/L+s/h ,
+ \quad H_L=\int\nu_B[(|y|-R)^{-1}-f_L].
+\]
+Indeed \(\int f_L(\nu_B-\nu_A)\le C\sqrt{E/L}+k/(L+R)\).
+The residual kernel is bounded by \(2/|y|\) for \(2R\le |y|<L\) and \(CR/|y|^2\) beyond \(L\).
+Thus \(H_L\le C I^{3/5}L^{1/5}\) and \(H_d\le CR I^{3/5}d^{-4/5}\).
+Suppose \(I<\epsilon pk^{5/3}/R^2,\ s<\epsilon k^2/R\). Then \(Ru\le\sqrt\epsilon\);
+\(\sqrt{uE}\le C(p^{-5/12}N^{-1/6}\sqrt I+\sqrt{us})\), and this, \(ku,\sqrt{I/N},s/h\)
+are all \(o_\epsilon(1)k/R\) uniformly for \(N\ge k\). Take \(L=64Rp^{-3}\) in the first case.
+In units of \(k/R\), \(H_L=O(\epsilon^{3/5})\) and \(\sqrt{E/L}\) is at most
+\(C(\epsilon^{1/4}p^{4/3}N^{1/4}k^{-7/12}+\sqrt\epsilon)\). The number hypothesis bounds the factor.
+In the second case H\"older on \(B(0,Ad)\) gives \(d^{-1}\le C_{A,\beta}u\). Take \(L=d\);
+then \(\sqrt{E/d}\le C\sqrt{Eu}\) and \(H_d\le C R I N^{-2/3}\le C\epsilon k/R\).
+In both cases the right side is below \(k/(4R)\) for small enough \(\epsilon\).
+\end{proof}
+
+\begin{lemma}[Paired spectator pockets \textnormal{[Proved here]}]\label{lem:tb-r4-dipoles}
+In Lemma~\ref{lem:tb-r1-field}, suppose \emph{all} spectators occur one per ball in the same disjoint
+\(B(c_j,r_j)\) in each branch. Active tags avoid every \(B(c_j,2r_j)\). Then
+\(I[n]\ge c_M pk^{5/3}/R^2\) or \(s\ge c_M k^2/R\), independently of \(N\).
+If the active supports of the two branches are more than \(8R\) apart, no density cap is needed.
+\end{lemma}
+\begin{proof}
+Each ball has marginal mass at least one, so \(E_0=\sum r_j^{-2}\le CI[n]\).
+For \(E_0>0\) group centers by \(t\le |x-c_j|+r_j<2t\), \(t=2^lE_0^{-1/2},\ l\ge0\).
+Disjointness bounds \(\sum_{\rm group}r_j^3\le C t^3\). H\"older gives
+\(\sum_{\rm group}r_j\le E_0^{2/5}(Ct^3)^{3/5}\).
+Dividing by \(t^2\) and summing bounds \(\sum_j r_j/(|x-c_j|+r_j)^2\le C\sqrt{E_0}\).
+The mean value theorem thus bounds the potential difference between the two placements at any active tag by \(C\sqrt{I[n]}\), also for empty lists.
+Exchange uniform \(h=\lfloor k/2\rfloor\) active tags in each row. Per exchanged tag the split \(A\) pairs save
+at least \((k-h)/(2R)\), new pairs cost \(2(k-h)D(\mu_A,\mu_B)\), and the signed spectator cost is at most \(C\sqrt{I[n]}\).
+If \(D(\mu_A,\mu_B)\ge1/(8R)\), the donor-mass proof in Lemma~\ref{lem:tb-r1-field} and H\"older pay the first alternative.
+Otherwise \(C\sqrt{I[n]}+s/h\ge(k-h)/(4R)\), proving the claim. Separated active supports force this last case.
+\end{proof}
+
+\begin{theorem}[Failure of fixed-neighbourhood payment \textnormal{[Proved here]}]\label{th:p5-ta-local-fail}
+Fix \(A\ge1,\ k=N\ge3\). There exist a fixed ball \(B=B(z,R)\), densities \(n_p\), and \(0<\lambda_p<p\downarrow0\)
+for which every exact minimum has \(P(\#B=k)\ge cp\), whereas \(J_{AB}[n_p]=C_Bp^{5/3}\).
+The subscript restricts both integrals to the indicated concentric dilation.
+\end{theorem}
+\begin{proof}
+Take smooth squared planar probability bumps \(h_i\) positive in disjoint disks and constant on smaller disks,
+and a larger connected squared bump \(h_*\) positive on those disks and constant there. Use a smooth squared vertical
+probability bump \(\xi_\epsilon=\epsilon^{-1}\xi(\cdot/\epsilon)\) supported on \([-\epsilon,\epsilon]\),
+positive in its interior and constant near zero. Set
+\(\mu_i=h_i(x')\xi_\epsilon(t+2\epsilon)\) and
+\(\mu_0=[(1-\theta)\sum_{i=1}^k h_i/k+\theta h_*]\xi_\epsilon(t-2\epsilon)\).
+Their positivity components are connected and disjoint and the square roots have finite kinetic energy.
+For count vectors \(s\) of total \(k\) put \(\rho_s=\sum_{i=0}^k s_i\mu_i\),
+\(a=(k,0,\ldots,0),\ b=(0,1,\ldots,1),\ h=(\rho_a+\rho_b)/2\).
+As \(\epsilon,\theta\downarrow0\), all Coulomb Gram entries converge to those of the planar sheets \(h_i\) and their average:
+after rescaling the vertical variables the kernel is dominated by the locally integrable planar \(1/|x'-y'|\).
+The disjoint sheets are linearly independent in Coulomb norm (zero field energy gives zero distribution by Poisson's equation).
+At the limit \(D(\rho_s-h,\rho_s-h)=0\) requires \(s_i+s_0/k=1\) for every \(i>0\); only \(a,b\) qualify.
+The finite list and the midpoint identity therefore leave precisely these two tied minima at small fixed positive parameters.
+Set \(n_p=p\rho_a+(1-p)\rho_b\). For \(u=\sqrt P,\ f=\sqrt{n_p/k}\), the kinetic deficit is
+\(\frac12\sum_i\int|\nabla_i u-u(\nabla f/f)(x_i)|^2\), by integrating \(u\nabla_i u\) over the remaining positions.
+On each connected positive product, equality forces \(u/\prod_i f(x_i)\) constant; conversely each independent word
+and every disjoint mixture with the right count means attains equality. Its word pair energy is
+\(H[\rho_s]-\sum_i s_i H[\mu_i]\). The prescribed component masses fix the mean linear terms, including \(D(\rho_s,h)\).
+Hence the unique symmetric least-interaction kinetic minimum \(P_0^p\) mixes words \(a,b\) with weights \(p,1-p\).
+At fixed \(p\), exact minimizers satisfy \(T_W\le T(P_\lambda)\le T_W+\lambda U(P_0^p)\) and \(U(P_\lambda)\le U(P_0^p)\).
+Compact support and compactness of bounded \(H^1\) amplitudes in \(L^2\) (Rellich, 1930 \textnormal{[Imported]})
+give subsequential convergence in law density in \(L^1\); lower semicontinuity identifies every limit as \(P_0^p\).
+Choose \(B\) with \(AB\) in an upper plateau \(\mu_0=d_0>0\). All exact minimizers thus have all-in-\(B\) probability
+at least \(p(\int_B\mu_0)^k/2\) for sufficiently small \(\lambda_p\). On \(AB\), \(n_p=pkd_0\), proving the formula.
+\end{proof}
+
+\begin{theorem}[Strong coupling with coherent spectators \textnormal{[Proved here]}]\label{th:tb-r4-strong-loop}
+There are \(N\to\infty,\ k=3,\ p=N^{-1/10}\), a fixed chamber \(B(z,R)\), and exact densities such that every
+minimum puts \(k\) particles there with probability \(q=p\) and zero otherwise. Both \(\lambda R\) and
+\(\lambda/\|\mathcal M n\|_\infty^{1/3}\) diverge (\(\mathcal M\) is the centered maximal operator).
+Both \(N/(qk^{7/3})\) and \(N/(p^{-16/3}k^{7/3})\) diverge; no fixed multiple of the empty-buffer radius contains a fixed donor fraction.
+Nevertheless \(S_2/J\to0\), where \(S_2\) is the mean sum of inverse squared second-neighbour distances.
+\end{theorem}
+\begin{proof}
+Use the centered finite-site construction of Theorem~\ref{th:t5-marked}: two fixed horizontal equilateral triangles of small side \(s_0\)
+at heights \(\pm1\), and \(m=N-3\) pairs \(z_j^\pm=\gamma(ja)\pm ta(\gamma'(ja)+\eta e_3)/2\) on a smooth simple closed
+planar curve of length \(ma\). Take \(R=2s_0<1/4\) about the upper center. Retain a long coiled arc in the unit disk,
+replacing a small exposed outer arc by a smooth detour of length of order \(D\) with two parallel straight arms and rounded end.
+Length in each fixed ball stays bounded as \(D\to\infty\). Here is why the finite-site conclusion still applies.
+At fixed curve the defect and orientation estimates in the proof of Theorem~\ref{th:t5-marked} use only local tangent continuity
+and a positive chord minimum on far arcs. For its universally small \(t\), a defect or orientation wall costs \(c_t/a-O_{\gamma,s_0}(1)\).
+On coherent orientations the tangent integral vanishes around the loop; the vertical field at each triangle site has magnitude
+\(t\eta|x_3|\int_\gamma |x-z|^{-3}\,du/2\). The retained arc alone gives \(>20/s_0\) by choosing its length first;
+the extension has the same field sign. Riemann convergence for each fixed curve and the triangle-energy variation \(<8/s_0\)
+leave exactly two complementary ground occupations, all minus sites and upper triangle or their complement, with finite gap \(g>0\).
+Choose \(m\) sufficiently large on each curve that the fraction of pairs in each of a growing finite list of fixed balls
+approximates its length fraction (or bound counts on the two straight segments directly). The nearest donor stays at distance of order one,
+whereas every fixed ball contains \(o(N)\) donors, including the three lower sites.
+Give each site \(u\) a Dirichlet ball of radius \(\rho\) and external constant \(-\lambda\ell_u\), where
+\(\ell_u=\frac12\sum_{v\ne u}|u-v|^{-1}\). On binary sectors the centered potential per coupling differs from its site value by
+\(\omega(\rho)\to0\) uniformly. A repeated pocket costs at least \(1/(2\rho)-N\max_u\ell_u\), exceeding the gap for small \(\rho\).
+Each preferred sector ground energy is between \(\lambda(H_*-\omega)\) and \(\lambda(H_*+\omega)+K_\rho\)
+up to the same additive constant, by a fixed interior product trial of kinetic energy \(K_\rho\).
+Shift each upper pocket by \((E_B-E_A)/3\) to tie the two energies. Other sectors shift by at most \(N(2\lambda\omega+K_\rho)/3\).
+Taking \(\omega\ll g/(N+1)\) first and then large \(\lambda\) keeps a strict gap above the two sectors.
+Mix their symmetric ground laws with weights \(p,1-p\). Every constrained minimum at this mixture's density vanishes outside
+the pockets, has Dirichlet trace on their boundaries, and attains the same trapped energy since the external integral is fixed. Only the two ground sectors are available, and
+upper mass \(3p\) forces their weights. At fixed geometry a preferred normalized labeled ground amplitude \(\psi\) satisfies
+\(e-\inf V_{\rm tot}\le C_{N,\rho}(1+\lambda)\) by the product trial. Dirichlet heat domination
+(Kac, 1949 \textnormal{[Imported]}) bounds \(|\psi|\) by \(e^{t(e-\inf V_{\rm tot})}e^{t\Delta/2}|\psi|\).
+Taking the \(L^2\) norm in all but one coordinate uses heat contraction there and the three-dimensional kernel's
+\(L^2\) norm \(Ct^{-3/4}\) in the remaining coordinate. With \(t=(1+C_{N,\rho}(1+\lambda))^{-1}\),
+\(\|n\|_\infty\le C'_{N,\rho}(1+\lambda)^{3/2}\). Choose \(\lambda\) last, using \(\|\mathcal M n\|_\infty\le\|n\|_\infty\).
+The number ratios follow from \(p=N^{-1/10}\). For minimum site spacing \(b\), one occupant per used site gives
+\(S_2\le N/(b-2\rho)^2\); H\"older in the \(N\) common-branch occupied pockets gives \(I\ge cN(1-p)^{5/3}/\rho^2\).
+We were free to take \(\rho/b\to0\).
+\end{proof}
+
+\begin{proposition}[Pooling a two-cube near-minimum \textnormal{[Proved here]}]\label{prop:p5-exact-cubes}
+At \(\lambda=1\) there are inputs \(P_k\mapsto n_k\) with \(T(P_k)+U(P_k)-B^1[n_k]=o(J[n_k])\).
+Mark with smooth angle \(\theta(\sqrt n)\), zero below \(1/2\), \(\pi/2\) above \(1\), active probability \(\sin^2\theta\).
+The canonical pool of Lemma~\ref{lem:t3e-pool} then increases energy by at least \(ck^{5/3}\), while \(J[n_k]\asymp k^{7/6}\).
+\end{proposition}
+\begin{proof}
+Use two reflected cubic grids of \(k\) sites (\(k\) a cube), mesh \(L\) fixed large, diameter \(d\asymp Lk^{1/3}\), separation \(100d\).
+Each site has a radial central squared bump of radius \(\epsilon=k^{-1/12}\) or a disjoint radial squared shell on \(2<|x|<b<L/4-1\)
+of density \(<1/4\). With equal probability fill one grid with central draws and the other with shell draws, independently given the branch.
+Add \(M=k^6\) independent draws in distinct radius-\(\sqrt M\) rooms with radial scaled bumps, centered on the reflection plane,
+separated from one another and the grids by \(>2M^3\). Symmetrize. Disjoint words give \(T(P_k)=T_W[n]\);
+scaling gives \(J\asymp k/\epsilon^2\), \(P_4[n_c]=O(k/\epsilon)\) for the two-grid intensity \(n_c\).
+Remote interactions cost \(O(1)\); the angular average \(\frac12\int_{-1}^1(r^2+s^2-2rst)^{-1/2}\,dt=1/\max(r,s)\) gives the point-center intersite value,
+so \(U(P_k)\le H[n_c]+O(1)\).
+Every same-density trial has \(U\ge H[n_c]-CP_4[n_c]\) upon retaining just its cube process, even at variable count:
+in the Coulomb ball representation \(w=c\int_0^\infty r^{-5}\int{\bf1}_{B(z,r)}\otimes{\bf1}_{B(z,r)}\,dz\,dr\)
+(the overlap integral scales as \(1/|x-y|\)), a count of mean \(m_B\) loses at most \(\min(m_B^2,m_B)\) from its squared mean
+to its second factorial moment. For \(x\in B(z,r)\), \(m_B\le Cr^3\mathcal M n_c(x)\); integrating this loss bounds it by
+\(C\int n_c(\mathcal M n_c)^{1/3}\le CP_4[n_c]\) by the maximal inequality as in Lemma~\ref{lem:t3e-pool}.
+This proves the near-minimum assertion.
+A central draw is active with probability \(\beta_k\to1\) by scaling, all others are inactive, and mean active count is \(m=k\beta_k\).
+The pool erases active tags, keeps a uniform subset of inactive tags capped at \(N-K\), independently thins it by \(m/N\),
+and refills using reflection-symmetric active and erased-inactive distributions; \(K\) independently rounds \(m\) with mean \(m\).
+Each inactive tag is retained with conditional probability at least \((1-\lceil m\rceil/N)(1-m/N)\ge1/4\).
+Given the branch, retained shell-grid count thus exceeds retained central-grid count in mean by at least \(k/4-(1-\beta_k)k\).
+Fresh draws give equal grid means even at fixed counts. Reflection and total variance give variance \(\ge ck^2\) in each output grid count.
+For the grid process integrate ball-count variances against \(c r^{-5}\,dz\,dr\), \(r\ge1\), calling the result \(V_>\).
+Radii \(2d<r<3d\) and centers within \(d/2\) of the first grid center detect exactly its count, giving \(V_>(Q)\ge ck^2/d\).
+Originally conditional independence contributes at most \(2k w_>(0)=O(k)\), where \(w_>\) is this truncated ball kernel.
+For the variance of the conditional mean, differences between site profiles are neutral and radial. Distinct sites have zero
+\(D_>\) cross term by spherical averaging and \(w_>=w\) beyond distance two; the \(2k\) diagonal terms are bounded by \(4w_>(0)\) each.
+At fixed grid intensity the long interaction difference is half the variance difference by expanding the factorial count.
+The original short grid interaction vanishes by separation; the other output costs are nonnegative and \(T(Q)\ge T_W[n]\).
+Thus the energy increase is at least \(ck^2/d-O(k)\).
+\end{proof}
+
+\begin{proposition}[A prescribed cheap marking with divergent pressure loss \textnormal{[Proved here]}]\label{prop:p5-exact-pressure}
+For \(N=3,\lambda=0,\ C>0\), a penalized trap optimizer admits markings of vanishing averaged gradient cost
+and vanishing unresolved mass for which every resolved word using a label at most twice has energy arbitrarily far above the penalized minimum.
+\end{proposition}
+\begin{proof}
+Let \(g\) be a normalized Gaussian, \(n=3g^2,\ V_0=\Delta g/(2g)\), and \(v=(1+C)V_0-(5C/3)n^{2/3}\).
+The product \(g^{\otimes3}\) minimizes \(T+\int v n_u+CJ[n_u]\): the identity
+\(\langle f,(-\Delta/2+V_0)f\rangle=\frac12\int g^2|\nabla(f/g)|^2\ge0\)
+applies to each coordinate and to \(\sqrt{n_u}\), and the tangent remainder of \(I\) at \(n\) is nonnegative.
+Resolve a central ball with plateau of radius \(R\) and a tail ball beyond \(2R\); use disjoint sine cutoffs with bounded gradients
+in unit transition strips and complementary cosine remainder. Both the remainder mass and the averaged squared-gradient sum tend to zero.
+Every good word has at least one tail tag, so its energy exceeds \(\inf_{\rm tail}v+2\inf v\to\infty\); Gaussian positivity gives such words positive weight.
+For its density \(\rho\), the signed derivative \(J'_n[\rho-n]=\int[(5/3)n^{2/3}-V_0](\rho-n)\)
+by integration by parts. The bracket is bounded above and tends quadratically to \(-\infty\), so the derivative tends to \(-\infty\) uniformly.
+\end{proof}
+
+\begin{theorem}[Selection at large coupling in a concentrating trap \textnormal{[Proved here]}]\label{th:p5-exact-classical}
+Fix \(N\ge3,\ C>0\), and a continuous bounded-below confining \(V\). Suppose the union \(Z\) of the coordinate projections of the
+minimizers of \(A(X)=\sum_{i<j}|x_i-x_j|^{-1}+\sum_i V(x_i)\) has zero volume. In the trap \(v_\lambda=\lambda V\),
+for all sufficiently large \(\lambda\), each optimizer of \(G_C=\inf_u[T[u]+\lambda\langle A\rangle_u+CJ[n_u]]\)
+has a normalized word with disjoint packets of unpenalized trap energy strictly below \(G_C\). This verifies the signed selection test.
+\end{theorem}
+\begin{proof}
+Shift \(V\ge0\). The sublevels of \(A\) are compact; at its minimum \(a_*\) all positions are distinct.
+Smooth packets near a minimizing row, symmetrized on disjoint products, give \(\lim G_C/\lambda=a_*\)
+by first fixing their widths and then narrowing them. Optimizers exist by confinement, compactness and lower semicontinuity.
+Uniformly over optimizers, \(\langle A-a_*\rangle\to0\). Outside configurations with all coordinates in any given open
+neighbourhood \(O\) of compact \(Z\), the classical energy has a positive gap by compactness. Thus \(\int_O n_u=N-o(1)\).
+Choosing \(|O|\) arbitrarily small shows \(I[n_u]\to\infty\) by H\"older.
+Use a locally finite translated grid of squared smooth cutoffs summing to one, each of diameter \(r\) with \(1/(2r)>a_*+1\):
+normalize overlapping translates of a bump by the square root of their positive periodic squared sum.
+The summed squared gradients are uniformly bounded at this fixed mesh. If two used packets intersect or coincide,
+every row on their product support has pair distance \(\le2r\), hence energy at least \(\lambda(a_*+1)>G_C\).
+Expanding the product partition gives mean physical word energy \(G_C-CJ[n_u]+\frac12\int n_u\sum_j|\nabla\chi_j|^2<G_C\).
+The sum is justified by bounded overlap, and the strict inequality follows uniformly from the diverging \(I\).
+A positive-weight disjoint word therefore wins; on its permutation copies the alternating extension preserves its energy.
+For \(N=3,\ V(x)=|x|^2\), write \(A=3|\bar x|^2+\sum_{i<j}(d_{ij}^2/3+1/d_{ij})\).
+A centered equilateral triangle realizes all pair minima; all minimizing positions lie on its circumsphere.
+The threshold in this result may depend on \(N,V,C\). Universal signed selection at positive coupling remains \textnormal{[Conjecture]}.
+\end{proof}

@@ -1,0 +1,254 @@
+% Phase 5, TA, round 6. Manuscript fragment.
+\subsection*{Signed selection with a screened three-particle room}
+
+\paragraph{Cross-examination of the signed derivative [Proved here].}
+Use \(G_C,u,m,K_s,h_s=m_s/m,L_m\) as in Lemma~\ref{lem:tb-r5-signed}.
+For bounded Lipschitz multipliers \(a\) with \(\int a^2u^2=1\),
+the two-sided variation is by \(\operatorname{Sym}(a^2)-1\), even
+when the selected spatial amplitude \(au\) itself is nonsymmetric.
+The possible neighborhood of \(t=0\) shrinks with \(\|a\|_\infty\);
+the identity needs no uniform neighborhood. To check the delicate
+zero-density step put \(x=\sqrt m,\ y=\sqrt{m_s}\). On
+\(0\le y\le\|a\|_\infty x\), the gradient of
+\(\sqrt{(1-t)x^2+ty^2}\) is bounded by a constant times
+\(|\nabla x|+|\nabla y|\) near \(t=0\); differentiating its squared
+gradient there has the same integrable quadratic majorant. This
+follows by writing the coefficients in terms of \(y/x\) and using
+\(1+t((y/x)^2-1)\ge1/2\). At the common zeros both Sobolev gradients
+vanish almost everywhere. Together with \(m^{5/3}\in L^1\) this
+justifies the derivative. Thus, writing \(e_s\) for the energy
+before enforcing statistics,
+\[
+ e_s-G_C=K_s-C[J[m]+L_m(h_s)] .                                      \tag{1}
+\]
+The argument applies also to a product cutoff multiplied by a
+bounded Lipschitz configuration mark. It yields a directional price
+on this bounded tilt, without a bounded linear derivative of \(J\)
+on the ambient density space.
+
+\paragraph{Cross-examination of the coloring [Proved here].}
+The small-mass parameter in Theorem~\ref{th:tb-r5-product} can be
+chosen after a degree bound. Intersection of the outer balls in
+Theorem~\ref{th:t3-localization} gives
+\(|R_i-R_j|\le(R_i+R_j)/4\); their radius ratio is at most \(5/3\).
+Packing the disjoint \(R_j/20\) balls now gives a degree bound
+independent of the mass parameter. In the finite rational blow-up a
+clone has degree \(l\sum_{j\in N[i]}m_j-1\le l-1\).
+Equitable coloring with \(l\) colors applies
+\textnormal{[Imported, Kierstead--Kostochka, DOI 10.1017/S0963548307008619]}.
+Every color has \(N\) vertices since the total is \(lN\).
+For finite rational approximations converging in \(\ell^1\) to the
+real mass list, omitted marginal mass bounds the probability of using
+any omitted label. This gives tightness and preserves cardinality
+in the limit. I find no gap in either stated theorem.
+
+Here is the step which fails upon extending the coloring to a correlated
+optimizer. For an ordinary product word, let \(m_{s,j}\) be the number
+density of coordinates assigned label \(j\). Exactly,
+\[
+ K_s=\tfrac12\sum_j\int_{\{\chi_j>0\}}
+                   m_{s,j}|\nabla\log\chi_j|^2 .
+\]
+This follows by differentiating the product separately in each
+coordinate and using Sobolev locality at zeros. Thus the same
+conditional one-body profiles enter the cutoff cost and the pressure.
+For a product law each occurrence of \(j\) has normalized profile
+\(m\chi_j^2/\int m\chi_j^2\). Equal inclusion probabilities then
+balance both costs. They fix only \(\int m_{s,j}\) for a general
+reweighted mean, not the profile against either test.
+
+For example take four disjoint rooms \(A,B,D,E\) and a symmetric
+two-particle law with words \(AB,AE,DB,DE\) of probability \(1/4\)
+each. In \(A\) use one smooth unit bump \(f_L\) when paired with \(B\),
+a disjoint unit bump \(f_R\) when paired with \(E\); all other room
+profiles are independent of the partner. Take the symmetric mixture
+of products, with cutoffs identically one on their occupied supports.
+Choosing \(AB,DE\) equally keeps each inclusion probability \(1/2\)
+and \(K_s=0\). Its mean density on the two \(A\) lobes changes
+from \((f_L+f_R)/4\) to \(f_L/2\). The mean pressure is the
+difference of the two lobe contributions to
+\((5/3)I[m]+T_W[m]\); the ratio of densities is constant on each
+lobe. Shrinking the right lobe makes this arbitrarily negative.
+At any fixed \(\lambda>0\) the other rooms can be placed so far
+from \(A\) that the centered exterior potential there is uniformly
+smaller than \(\lambda\) on every word. Thus control of potential
+oscillation alone supplies no inequality on the conditional profiles.
+This algebraic example tests the attempted inference; no penalized
+optimality of the example is asserted.
+
+\paragraph{An exact interacting obstruction to profile factorization
+\textnormal{[Proved here]}.}
+Already at \(N=2,\lambda>0\), neither a constrained nor a penalized
+bosonic minimum can factor as \(P(x,y)=\alpha(x)\beta(y)\) on a
+product of disjoint open balls \(U\times V\) where both factors are
+positive almost everywhere. To see this, use a symmetric bounded
+tilt \(1+tF\), where \(F=b(x)d(y)+b(y)d(x)\), with smooth compact
+\(b,d\) supported in \(U,V\) respectively,
+\(\int b\alpha=\int d\beta=0\). Both signs of small \(t\) preserve
+the one-body density exactly. The kinetic first variation vanishes:
+on each affected rectangle insert
+\(\sqrt P=\sqrt\alpha\sqrt\beta\) into the gradient expansion in
+Lemma~\ref{lem:tb-r5-signed}. Every derivative in one coordinate
+has the zero-mean factor from the other. The factors have local
+square-root Sobolev regularity by marginal contraction on smaller
+rectangles. The Coulomb slope is
+\(2\lambda\iint b(x)\alpha(x)|x-y|^{-1}d(y)\beta(y)\,dx\,dy\).
+It can be made nonzero. Choose two points in each ball with nonzero
+mixed finite difference of the Coulomb kernel (its mixed Hessian
+is nonzero off the diagonal). Approximate that difference by taking
+differences of compact smooth bumps of unit \(\alpha\)- or
+\(\beta\)-integral around the four points. Continuity off the
+diagonal and positivity of the factors give the claim. One sign
+then lowers the energy. Consequently independence of the \(U\)
+profile from \emph{every} refinement of the donor packet in \(V\)
+cannot be imposed on such a minimum: disintegration would imply
+the excluded local factorization. This does not rule out balancing
+a particular finite selection of conditional profiles.
+
+\paragraph{Which words enter the reduction.}
+Use finitely many bounded nonnegative Lipschitz one-body cutoffs whose
+positive sets (the rooms) are pairwise disjoint. Assign each coordinate
+one cutoff, with at most three assignments per room. Multiply their
+product, if needed, by bounded nonnegative Lipschitz field marks
+invariant under exchanges within each room. Normalize the resulting
+multiplier to \(a_s\) and discard zero-weight words.
+Write \(P_s=(a_su)^2\), \(K_s=\frac12\int u^2|\nabla a_s|^2\),
+\(m_s=\sum_j m_{s,j}\). A room used three times is called a triple
+room. All old good words are allowed. For a word with triple rooms
+require the following check, in some ordering of those rooms.
+At \(\lambda>0\) each lies in \(B(z_j,b_j)\), \(b_j\le1/(256\lambda)\).
+For each such \(j\), \(Y\) consists of the coordinates of the
+\emph{later} triple rooms and all single and double rooms. Require
+one deterministic function \(F_{s,j}\) such that, for almost every
+\(Y\) in its word marginal, throughout \(B(z_j,b_j)\),
+\[
+ |V_Y(x)-V_Y(z_j)-F_{s,j}(x)|\le\lambda,\qquad
+ V_Y(x)=\sum_{y\in Y}|x-y|^{-1}.                                      \tag{2}
+\]
+Take the exterior at distance at least \(4/\lambda\) from \(z_j\).
+These are restrictions on the candidate words; they are vacuous for
+a word using each room at most twice. The field coefficient marks
+in the coarse exterior construction following
+Lemma~\ref{lem:p5-ta-triple-screen} produce (2) in this geometry
+(refine the grid and truncation by a fixed factor for tolerance
+\(\lambda\)). A finite list of such marks has bounded Lipschitz
+multipliers, using smooth extensions on excluded source positions.
+At \(\lambda=0\) use just the old good words.
+
+\begin{lemma}[Screening within signed selection \textnormal{[Proved here]}]
+\label{lem:p5-ta-merged-word}
+For every candidate word as above, there is a fermionic ensemble of
+density \(m_s\) and trap energy at most
+\[
+ e_s+C_*\sum_{j:\,\mathrm{triple}} I[m_{s,j}] ,
+                                                                            \tag{3}
+\]
+where \(C_*\) is universal. No Fisher derivative of an interior
+conditional law with respect to an exterior coordinate enters (3).
+\end{lemma}
+\begin{proof}
+In the specified order detach each triple room from the remaining
+joint law: replace the joint block by the product of its two block
+marginals, keeping previously detached factors. Ordinary marginal
+Fisher contraction for the two blocks pays the product kinetic
+energy. The later block retains its original joint marginal. All
+internal interactions of each part and all summed one-body densities
+are preserved. Both laws see the same term \(3V_Y(z_j)\) in the
+mixed energy and the same expectation of the three \(F_{s,j}\)
+terms. By (2) the difference in mixed energy is at most \(6\lambda\),
+or \(6\lambda^2\) after coupling. Pairs going to previously detached
+rooms keep both independent marginals. Using the later exterior in
+(2) counts each changing pair just once.
+
+For each detached triple, its symmetric scalar marginal of density
+\(m_{s,j}\) has internal energy at least \(B^\lambda[m_{s,j}]\).
+By Theorem~\ref{th:t4d-trimer} and Lemma~\ref{lem:extensive-spin}
+there is an exact-density spin-half ensemble within \(C_3I[m_{s,j}]\)
+of that bosonic energy. This replacement has the same interaction
+with every independent remaining block. H\"older on the room ball
+gives \(I[m_{s,j}]\ge 3^{5/3}|B(z_j,b_j)|^{-2/3}\), so that the
+field error \(6\lambda^2\) is also covered by a universal multiple
+of \(I[m_{s,j}]\). In the remaining correlated scalar block put a
+singlet on each double and a fixed spin on each singleton. Form the
+tensor product with the triple ensembles and extend by signed
+permutation to all assignments, as in Lemma~\ref{lem:p5-ta-selection}.
+The within-room sign laws hold by construction; different assignments
+modulo these permutations have disjoint nonzero spatial sets.
+Potentials and kinetic cross terms vanish by disjointness and Sobolev
+locality. This proves (3), including exact density.
+\end{proof}
+
+\begin{theorem}[One signed estimate suffices \textnormal{[Proved here, implication]}]
+\label{th:p5-ta-word-reduction}
+The universal phase-5 target follows from the following single estimate
+\textnormal{[Conjecture]}. There exists a universal \(C>0\) such that
+for every integer \(N\ge1\), \(\lambda\ge0\), and every confining
+trap of Lemma~\ref{lem:tb-r0-matching}, some nonnegative symmetric
+minimizer \(u\) of \(G_C(v)\), with density \(m\), satisfies
+\[
+ \boxed{\displaystyle
+ \inf_s\left\{K_s+C_*\sum_{j:\,\mathrm{triple}}I[m_{s,j}]
+                       -C L_m(m_s/m)\right\}\le C J[m].}                 \tag{E}
+\]
+Here \(s\) ranges over the explicitly specified words, and \(C_*\) is fixed by
+Lemma~\ref{lem:p5-ta-merged-word} before choosing \(C\).
+\end{theorem}
+\begin{proof}
+The candidate set is nonempty: configurations with distinct coordinates
+have full measure, and countably many products of mutually disjoint
+rational balls cover that set. Some such product has positive weight
+and admits interior cutoffs with positive weight.
+Such a penalized minimum exists by the confining compactness in
+Lemma~\ref{lem:tb-r0-matching}: a minimizing sequence has bounded
+kinetic energy and confining expectation by the form bound; its
+square roots are precompact in \(L^2\). The densities converge in
+\(L^1\), and \(I,T_W\) are lower semicontinuous there (Fatou and
+weak gradient compactness). The negative dual-potential part passes
+to the limit by bounded truncation and infinitesimal form control.
+Equation (1) and (3) bound \(e_F(v)-G_C(v)\) by the infimum in (E)
+minus \(CJ[m]\); attainment of a word infimum is unnecessary. For
+arbitrary admissible \(n\) and dual \(\varphi\), choose the confinement
+\(w\) of Lemma~\ref{lem:tb-r0-matching} with \(\int wn\le1\).
+At \(v=\varphi+\delta w\) the trap bound yields
+\(e_F(\varphi)-\int\varphi n\le B^\lambda[n]+CJ[n]+\delta\).
+Send \(\delta\) to zero and apply Theorem~\ref{th:dual}. The
+opposite ordering is the spin-summed diagonal comparison. At zero
+coupling Theorem~\ref{th:tb-r5-product} verifies (E) for all
+sufficiently large \(C\) on its product optimizer.
+\end{proof}
+
+\paragraph{Fixed-occupation check at positive coupling [Proved here].}
+Suppose the input occupies a single pattern on separated compact
+pockets, up to permutation, and its triple rooms pass (2) already
+before field marking. Taking cutoffs identically one on their
+respective occupied supports gives \(K_s=0\) and \(m_s=m\) after
+normalizing one label assignment. Its probability may be tiny.
+The disjoint room densities have
+\(\sum_{\rm triple}I[m_{s,j}]\le I[m]\), so (E) holds in this
+case for \(C\ge C_*\), including correlated input. More generally,
+if discrete field marks split this pattern, with probabilities
+\(w_t\) conditional on the pattern and densities \(m_{t,j}\), set
+\(m_j=\sum_t w_t m_{t,j}\) and
+\(\pi_t(x)=w_t m_{t,j}(x)/m_j(x)\) on \(\{m_j>0\}\). Exactly
+\[
+ \sum_t w_t I[m_{t,j}]
+ =\int m_j^{5/3}\sum_{t:w_t>0}\pi_t(x)^{5/3} w_t^{-2/3}.
+\]
+Thus the residual concentration depends on how much a particle's
+position predicts the field word, even if the exterior Fisher
+marking cost is bounded and the average word density is exactly
+right. The fixed-pattern check also applies to hard pockets as a
+separate model; the reduction itself uses the confining dual traps.
+
+\paragraph{Scope.}
+The exact-exterior redraw of Lemma~\ref{lem:p5-ta-triple-screen}
+preserves its input density, so on its own it earns zero directional
+density credit. In (3), selection first shifts the density to \(m_s\)
+and incurs the signed price in (1). Coarse screening then permits
+detaching the triple at fixed \(m_s\). The cost of selecting its
+field word remains in the \emph{normalized} \(K_s\); a small
+unconditional marking cost does not control every normalized word.
+Estimate (E) asks that some sequence of choices pays both that cost
+and the word's actual triple concentration. It is a sufficient
+criterion, with no necessity claim and no proof at general positive
+coupling.

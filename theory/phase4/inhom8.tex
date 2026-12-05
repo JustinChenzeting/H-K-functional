@@ -1,0 +1,214 @@
+\section{An exchange estimate across Gaussian and hydrogenic shell scales}
+\label{sec:inhom-shells}
+This section extends the neutral-atom scale to shell hierarchies and many centres.
+A label-local estimate holds for finite Gaussian mixtures with
+arbitrary centers, widths and masses. It gives an all-coupling $CZ^{7/3}$
+bound for a hierarchy of widths with a Thomas--Fermi mass distribution.
+It also covers hydrogenic exponential components, including their exact
+cusps. For a confined neutral family the bound has order $\int n^{5/3}$
+and is sharp already at zero coupling for large $Z$. The unrestricted
+density inequality remains \textnormal{[Conjecture]}.
+
+\begin{theorem}[An estimate for arbitrary Gaussian centers \proved]
+\label{th:inhom-shells}
+Let $n=\sum_k m_k\gamma_{h_k}(\cdot-c_k)$ be any finite mixture, where
+$\gamma_h$ is the Gaussian probability density of covariance $h^2{\rm Id}$,
+$m_k,h_k>0$, $c_k\in\mathbb R^3$, and $\sum_k m_k=N\ge2$ is an integer.
+Set $V=\||\cdot|^{-1}*n\|_\infty$ and
+$a_k=\min\{N,\max(1,2h_k V)\}$. For every $\lambda\ge0$,
+\[
+ 0\le F^\lambda[n]-B^\lambda[n]\le
+ C N^{1/9}\sum_k \frac{m_k}{h_k^2}\,a_k^{5/9}.
+\]
+The constant is independent of the number and placement of the centers.
+\end{theorem}
+
+\begin{proof}
+Use the marked search of Theorem~\ref{th:inhom-marked}, translating each
+label's Gaussian to its own center. The label-assignment cost is still
+at most $\frac38\sum_k m_k/h_k^2$. Existence, the marked relative Fisher
+identity and its proof are unchanged by these translations. Use a
+marked minimizer $P$ at positive coupling and the marked product at
+zero. The two-row exchange \eqref{eq:atom-test-swap} applies at general
+centers: the expected energy of the unordered pairs incident to label
+$k$ is at most $2m_k V$. This uses only the marked one-body law.
+
+\emph{A one-label move.}
+Fix $k$, write $m=m_k$, measure lengths in units of $h_k$, and move
+only coordinates with this label by their stationary Ornstein--Uhlenbeck
+kernel about $c_k$ (in rescaled coordinates). Its action on initial
+positions has derivative $e^{-t}$ on active coordinates and $1$ on the
+others. Relative Fisher contraction, as in Theorem~\ref{th:inhom-atom-test},
+implies $D(P_t)\le D(P)$. Hence $U(P_t)\ge U(P)$ at positive coupling,
+and the product is stationary at zero.
+
+In this proof integrate over configurations and sum over unordered pairs
+with at least one active endpoint, dividing by $m$. Denote this measure
+by $\nu$. It has mass at most $N$. For a pair let $z=x_i-x_j$, $d=|z|$,
+and $v=u_i-u_j$, where $u_i=x_i-c_k$ at an active endpoint and $0$
+elsewhere. For every fixed $l\ge1$,
+\[
+ \int (1+|v|)^l\,d\nu\le C_l N,\qquad
+ \int d^{-1}\,d\nu\le 2h_k V .
+\]
+The moment estimate counts at most $N$ partners per active endpoint and
+uses its unit Gaussian marginal. The energy estimate includes the length
+rescaling. Conditional on the initial pair, its new mean energy is
+$g_a(z-\delta v)$, where $g_a=e^{a\Delta}|\cdot|^{-1}$,
+$\delta=1-e^{-t}$ and $a=(1-e^{-2t})/2$ times the number of active
+endpoints. For $t=r^2\le1$, $c t\le a\le 2t$. The Gaussian heat deficit
+at $z$ is at least $(c'/r){\bf1}_{\{d\le r\}}$ by integrating the
+heat kernel over $[ct/2,ct]$. Also
+\[
+ g_a(z-\delta v)-g_a(z)
+ \le Ct\,\frac{(1+|v|)^3}{(d\vee r)^2}.
+\]
+Indeed $|\nabla g_a(y)|\le C\min(t^{-1},|y|^{-2})$ by Newton's shell
+identity. When $\delta |v|\le d/2$ apply this along the segment.
+Otherwise the increment is at most $C|v|$ and
+$(d\vee r)^2\le t(1+4|v|^2)$. Writing
+$M(s)=\nu\{d\le s\}$ and
+$b_r=\int (1+|v|)^3(d\vee r)^{-2}\,d\nu$, nonnegative total energy
+change bounds $M(r)\le Cr^3 b_r$. All quantities here are finite at
+fixed $r>0$. Since $b_s\le b_r$ for $s\ge r$,
+\begin{equation}\label{eq:shell-count}
+ M(s)\le C s^3 b_r\quad(r\le s\le1),\qquad
+ M(s)\le\min\{N,2h_k V s\}\quad(s>0).
+\end{equation}
+
+\emph{Close the estimate at the truncated distance.}
+Put $p=13/12$, $u=\max(1,2h_k V)$ and
+$J_r=\int(d\vee r)^{-2p}\,d\nu$. H\"older and the velocity moment
+with $l=39$ give $b_r^p\le C N^{p-1}J_r$.
+For $u\le N$, layer-cake integration of \eqref{eq:shell-count} gives
+\[
+ J_r\le C\big[u+u^{(3-2p)/2} b_r^{(2p-1)/2}\big].
+\]
+In fact $J_r=2p\int_r^\infty s^{-2p-1}M(s)\,ds$. Above one use
+$M(s)\le us$. Below one extend the integral of
+$\min(Cb_rs^3,us)$ to $(0,\infty)$ and split at their crossing.
+If the first term dominates, $b_r\le C N^{1-1/p}u^{1/p}$.
+If the second dominates, $b_r\le C N^{2p-2}u^{3-2p}$. The latter
+bound covers both since $u\le N$. For $u>N$ use $M(s)\le N$ instead:
+splitting the integral of $\min(Cb_rs^3,N)$ gives
+$J_r\le C[N+N^{1-2p/3}b_r^{2p/3}]$, hence $b_r\le CN$.
+Thus uniformly in $r$,
+\[
+ b_r\le C L_k,\qquad L_k=N^{1/6}a_k^{5/6}.
+\]
+The expected count of active particles with a neighbor within $r\le1$
+is bounded by $2m M(r)\le C m L_k r^3$, and by $m$ at every radius.
+Integrating these bounds against $2r^{-3}$, splitting at
+$L_k^{-1/3}\le1$, bounds their summed inverse-square nearest distances
+by $C m L_k^{2/3}$ in these units. Restore $h_k^{-2}$, sum over $k$,
+erase the labels and apply the diagonal-preserving lift as in
+Theorem~\ref{th:inhom-atom-test}. Since $L_k\ge1$, the bound includes
+the initial label cost. The spin-and-ensemble norm gives the lower bound.
+\end{proof}
+
+\begin{corollary}[A hierarchy of atomic widths \proved]\label{cor:inhom-shells}
+Let $N=Z\ge2$. Each of finitely many components of mass $m_k$ and
+width $h_k$ may be either a translated $\gamma_{h_k}$ or a translated
+exponential probability density $(8\pi h_k^3)^{-1}e^{-|x|/h_k}$.
+Assume that for some $A\ge1$ the cumulative component mass satisfies
+\[
+ \sum_{h_k\le s}m_k\le
+ A\min\{(Zs)^3,(Zs)^{3/2},Z\}\qquad(s>0).
+\]
+Then $F^\lambda[n]-B^\lambda[n]\le C_A Z^{7/3}$ at every coupling.
+If a ball of radius $C_0 Z^{-1/3}$ contains at least $\theta Z$
+electrons, with fixed $C_0,\theta>0$, this is a bound by
+$C_{A,C_0,\theta}\int n^{5/3}$, and the exponent is necessary at
+zero coupling for large $Z$.
+\end{corollary}
+
+\begin{proof}
+First take Gaussian components. Put $dM=\sum_k m_k\delta_{h_k}$ and
+$R=Z^{-1/3}$. Since $V\le C\int h^{-1}\,dM(h)$, summing on dyadic
+width intervals gives $V\le C_A Z^{4/3}$. More explicitly, below
+$Z^{-1}$ the integral costs at most $C_A Z$, from $Z^{-1}$ to $R$
+it costs at most $C_A Z^{3/2}R^{1/2}$, and above $R$ it costs
+at most $Z/R$. Constants in these geometric sums are independent of
+the number of occupied width intervals.
+
+For $h\le Z^{-1}$, $a_k\le C_A Z^{1/3}$ and
+$\int_{h\le Z^{-1}} h^{-2}\,dM\le C_A Z^2$, so this part of the
+theorem costs at most $C_A Z^{2+8/27}$. For $Z^{-1}<h\le R$, use
+$a_k\le C_A h Z^{4/3}$. A dyadic interval $(s/2,s]$ in this range
+contributes at most $C_A Z^{1/9+20/27+3/2}s^{1/18}$.
+The positive width exponent makes the sum at most $C_A Z^{7/3}$.
+For $h>R$ use $a_k\le Z$ and $\int dM\le Z$, giving the same bound.
+The same splitting without $a_k$ gives $\int h^{-2}\,dM\le C_A Z^2$.
+
+\emph{Exact exponential components.}
+An exponential of width $h$ is a positive Gaussian scale mixture with
+width $hY$, $Y=\sqrt{2U}$, where $U$ has probability density $u e^{-u}$
+on $(0,\infty)$. Indeed the radial Fourier transform of the normalized
+exponential, integrating the sine against $r e^{-r/h}$, is
+$(1+h^2|\xi|^2)^{-2}=\int_0^\infty u e^{-u}e^{-u h^2|\xi|^2}\,du$.
+Both $\mathbb E Y^{-3}$ and $\mathbb E Y^{-3/2}$ are finite. Thus
+the Gaussian mixing mass still obeys the three cumulative bounds, with
+a universal multiple of $A$: for the exponential part average its
+original cumulative mass at $s/Y$. Centers stay fixed.
+
+To pass from finite to continuous widths, denote the resulting
+mass measure on marks $\alpha=(c,h)$ by $d\omega$ and let
+$g_\alpha=\gamma_h(\cdot-c)$. Start with a bosonic trial at $n$ and
+assign marks independently conditional on each position using
+$g_\alpha(x)d\omega(\alpha)/n(x)$. The extra Fisher cost is
+$\frac38\int h^{-2}\,d\omega-T_W[n]$, by the square-root product rule
+of Theorem~\ref{th:inhom-marked} with the sum replaced by an integral.
+The calculation is valid in $L^2(d\omega)$ since the integrated
+Gaussian kinetic energy is finite: the vector $\sqrt{g_\alpha}$ has
+that Sobolev bound and squared norm $n(x)$. Division by $\sqrt n$ is
+locally legitimate as this finite mixture of original profiles is
+continuous and positive. The marked one-body marginal is exactly
+$g_\alpha(x)\,dx\,d\omega(\alpha)$ in the mass-$N$ convention.
+
+Round widths upward to a finite mesh on $[1/j,j]$, with smaller widths
+sent to $1/j$ and mesh tending to zero. Cap widths above $j$ at $j$.
+Write $n_j$ for the corresponding density. For each rounded-up width
+add independent centered Gaussian noise with the missing variance in
+that coordinate. Conditional on the marks this contracts Fisher energy
+and replaces the kernel of each retained pair by a heat average at
+most $w$. For widths above $j$, discard the old position and draw a
+fresh Gaussian of width $j$ at its center. Marginal contraction and
+the product formula cost at most $CN/j^2$ additional kinetic energy.
+Pairs touching a refreshed position have conditional mean interaction
+at most $C/j$ by the uniform Gaussian potential bound. Erasing marks
+gives a trial exactly at $n_j$, with
+\[
+ B^\lambda[n_j]\le B^\lambda[n]
+       +\tfrac38\int h^{-2}\,d\omega+CN/j^2+C\lambda N^2/j .
+\]
+There are finitely many centers, so $n_j$ is a finite Gaussian mixture.
+For $j>1+R$ the rounding preserves the cumulative upper bounds with
+the same constants (below $R$ widths only increase, and above $R$ total
+mass suffices). Hence $F^\lambda[n_j]\le B^\lambda[n_j]+C_A Z^{7/3}$.
+For each fixed $Z,\lambda$ take $j\to\infty$.
+The convergence $n_j\to n$ holds in $L^1\cap L^3$ by dominated
+convergence on marks, using $\|\gamma_h\|_3=C/h^2$ and
+$\int(1+h^{-2})\,d\omega<\infty$. The fermionic ensemble search is
+lower semicontinuous in this topology (the Lieb dual formula of
+Theorem~\ref{th:dual}, with the same argument at fixed coupling; equivalently
+the compactness argument in the proof of Theorem~\ref{th:attain}).
+This proves the bound for the original density with a constant
+independent of $\lambda$.
+
+Finally H\"older on the occupied ball gives $\int n^{5/3}\ge
+c_{C_0,\theta}Z^{7/3}$. Also $T_W[n]\le C\int h^{-2}\,d\omega\le C_A Z^2$
+by convexity. Thus the Lieb--Thirring kinetic inequality
+\textnormal{[Imported]} and $B^0[n]=T_W[n]$ show that the zero-coupling
+gap is at least $c_{C_0,\theta} Z^{7/3}-C_A Z^2$.
+\end{proof}
+
+\paragraph{Example \proved.}
+Take widths $2^j/Z$ for $0\le j\le\lfloor(2/3)\log_2 Z\rfloor$.
+Assign total mass proportional to $2^{3j/2}$ at width $2^j/Z$,
+normalizing the sum to $Z$. The normalization factor is bounded above
+and below by universal positive constants. The geometric partial sums
+give the stated cumulative bound with universal $A$. Each width's mass
+may be divided among arbitrarily many centers. If the centers lie in
+a ball of radius $Z^{-1/3}$, a ball with the same center and twice the
+radius captures a fixed positive fraction of every component, verifying
+the confinement condition for both profiles.

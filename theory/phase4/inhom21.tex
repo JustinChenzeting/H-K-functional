@@ -1,0 +1,283 @@
+\section{Marked triples at arbitrarily short distances}
+\label{sec:t5b}
+At the density-adapted scale $(\mathcal Mn)^{-1/3}$ the triple exclusion also fails for the marks
+of Section~\ref{sec:t4d-triples}, but the resulting gap is small relative to
+$\int n^{5/3}+T_W[n]$, so the example does not contradict the conjecture.
+\begin{theorem}[Arbitrarily close marked triples \textnormal{[Proved here]}]
+\label{th:t5b}
+Fix the localization parameter of the marking in
+Section~\ref{sec:t4d-triples}. There exist a finite $N$, a finite
+$\lambda>0$, and a bounded, compactly supported density $n$ of mass
+$N$, with $\sqrt n\in H^1(\mathbb R^3)$, for which every marked
+minimum satisfies, simultaneously for all $c>0$,
+\[
+ \Pr\{d_{i,2}<c(\mathcal M n(x_i))^{-1/3}
+                    \text{ for some }i\}>0 .
+\]
+Here $\mathcal M$ is the centered Hardy--Littlewood maximal operator.
+At each such minimum, every mark-chosen repartition of finitely many
+independent replicas into size-$N$ rows has nonnegative change in
+mean total Coulomb energy.
+The same example works with $n(x_i)^{-1/3}$.
+\end{theorem}
+
+\paragraph{Positivity inside a mark string \textnormal{[Proved here]}.}
+Let $P$ minimize $D+\lambda U$ at fixed marked one-body marginals
+$n_j$. Suppose there is a feasible $Q$ of finite energy. In a fixed
+ordered mark string write $f=\sqrt{P_\alpha}$ and $g=\sqrt{Q_\alpha}$
+for its unnormalized components. On a connected open set where $g$
+is locally bounded below by positive constants, $f$ is either zero
+almost everywhere or positive almost everywhere.
+
+Indeed take $P_e=(1-e)P+eQ$, $0<e<1$. The Coulomb energy is affine
+and $P_e$ is admissible. The deficit in convexity of $D$ in the given
+string, divided by $e$, is
+\[
+ \frac{1-e}{2}\int
+ \frac{|g\nabla f-f\nabla g|^2}{(1-e)f^2+eg^2}.
+\]
+This identity follows by differentiating the Euclidean norm of
+$(\sqrt{1-e}\,f,\sqrt e\,g)$, with value zero on the common zero
+set. The deficits in the other strings are nonnegative. Minimality
+bounds the display above by $(D+\lambda U)(Q)-(D+\lambda U)(P)$.
+Fatou's lemma on $\{f>0\}$ and $\nabla g\in L^2$ now bound
+$\int_{B\cap\{f>0\}}|\nabla f/f|^2$ on every relatively compact
+ball $B$ in the open set. The truncations
+$\min(T,(-\log f)_+)$, extended by $T$ at zero, have uniformly
+bounded gradient norms there by the Lipschitz chain rule. If
+$\{f=0\}$ and $\{f\ge b\}$ both had positive measure in $B$ for
+some $b>0$, the variance of the truncations would grow quadratically
+in $T$, violating Poincar\'e's inequality. Thus each ball is of one
+type, and overlapping balls propagate the conclusion through the
+connected set. Fatou's lemma, the Sobolev chain rule and Poincar\'e's
+inequality are used here \textnormal{[Imported]}. In particular,
+if the positive component of a string contains $V^3\times O'$ for
+an open ball $V$ and a nonempty open spectator set $O'$, every open
+subball of $V$ admits three tags together with positive probability.
+This criterion applies to any marking for which the product comparison
+has finite energy.
+
+\begin{proof}[Proof of Theorem~\ref{th:t5b}]
+\emph{A connected chamber for the upper triangle.}
+Write $h=R_{1/100}$. The marking has at most $K$ nonzero cutoffs at
+a point and $\sum_j|\nabla\chi_j|^2\le C_\delta/h^2$; independent
+marking costs at most $C_\delta I[n]$, $I[n]=\int n^{5/3}$
+(Section~\ref{sec:t4d-triples}). These
+constants are fixed before the geometry. Set $p_0=1/2000$ and
+choose the side $s$ of the triangles in Theorem~\ref{th:t5-marked}
+sufficiently small in terms of $K,C_\delta$ as specified below.
+Use its finite sites, two complementary occupations, site potentials
+$\ell_u$, centering constant $C_0$, minimum $H_*$ and gap $g>0$
+(from that theorem).
+
+Let $S$ be the open ball of radius $2s$ centered at $(0,0,1)$.
+Around each site take a disjoint well of radius $\rho\ll s$.
+The spatial domain consists of $S$ and all the nonupper wells,
+with Dirichlet boundary. The three upper wells lie inside $S$.
+Use the dimensionless external potential $v=-\ell_u$ in well $u$,
+and a finite positive constant on the rest of $S$. Choose that
+constant so large that a row with any point in this latter region
+has $V:=U+\sum_i v(x_i)+C_0\ge H_*+g$. This uses $U\ge0$
+and $v\ge-\max\ell_u$.
+
+A sector specifies the particle count in each connected component
+of the domain. Denote by $A$ the sector with all minus sites singly
+occupied and three particles in $S$, and by $B$ the sector with
+all plus sites and the three lower wells singly occupied. For any
+sufficiently small $\omega>0$ choose $\rho$ so small that
+\[
+ V\ge H_*-\omega\quad\hbox{everywhere},\qquad
+ V\ge H_*+g-\omega\quad\hbox{outside sectors }A,B .
+\]
+Indeed on distinct wells the total pair error from their centers
+is at most $\omega$, and a repeated well costs at least
+$1/(2\rho)$. Each preferred occupation has a smooth product trial
+wholly in its specified wells with $V\le H_*+\omega$ and kinetic
+energy at most $K_\rho<\infty$. These estimates precede the choice
+of coupling.
+
+Use the auxiliary Hamiltonian $T+\lambda V$. If $E_A^0,E_B^0$ are
+the first scalar energies in the two sectors, they both lie in
+$[\lambda(H_*-\omega),\lambda(H_*+\omega)+K_\rho]$. Put
+$\epsilon=2\omega+K_\rho/\lambda$. Each sector ground state has
+kinetic energy at most $\lambda\epsilon$. Add
+$\lambda b{\bf1}_S$ to the one-body potential with
+$b=(E_B^0-E_A^0)/(3\lambda)$. This is constant on each count sector
+after summing over particles. It makes $A$ and $B$ exactly
+degenerate at energy $E_0=E_B^0$ and $|b|\le\epsilon/3$. All
+other sectors lie at least $\Gamma=\lambda g/2$ higher once
+$(1+N/3)\epsilon<g/2$. Below we further decrease $\epsilon$,
+always by choosing $\rho$ first, then $\lambda$ large and finite.
+
+In a labeled component product the scalar ground state is simple
+and strictly positive. Permutations of labels in the same chamber
+preserve it. The symmetric ground laws in the two sectors will be
+denoted by $P_A,P_B$, with densities $n_A,n_B$. The spectral facts
+used here are compact resolvent on bounded Dirichlet domains and
+positivity improvement for the scalar Coulomb Schr\"odinger
+semigroup \textnormal{[Imported]}. They apply on each connected
+component product: the finite potential steps are bounded and the
+repulsive Coulomb terms are Kato potentials for the relative
+three-dimensional coordinates. The ground amplitude is bounded
+by free heat-kernel domination with a constant for the bounded
+negative part. Each occupied one-body density is locally bounded
+below inside its component: fix the other coordinates in disjoint
+interior balls away from the tag and use interior Harnack there
+\textnormal{[Imported]}. Integration gives the lower bound. In
+particular the finite barrier inside $S$ permits positive density
+throughout that chamber.
+
+Set $P_p=pP_A+(1-p)P_B$ and $n_p=p n_A+(1-p)n_B$. Both sector
+states attain $E_0$, so $P_p$ attains $B^\lambda[n_p]$ after
+subtracting the fixed external expectation and constant. Conversely
+a finite-kinetic trial at this density is supported in the domain
+and has Dirichlet trace by zero extension on the smooth component
+boundaries. Thus using this trap introduces no restriction in the
+density-constrained comparison. The density is bounded and
+$\sqrt{n_p}\in H^1$ by marginal contraction. In particular
+\[
+ I[n_p]\le C N^{2/3}\int |\nabla\sqrt{n_p}|^2
+          \le C N^{2/3}\lambda\epsilon
+\]
+by Sobolev interpolation and the sector kinetic bounds
+\textnormal{[Imported]} for the interpolation and contraction.
+
+\emph{A mark string that occupies the full chamber.}
+Take $p_0\le p\le2p_0$. At a marked minimum the probability $b_p$
+of a count sector outside $A,B$ satisfies
+\[
+ \Gamma b_p\le C_\delta I[n_p].
+\]
+For the upper estimate independently mark $P_p$. For the lower
+estimate restrict each mark amplitude to count sectors and use
+their scalar spectral lower bounds. The external expectation is
+fixed by the one-body density. Existence of the marked minimum
+follows by the compactness argument in Theorem~\ref{th:t5-marked}.
+Choose $\epsilon$ so small that $N b_p/3<p_0/2$ by these bounds,
+uniformly in the displayed $p$ interval. Since $\int_S n_p=3p$,
+the probability of sector $A$ is at least $p-N b_p/3>p/2$.
+
+The total mass of $S$ is less than $1/100$ and the other
+components are at distance greater than $1/2$ from $S$, so
+$h\ge1/2$ on $S$. Let $z$ be its center and choose $\tau>0$
+with $\sqrt K\tau<1/30$. Retain the marks with
+$|\chi_j(z)|\ge\tau$. The $\ell^2$ variation of the cutoff vector
+between $z$ and any point of $S$ is at most $4s\sqrt{C_\delta}$
+by integration on the segment. Choose $s$ in advance so this is
+less than both $\tau/2$ and $1/30$, and $s<1/16$.
+Each retained mark then has magnitude at least $\tau/2$ everywhere
+in $S$, and the squared norm of all discarded marks is less than
+$1/100$ there. The prescribed upper one-body marginals give an
+expected count of discarded upper marks at most $3p/100$. Hence
+sector $A$ with all three upper marks retained has positive
+probability at every marked minimum.
+
+There are countably many mark strings and finitely many ordered
+component assignments. Fix one of positive probability in that
+event. For the spectator coordinates one can further restrict to
+a product of interior balls where their individual mark cutoffs
+are bounded away from zero, still of positive probability: the
+countable union of such boxes covers the occupied points up to
+null sets by the prescribed marginals. Call this box $O'$.
+Apply the positivity result above with the independent marked
+product $Q$, whose ordered component density is
+$\prod_i (n_p\chi_{\alpha_i}^2)(x_i)/N^N$.
+It has finite Fisher energy by independent marking of the spatial
+product and finite Coulomb energy by boundedness and compact
+support of $n_p$. Its square root is locally bounded below on
+$S^3\times O'$ after ordering the upper labels first. The
+minimizer is therefore positive almost everywhere on this product.
+In particular all three upper tags occupy any specified open
+subball of $S$ together with positive probability. Since
+$\mathcal M n_p\le\|n_p\|_\infty<\infty$, the subball can be
+chosen to have diameter less than $c\|n_p\|_\infty^{-1/3}$ for
+each $c>0$ at the same $n_p,\lambda$. Marked minimality excludes
+a strictly improving mark-only redistribution of any finite number
+of independent rows by the permutation argument of
+Theorem~\ref{th:t5-marked}.
+\end{proof}
+
+\begin{proposition}[The fermionic cost in this family \textnormal{[Proved here]}]
+\label{prop:t5b-gap}
+Keep the same trap and coupling. Let $\gamma_A>0$ be the first
+excitation gap of its scalar Hamiltonian on one labeled product
+in sector $A$. For every $0<p<1$,
+\[
+ p\min\{\gamma_A,3\Gamma/N\}
+ \ \le\ F^\lambda[n_p]-B^\lambda[n_p]
+ \le\ p\,c_g S_2(P_A)<\infty .
+\]
+Neither constant depends on $p$.
+\end{proposition}
+
+\begin{proof}
+In sector $A$ the scalar ground eigenspace on a labeled product
+is one-dimensional and symmetric in the three upper labels.
+The projection onto it commutes with their permutations.
+An antisymmetric spin--space vector therefore projects to a
+totally alternating spin tensor in those three factors. Since
+$\bigwedge^3\mathbb C^2=0$, the projection vanishes, even with
+all spectator spins retained. The next scalar eigenvalue is at
+least $E_0+\gamma_A$. On sector $B$ the bound is $E_0$, and
+outside both the bound is $E_0+\Gamma$. If a fermionic trial at
+$n_p$ has weights $a',b'$ in $A$ and outside $A,B$, respectively,
+its upper-chamber count gives $3p\le3a'+Nb'$. Its excess energy
+over $E_0$ is at least $\gamma_A a'+\Gamma b'$, proving the lower
+bound after removing the external expectation.
+
+In sector $B$ there is one particle per connected component.
+Attach a common spin and extend the state on one labeled product
+with the permutation sign to the disjoint copies, normalizing
+as in the symmetric extension. Dirichlet traces give exactly the
+same diagonal and kinetic energy. In sector $A$ apply the
+spin lift of Lemma~\ref{lem:extensive-spin}.
+Its cost is finite since $d_{i,2}^{-2}\le\sum_{j\ne i}|x_i-x_j|^{-2}$
+and the relative-coordinate Hardy inequality bounds each
+expectation by the finite scalar kinetic energy
+\textnormal{[Imported]}. Mixing the two trials proves the upper
+bound. For $p\le1/2$, $I[n_p]\ge 2^{-5/3} I[n_B]>0$, so at fixed
+trap the gap divided by $I[n_p]+T_W[n_p]$ tends to zero as
+$p\downarrow0$. The marked-triple assertion at that fixed trap was
+proved on $[p_0,2p_0]$.
+\end{proof}
+
+\paragraph{A sequence satisfying both conclusions \textnormal{[Proved here]}.}
+One can keep the loop and $N$ fixed and take $p=p_0\downarrow0$
+while retaining the marked-triple assertion at every step. In the
+proof the side $s$ uses only the cutoff constants, and $3p<1/100$
+continues to hold. Take identical rescaled bumps in the product
+trials, so $K_\rho=\kappa N/\rho^2$ with fixed $\kappa$. For each
+$p$ choose $\omega>0$ small enough for the sector estimates with
+$\epsilon=3\omega$, then the wells sufficiently small for that
+$\omega$, and set $\lambda=K_\rho/\omega$. The kinetic energy of
+$P_A$ is at most $3K_\rho$. Shrink $\rho$ at the well-selection
+step so that distinct components are separated by at least $\rho$.
+Each spectator in sector $A$ is alone in its component. Its
+inverse-square contribution is at most $\rho^{-2}$. For an upper
+tag the same bound holds unless an upper neighbour is closer than
+$\rho$, in which case one can add the sum of the two upper pair
+inverse squares. Hardy's inequality for those three pairs, on each
+labeled product, gives $S_2(P_A)\le N/\rho^2+C D(P_A)$ with a
+universal $C$. Sector $B$ has mass one in each of $N$ disjoint
+wells of volume $4\pi\rho^3/3$. H\"older's inequality on these
+wells gives $I[n_B]\ge cN/\rho^2$. Consequently, for this
+sequence of counterexamples,
+\[
+ 0<\frac{F^\lambda[n_p]-B^\lambda[n_p]}{I[n_p]+T_W[n_p]}
+       \le C p\ \longrightarrow\ 0 .
+\]
+The strict lower bound at each member is the sector bound of
+Proposition~\ref{prop:t5b-gap}; its excitation gap may depend on
+$p$ when the wells and coupling vary.
+
+\paragraph{Scope \textnormal{[Proved here]}.}
+The loop forces occupation of a connected chamber. Finite-coupling
+positivity supplies arbitrarily close triples within it, with no
+uniform lower bound on their probability as the distance shrinks.
+This refutes replacement of the comparison radius in the
+inhom19 marked lemma by the maximal-function or local TF spacing.
+The argument uses the original $R_{1/100}$ localization cutoffs.
+It leaves open a construction that also refines the marks on the
+maximal-function scale, and a bound on the integrated second-neighbour
+moment. \textnormal{[Conjecture]} The universal spin-$1/2$ gap bound
+remains open.

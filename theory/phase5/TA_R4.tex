@@ -1,0 +1,228 @@
+% Phase 5, TA, round 4. Manuscript fragment.
+\subsection*{A weak-region repair through the screening length}
+
+Set \(J=I+T_W[n]\), \(P_4[n]=\int n^{4/3}\), and choose the
+\emph{pointwise} length \(\ell(x)=n(x)^{-1/3}\) on \(\{n>0\}\).
+For \(\lambda>0\), \(W=\{n\ge\lambda^3\}\) and \(S=W^c\).
+Write \(S_{2,W}(Q)=\mathbb E_Q\sum_{x_i\in W}d_{i,2}^{-2}\).
+The phase-5 weak-region conjecture is existence of \(Q\mapsto n\) with
+\(S_{2,W}(Q)\le CJ\) and \(E_\lambda(Q)-B^\lambda[n]\le
+C(J+\lambda\int_W n^{4/3})\). Here \(\lambda\int_W n^{4/3}\le I\).
+At \(\lambda=0\) the independent law proves it.
+
+Use the Coulomb ball identity
+\[
+ w(x-y)=c\int_0^\infty r^{-5}\int {\bf1}_{B(z,r)}(x)
+              {\bf1}_{B(z,r)}(y)\,dz\,dr
+\]
+(the constant follows by rotation and scaling). Fix \(a=\lambda^{-1}\).
+Write \(w_<,w_>\) for the parts \(r<a,r\ge a\), respectively, and
+\[
+ V_>(P)=c\int_a^\infty r^{-5}\int
+              {\rm Var}_P(\#B(z,r))\,dz\,dr .
+\]
+Thus \(w_<\) vanishes beyond \(2a\), \(\|w_<\|_1=Ca^2\),
+\(w_>(0)=C/a\). \(V_>\) is finite at fixed \(N,a\).
+
+\begin{lemma}[Weak-region pooling with the large-scale remainder
+ \textnormal{[Proved here]}]\label{lem:p5-ta-weak-short}
+For every exact bosonic minimum \(P\) there is an explicit
+canonical \(Q\mapsto n\) with \(S_{2,W}(Q)\le CI\).
+Either the full energy increase is at most \(CJ\), or the construction
+gives
+\[
+ E_\lambda(Q)-B^\lambda[n]\le
+ CJ+C\lambda\int_W n^{4/3}
+       +\tfrac{\lambda}{2}\,[V_>(Q)-V_>(P)] .
+\]
+The last term retains its sign. All constants are independent of \(N,\lambda\).
+\end{lemma}
+
+\begin{proof}
+Color each coordinate active with squared mark
+\(\chi^2=\sin^2\theta(\sqrt n/\lambda^{3/2})\), using a Lipschitz
+angle zero up to \(1/2\) and \(\pi/2\) from \(1\) on. Use the
+complementary cosine for inactive. Put \(h=\chi^2n,\ s=n-h,\ m=\int h\).
+Thus \(s\le\lambda^3,\ \lambda^2m\le CI\). Marking costs
+\(\frac12\int n|\nabla[\theta(\sqrt n/\lambda^{3/2})]|^2\le CT_W[n]\),
+by the location of the transition. If \(m=0\) keep \(P\).
+If \(m>N/2\), use the global independent law; its excess is bounded
+by \(C\lambda P_4[n]\le C\lambda\sqrt{NI}\le CI\) by the product
+comparison and Lieb--Oxford in Theorem~\ref{th:t3f-repair}.
+It also controls the full nearest-neighbour moment.
+
+Otherwise apply Lemma~\ref{lem:t3e-pool} to the marked law. Its
+rounded active count \(K_0\) has mean \(m\) and is independent of
+the input. All active particles are fresh draws from \(h/m\).
+The kept inactive coordinates are a subset of the original ones.
+Rounding the active count can require replacing inactive positions:
+fixing the complete exterior configuration would also fix the number
+of particles in its complement in every canonical row.
+The \(H_0\) fresh inactive draws have normalized density \(e/e_0\le
+6s/N\), where \(\mathbb E H_0=e_0\le3m\). The lemma preserves the
+exact density without further Fisher cost. Every pair incident to
+a tag in \(W\) has a fresh endpoint since \(s=0\) there. The
+fresh-pair estimate in that lemma bounds the tagged nearest moment
+by \(CI\), hence also \(S_{2,W}\).
+
+Here are the interaction details at short range. For any finite
+point process of intensity \(h\), even at variable count,
+\[
+ U_<\ge H_<[h]-C\int h^{4/3},\qquad H_<[h]=\tfrac12D_<(h,h).
+\]
+Indeed for a ball count of mean \(b\) the factorial second moment is
+at least both zero and \(b^2-b\). The deficit is bounded by
+\(\min(b^2,b)\). Write \(b=\int_B h\); for \(x\in B(z,r)\),
+\(b\le Cr^3\mathcal Mh(x)\). Integrating in \(z\) and then in
+\(r\) bounds the deficit by
+\(C\int h(x)\int_0^\infty r^{-2}\min(1,Cr^3\mathcal Mh(x))\,dr\,dx
+\le C\int h^{4/3}\) by the maximal inequality as in
+Lemma~\ref{lem:t3e-pool}. Apply this to the input active process.
+The new active--active cost is at most \(H_<[h]\) since
+\(\mathbb E K_0(K_0-1)\le m^2\).
+The skirts outside \(W\) contribute
+\(\lambda\int_{W^c} h^{4/3}\le\lambda^2m\le CI\).
+
+For each kept inactive coordinate bound the active--kept sum by
+using the original inactive set and the independence of \(K_0\).
+Its expectation is at most \(D_<(h,s)\le C m\lambda\), since
+\(\|w_<*s\|_\infty\le Ca^2\lambda^3=C\lambda\).
+Each fresh inactive draw has short potential at most \(C\lambda/N\);
+against at most \(N\) other points this costs \(C\lambda\) per draw,
+using conditional independence given counts and kept coordinates.
+Kept--kept energy can only decrease. Multiplication by \(\lambda\)
+pays all the new short mixed and inactive costs by \(C\lambda^2m\).
+For \(w_>\), subtract the ball-count formulas for the two laws:
+their squared mean counts and diagonal self terms agree exactly.
+The remaining interaction increment is precisely
+\([V_>(Q)-V_>(P)]/2\).
+\end{proof}
+
+\paragraph{Dipole and tidal terms [Proved here].}
+Consider a move inside \(B(z,b)\) keeping the exterior configuration
+\(Y\) fixed, all exterior points at distance \(>2b\). Write
+\(\nu\) for the signed change in the empirical inside measure and
+\(V_Y(x)=\sum_{y\in Y}|x-y|^{-1}\). Taylor expansion gives
+\[
+ \int V_Y\,d\nu=V_Y(z)\nu(1)
+ +\nabla V_Y(z)\cdot\int(x-z)\,d\nu(x)
+ +O\!\left(b^2\|\nu\|_{\rm TV}\sum_{y\in Y}|y-z|^{-3}\right).
+\]
+Density preservation says \(\mathbb E\nu=0\) if this is the whole
+move. The constant and linear terms vanish in expectation for a
+deterministic field. For a random exterior their cancellation
+requires the corresponding covariances to vanish. Preserving row
+count and conditional mean dipole given \(Y\) suffices.
+
+This distinction occurs at exact positive-coupling minima. At
+\(\lambda=1,N=2\), prescribe four smooth radial bumps of mass \(1/2\)
+each at \(\pm b e_1,\pm D e_1\), with \(D\gg b\) and \(b\) fixed.
+Use central widths \(<b/10\) with dense flat interiors in \(W\),
+and exterior widths \(D/10\) in \(S\). Every minimizing law has
+one central and one exterior particle. Indeed the two-central and
+two-exterior sectors have equal probabilities by the prescribed
+mass. Pool independent rows of these two types into two mixed pairs:
+the old central pair costs at least \(1/(3b)\), both new pairs
+together cost \(O(1/D)\), and marginal contraction bounds their
+summed Fisher energy. Resolving separated supports costs zero.
+Moreover the two positions have opposite signs of the first
+coordinate in every mixed row. Otherwise reflect one point through
+the origin to obtain opposite signs, then reflect both together
+with probability \(1/2\). Each one-body orbit \(\{x,-x\}\) is
+unchanged and the prescribed marginal is reflection symmetric.
+The maps are isometries on disjoint component products; mixing does
+not raise Fisher energy. The Coulomb improvement is strict for the
+same-sign rows because \(x\cdot y>0\) there. Now flip just the central
+position with a smooth even squared-mark probability supported in its
+dense interiors and bounded below on a subball. This move preserves
+\(n\) exactly and changes only \(W\) positions. Its cross increment
+is of order \(b/D^2\), by the difference of the two reciprocal
+distances, versus a tidal remainder \(O(b^2/D^3)\). This example
+refutes automatic first-order cancellation; its cost fits \(J\).
+
+\paragraph{First test on the flat chamber [Proved here].}
+In Theorem~\ref{th:p5-ta-local-fail} at fixed geometry and fixed
+\(k\), \(I[n_p]\) stays bounded below and \(P_4[n_p]\) bounded
+above as \(p\downarrow0\). Thus eventually \(\lambda_pP_4[n_p]\le
+I[n_p]\). The full independent law then has the exact density, full
+nearest moment \(\le CI\) and energy excess \(\le CI\), with universal
+constants. This also works for every density satisfying that global
+weak-coupling condition and commutes with the dilation in that theorem.
+
+\paragraph{The unpaid variance can exceed the budget for this pooling
+rule {\normalfont[Proved here]}.}
+Fix \(\lambda=1\), let \(k\) run through perfect cubes, and make two
+congruent grids of \(k\) sites each, interchanged by reflection. Use fixed
+large mesh \(L\), cube diameter \(d\asymp Lk^{1/3}\), and separation
+\(100d\). Each site has two disjoint radial probability densities, a
+central bump of radius \(\epsilon=k^{-1/12}\) and a smooth shell in
+\(2<|x|<b\), with \(b\) fixed, shell density \(<1/4\), and \(L>4b+4\).
+Both use smooth squared orbitals. In a fair branch put one central
+particle at every site of the first cube and one shell particle at
+every site of the second; reverse the roles in the other branch.
+Conditional on the branch, the positions are independent.
+Add \(M=k^6\) independent particles, one per remote radius-\(\sqrt M\)
+room, each a rescaled smooth radial bump with very small density.
+Choose the room centers on the reflection plane, with distances from
+both cubes and each other greater than \(2M^3\). Symmetrize.
+
+Write \(P_k\) for this input, \(n_c\) for the intensity in the two
+cubes, and \(n\) for the whole intensity. Disjoint product supports
+give \(T(P_k)=T_W[n]\); additivity and scaling give
+\[
+ J[n]\asymp k/\epsilon^2,\qquad
+ P_4[n_c]=O(k/\epsilon),\qquad P_4[n]\ge c\sqrt M .
+\]
+Interactions involving the remote rooms are \(O(1)\) on \(P_k\).
+Within the cubes, each intersite expected cost is the inverse
+center distance by radiality and Newton's theorem, in both branches.
+There are no intrasite pairs, hence \(U_{\rm cubes}(P_k)\le H[n_c]\).
+Every exact-density trial has \(T\ge T_W[n]\) and \(U\ge
+H[n_c]-C P_4[n_c]\): retain only pairs inside the two cubes and
+apply the ball-count proof above with all radii to that process.
+It follows that \(E_1(P_k)-B^1[n]=O(k/\epsilon+1)=o(J[n])\),
+even though the global \(P_4[n]/J[n]\) diverges.
+
+The active probability \(\beta_k\) of a central draw tends to one
+by scaling and dominated convergence. All shell and reservoir draws
+are inactive. Hence \(m=\beta_k k\). In the canonical pool construction
+each originally inactive coordinate is retained with conditional
+probability at least \((N-\lceil m\rceil)(1-m/N)/N\ge1/4\).
+Condition on which cube had the shells. The expected number retained
+there is at least \(k/4\); in the central cube it is at most
+\((1-\beta_k)k\). Both fresh distributions \(h/m,e/e_0\) are
+reflection symmetric, also when used at branch-dependent counts.
+The two output cube counts therefore have expected difference at
+least \(ck\) conditional on the branch (with the appropriate sign).
+By symmetry and total variance, each cube count has variance at
+least \(ck^2\). Balls of radius \(2d<r<3d\) with centers in a
+radius-\(d/2\) ball around the first cube center contain exactly
+that cube's sites. Integrating these tests gives
+\(V_>(Q_{\rm cubes})\ge ck^2/d\) for the output restricted to
+the cubes.
+
+Originally \(V_>(P_{k,{\rm cubes}})\le Ck\).
+Conditional on the branch, independent site fluctuations contribute
+at most \(2k w_>(0)\). For the variance of the conditional mean,
+each site discrepancy is a neutral radial signed density of total
+variation at most two. Distinct discrepancies have zero \(D_>\)
+cross term since \(w_>=w\) beyond distance two and the Coulomb
+potential of a neutral radial density vanishes outside its support.
+The diagonal terms are \(O(k w_>(0))\). Thus the long interaction in
+the cubes increases by at least \(ck^2/d-Ck\); the variance difference
+formula uses only the common intensity, even when the total cube
+count fluctuates. The original short cube interaction is zero by
+the mesh spacing. All other pair energies are nonnegative and the
+input's room interactions are \(O(1)\). The kinetic energy cannot
+drop below \(T_W[n]\). For the prescribed pool this proves
+\[
+ E_1(Q)-E_1(P_k)\ge c k^{5/3}\gg J[n]+\int_W n^{4/3}.
+\]
+This family has one input particle per site. It tests unnecessary
+pooling and the large-scale remainder on arbitrarily accurate
+near-minima relative to \(J\). Indeed \(P_k\) itself is an admissible
+trial for the weak repair on these densities: its W-tagged moment
+is \(O(k/L^2)\) by the room spacing. The calculation does not establish the same
+variance growth starting from an exact minimum, or preclude other
+repairs. Whether exact minimality or selective pooling of contacts
+pays the large-scale remainder in general remains open.

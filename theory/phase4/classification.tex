@@ -1,0 +1,340 @@
+\section{Pure and ensemble functionals at fixed particle number}
+\label{sec:fx-classification}
+
+\paragraph{Main theorem --- the universal functional \proved.}
+For $N$ spin-$\tfrac12$ electrons in three dimensions with Coulomb repulsion,
+every $n\ge0$ with $\int n=N$ and $\sqrt n\in H^1$ satisfies
+\begin{equation}\label{eq:class-main}
+ \boxed{\begin{aligned}
+ \FL(n)&=\min_{\Gamma\mapsto n}(T+W)[\Gamma]
+ =\sup_{v\in L^{3/2}+L^\infty}\left(E_N(v)-\int vn\right)\\
+ &=\min_{\sum_j a_jm_{Q_j}=n}\sum_j a_j\mathcal C(Q_j),\\[3pt]
+ 0&\le F_{\rm L}^{\lambda}[n]
+      -\min_{P\in\mathcal P_n}\{D(P)+\lambda U(P)\}
+      \le A_N\|n\|_3 \qquad(\lambda\ge0).
+ \end{aligned}}
+\end{equation}
+The search over components takes probabilities $a_j$ and normalized spatial probabilities
+$Q_j\in\mathcal A_{k_j}$ with the even-permutation symmetry and odd-image
+disjointness of Theorem~\ref{th:fx-ensemble}. Its cost $\mathcal C$ is the Fisher
+kinetic energy plus Coulomb repulsion. In the last line $\mathcal P_n$
+contains all symmetric joint probabilities with marginal $n/N$ and
+$\sqrt P\in H^1$, $D(P)=\tfrac12\int|\nabla\sqrt P|^2$, and $U(P)=\int WP$.
+This scalar minimum approximates the ensemble functional at coupling
+$\lambda$ with the explicit $A_N$ of Theorem~\ref{th:strong-gap}.
+All displayed minima are attained.
+Dual attainment is equivalent to ensemble ground-state representability by a
+potential in the indicated space (Theorem~\ref{th:dual}). In the joint
+position--spin formulation one probability gives the real pure minimum and
+at most two give the complex pure minimum $\FLL$ (Theorem~\ref{th:fx-pure}).
+As functionals on $I_N$, $\FLL=\FL$ exactly for $N=1,2$. At every
+$N\ge3$ their difference is unbounded on compactly supported densities.
+For the kinetic energy alone the pure and ensemble minima agree for every
+even $N$ and for $N=1$, and have unbounded difference for every odd $N\ge3$.
+
+\subsection{A shell with prescribed multiplicity and independent density products}
+
+\begin{lemma}[Prescribed shell with observable density matrix \proved]
+\label{lem:class-shell}
+For integers $j\ge1$ and $g\ge2$ there is a ball $Q\subset\R^3$ and a real
+bounded potential $v$ on it such that $-\Delta/2+v$ with Dirichlet boundary
+conditions has $j$ simple eigenvalues below its next eigenvalue of
+multiplicity $g$. This cluster is isolated, and in a real orthonormal basis
+$f_a$ of the cluster the functions $f_af_b$, $a\le b$, are linearly
+independent in $L^1(Q)$.
+\end{lemma}
+The construction uses the weighted rooms, tubes and scalar-potential
+transformation of Chen, Long and Zhang [Imported]. We prove the spectral approximation below and use the room measurements to
+establish independence of the products in the prescribed eigenspace.
+\href{https://arxiv.org/html/2610.39794v2}{Chen, Long and Zhang, v2,
+Secs.~3--4 and 6}.
+\begin{proof}
+We first specify a finite matrix and its density tests. Form a $g$-column matrix with $g(g+1)$ rows given by $\pm e_a$ and $\pm(e_a+e_b)$ for $a<b$. Append zero rows if necessary so that the total row count $s$ is at least $g+j+1$. Right multiply by the inverse square root of its positive column Gram matrix. The resulting matrix $J_0$ has orthonormal columns, their sum over rows is zero, and the outer products of its rows span the real symmetric $g$-by-$g$ matrices. Indeed the original rows give all diagonal matrices and all symmetric cross terms by subtraction, and the change of basis acts by invertible congruence. Let $U=\operatorname{ran}J_0\subset\one^\perp$ in $\R^s$ and $L_0=sI-\one\one^t$, where $\one$ here denotes the all-ones column.
+
+Choose $s$ disjoint congruent ball-shaped rooms $R_i$ of volume $v_0$ compactly inside $Q$. Connect every pair with a tube, disjoint from the other tubes outside the rooms. To realize this in three dimensions put the centers at distinct points $(t,t^2,t^3)$, rescaled into $Q$. No three are collinear and no four coplanar by the Vandermonde determinant. Thus nonincident segments have positive distance, and incident segments have distinct directions. Choose the room radii small enough to avoid nonincident segments, then take sufficiently thin straight round cylinders along the segments. Their portions outside the rooms have disjoint closures and meet their respective rooms along disjoint boundary caps. The interior $D$ of the resulting closed union and its individual tubes $D_{ij}$ are bounded Lipschitz domains because the transverse meeting of cylinder and sphere at each circular rim gives a Lipschitz graph after rotation. End caps have positive area. Write $Jx$ for the function equal to $x_i/\sqrt{v_0}$ in each room and harmonically interpolating in each tube with these constant end values and free lateral boundary. More precisely on $D_{ij}$ minimize $\int|\nabla h|^2$ with end traces zero and one, obtaining $h_{ij}$. Its energy $\kappa_{ij}$ is strictly positive. The interpolant is $(x_i+(x_j-x_i)h_{ij})/\sqrt{v_0}$. The minimum exists by weak compactness and the Poincar\'e inequality anchored on an end cap, and is unique since a constant variation of zero trace vanishes. Arbitrary constants on the two caps have a smooth interpolant, since the caps are separated. The minimizing equation tests against all $H^1$ functions with zero end traces. The interpolated functions glue across matching traces to $H^1(D)$ and extend linearly to $H^1_0(Q)$, which we continue to denote by $Jx$.
+
+We recall the elementary domain facts used here. On a bounded Lipschitz set a finite partition of unity and reflection across local boundary graphs give bounded $H^1$ extensions by reflecting in coordinates $(y,t)$ via $t\mapsto2b(y)-t$ across $t=b(y)$, whose Jacobian has bounded entries and absolute determinant one almost everywhere. A cutoff puts the extension in $H^1_0(Q)$ when the original set is compactly inside $Q$. The same flattening and the one-dimensional trace inequality give bounded traces into $L^2$ on each boundary patch. Equality of the two traces cancels the boundary contributions in the distributional derivative when gluing. Bounded sets in $H^1$ on these domains are precompact in $L^2$ by the extension and the space/frequency cutoff proof of Lemma~\ref{lem:compact}. If a connected domain failed the Poincar\'e bound with either the trace on an end cap or the $L^2$ norm on a room as anchor, normalized counterexamples of vanishing gradients would converge to a constant in $L^2$ and then in $H^1$, while their vanishing anchor would force that constant to be zero. This proves the domain estimates used below.
+
+Let $p=p^t$ range over the closed operator-norm ball $\|p\|\le r=1/4$ in $\operatorname{Sym}_s(\R)$. Put $c_{ij}=1-p_{ij}>0$ for $i\ne j$, $d_i=\sum_jp_{ij}$, and $d=\sum_i d_i\one_{R_i}$. For $0<\tau<1$ define a positive weight $w$ on $Q$, equal to $1$ in the rooms, $\tau c_{ij}v_0/\kappa_{ij}$ in tube $ij$, and $\tau^2$ elsewhere. At fixed $\tau$ it is bounded above and below uniformly in $p$. On $H^1_0(Q)$ consider the real form and inner product
+\[
+ a(u,u)=\int_Q w|\nabla u|^2+\tau\int_Q wd|u|^2,\qquad
+ b(u,u)=\int_Q w|u|^2 .
+\]
+For fixed parameters the associated weighted Dirichlet problem has compact resolvent by the domain facts above. The trial subspace $J\R^s$ gives $b(Jx,Jy)=x\cdot y+O(\tau)|x||y|$ and
+\[
+ a(Jx,Jy)=\tau x^t(L_0+p)y+O(\tau^2)|x||y|.
+\]
+Indeed each tube contributes $\tau c_{ij}(x_i-x_j)(y_i-y_j)$ and the room potential contributes $\tau\sum_i d_i x_i y_i$. Their sum has the indicated diagonal and off-diagonal entries. All errors are uniform on the parameter ball. In particular each of the first $s$ eigenvalues has absolute value $O(\tau)$ by min--max and $a\ge-\tau\|d\|_\infty b$.
+
+Define the isometry $\Phi:\R^s\to L^2(Q)$ by $\Phi x=\sum_i x_i\one_{R_i}/\sqrt{v_0}$. We show that, after the isometry $u\mapsto\sqrt w\,u$ from the weighted space to $L^2(Q)$, the first $s$ modes and their scaled energies approximate $\Phi$ and $L_0+p$. Take any sequence $\tau\to0$, $p\to p_*$ and $b$-normalized real eigenfunctions with $|\lambda|\le C\tau$. The gradients have squared integral $O(\tau)$ on each room and $O(1)$ on $D$. Their $L^2(D)$ norms stay bounded by the room-anchored Poincar\'e bound. On extraction the restrictions converge weakly in $H^1(D)$ and strongly in $L^2(D)$ to a function $u_*$ with room values $x_i/\sqrt{v_0}$. The weighted tube mass is $O(\tau)$. The exterior mass is $O(\tau)$ as well, since the Dirichlet Poincar\'e bound on $Q$ gives $\tau^2\|u\|_2^2\le C\tau^2\|\nabla u\|_2^2\le C'\tau$. Hence $\sqrt w\,u\to\Phi x$ in $L^2(Q)$ and $|x|=1$. On a further subsequence $\lambda/\tau\to\ell$. Testing the eigenvalue equation against $Jy$ and dividing by $\tau$ gives
+\[
+ x^t(L_0+p_*)y=\ell\, x\cdot y\qquad(y\in\R^s).
+\]
+In a tube the weak limit $u_*-Jx$ has zero end traces, so the equation for $h_{ij}$ removes its gradient from the limiting test. The outside gradient term after division is bounded by $C_y\sqrt\tau$, the room gradient of $Jy$ is zero, and all room masses converge. This proves the identity.
+
+Apply the extraction simultaneously to an orthonormal family of the lowest $s$ modes. Their limits are an orthonormal basis of $\Phi\R^s$ with graph eigenvectors and eigenvalues as above. There cannot be an $(s+1)$st mode with bounded $\lambda/\tau$, as this would yield $s+1$ orthonormal vectors in $\R^s$. In ordinary $L^2(Q)$ denote the first $s$ projection by $P$ and write $C$ for the sum of their rank-one eigenprojections weighted by $\lambda/\tau$. Then, uniformly in $p$,
+\[
+ \|P-\Phi\Phi^*\|+\|C-\Phi(L_0+p)\Phi^*\|\longrightarrow0.
+\]
+Indeed strong convergence of finitely many unit vectors implies norm convergence of their projections, and compactness of the parameter ball converts the sequential argument into uniform estimates.
+
+We smooth the weight to obtain a scalar Schr\"odinger operator. Extend it by $\tau^2$ outside $Q$ and convolve with a nonnegative smooth unit mollifier of radius $\epsilon$. For each fixed sufficiently small $\tau$, the corresponding $P_\epsilon,C_\epsilon$ converge uniformly in $p$ to $P,C$ as $\epsilon\downarrow0$, and depend continuously on $p$. Here are the details. Along $p_n\to p_*$ and $\epsilon_n\downarrow0$ the weights are uniformly bounded above and below, converge a.e.\ to the weight at $p_*$ away from the finitely many interfaces, and $d(p_n)\to d(p_*)$ uniformly. Min--max on any fixed finite-dimensional trial subspace gives the upper spectral limits by dominated convergence. For each fixed number of the lowest modes, the weighted-normalized eigenfunctions are bounded in $H^1_0(Q)$. Extract weak $H^1$ and strong $L^2$ limits, preserving weighted orthonormality. In the equation tested against fixed $h\in H^1_0(Q)$ the weighted gradient of $h$ converges in $L^2$ by domination, so the limits solve the limiting eigenproblem. Min--max applied to the first $j$ such orthonormal limits gives the reverse bound for the $j$th eigenvalue. Multiplication by the square roots of the weights gives strong physical $L^2$ convergence of the modes. The gap after $s$ separates the full projected space, giving norm convergence of both finite sums, independent of eigenbasis. The same proof with fixed smoothing radius, including zero, gives continuity and hence the asserted uniform convergence. Choose $\epsilon=\epsilon(\tau)>0$ making both operator errors at most $\tau$. Writing $w_\epsilon$ for the smoothed weight, integration by parts with the Dirichlet boundary condition identifies the physical operator as
+\[
+ -\Delta+\frac{\Delta\sqrt{w_\epsilon}}{\sqrt{w_\epsilon}}+\tau d .
+\]
+For fixed $\epsilon,\tau$ this potential is real and bounded, and multiplication by $\sqrt{w_\epsilon}$ is an isomorphism on $H^1_0(Q)$.
+
+Use the canonical real frame $V_p=P_\epsilon\Phi(\Phi^*P_\epsilon\Phi)^{-1/2}$. It is an isometry onto the first $s$ modes, depends continuously on $p$, and $\sup_p\|V_p-\Phi\|\to0$. This follows from $P_\epsilon\to\Phi\Phi^*$ uniformly and norm continuity of inverse square roots near $I$. The continuous real symmetric matrix $M(p)=V_p^* C_\epsilon V_p$ satisfies $\sup_p\|M(p)-(L_0+p)\|\to0$. Choose $j-1$ real orthonormal vectors $h_b$ in
+$(U+\operatorname{span}\{\one\})^\perp$. This complement has dimension
+$s-g-1$, so $s\ge g+j$ supplies all $j-1$ vectors. Choose distinct
+$t_b\in(r/2,3r/4)$ and set
+\[
+ A=-\tfrac r4 P_U-\sum_{b=1}^{j-1} t_b h_bh_b^t .
+\]
+Here $P_U$ is orthogonal projection onto $U$. For small $\tau$ the continuous
+map $p\mapsto A-[M(p)-L_0-p]$ takes the closed parameter ball into itself,
+since $\|A\|\le3r/4$ and the uniform error is less than $r/4$. The
+finite-dimensional Brouwer fixed-point theorem gives $p$ with $M(p)=L_0+A$.
+The eigenvalues are zero on the constant vector, the distinct $s-t_b$ on
+the lines $\R h_b$, $s-r/4$ on $U$, and $s$ on the remaining complement.
+In particular the first $j$ eigenvalues are simple and below the specified
+shell. All higher modes lie above this cluster. Dividing the physical operator by two puts the kinetic coefficient in the required convention.
+
+The $g$ columns of $V_p J_0$ are therefore an orthonormal real basis of the multiplicity-$g$ shell. For column indices $a,b$, the integrals of their products on room $R_i$ converge uniformly in $p$ as $\tau\to0$ to $(J_0)_{ia}(J_0)_{ib}$ by $L^2$ convergence and Cauchy--Schwarz. The limiting matrix of room measurements has full column rank on symmetric matrices by the row construction. A nonzero maximal minor stays nonzero for sufficiently small $\tau$, independently of the selected fixed point. The physical products are linearly independent, as claimed.
+\end{proof}
+
+\subsection{Odd particle numbers}
+
+Write $T_{\rm p}$ and $T_{\rm e}$ for the pure and ensemble constrained
+minima with $W=0$. They exist by the proof of Theorem~\ref{th:attain}, with
+the Coulomb term omitted.
+
+\begin{theorem}[Odd particle numbers \proved]\label{th:class-odd}
+For each odd $N\ge3$ there are compactly supported $n_0\in I_N$ and constants
+$d>0$, $w<\infty$ such that for $n_s(x)=s^3 n_0(sx)$,
+\[
+ T_{\rm p}(n_s)-T_{\rm e}(n_s)=s^2d,\qquad
+ \FLL(n_s)-\FL(n_s)\ge s^2d-sw .
+\]
+Thus three is the smallest particle number at which the Coulomb functionals
+differ on $I_N$.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:class-shell} with $j=(N-1)/2$ and $g=5$. Fill the
+$j$ lower orbitals doubly and denote the density of this core by $n_c$.
+Make an equal mixture $\Gamma_0$ of the five determinants with this core and
+one valence orbital $f_a\uparrow$. Its density is
+$n_0=n_c+\sum_a f_a^2/g$, extended by zero outside $Q$.
+At fixed $n_0$ every admissible vector is supported in $\overline Q^N$ because
+its expected number of particles outside $Q$ is zero. Its restriction lies
+in $H^1_0(Q^N)$, by inward dilation about the center followed by mollification
+as in Theorem~\ref{th:open-shell-gap}. This also applies to each positive-weight
+member of an ensemble. The auxiliary potential expectation is fixed at
+$\int vn_0$. Expanding wave functions in determinants of the Dirichlet
+one-particle eigenbasis shows that the ground energy $E_*$ of
+$\sum_i(-\Delta_i/2+v(x_i))$ is attained precisely in the space consisting of
+the filled core wedged with one valence spinor. Therefore
+$K_0=T_{\rm e}(n_0)=T[\Gamma_0]=E_*-\int vn_0$.
+
+A complex pure vector of this energy has valence spin coefficients
+$z_\uparrow,z_\downarrow\in\C^g$. Its valence density has real symmetric
+coefficient matrix $A=\operatorname{Re}\sum_\sigma z_\sigma z_\sigma^*$
+in $\sum_{a,b}A_{ab}f_af_b$. Each spin supplies at most two real outer
+products, so $\operatorname{rank} A\le4$. Independence of the shell
+products forces $A=I_g/g$ at $n_0$. Hence the attained pure kinetic
+minimum is $K_0+d$ for some $d>0$. Unitary dilation multiplies every
+kinetic energy by $s^2$ and every Coulomb energy by $s$. The trial
+$\Gamma_0$ has finite $w=W[\Gamma_0]$ by the Coulomb form bound.
+Use $W\ge0$ in the pure search and the dilated $\Gamma_0$ in the ensemble
+search to obtain the assertions. Corollary~\ref{cor:fx-bosons} handles
+$N=1,2$.
+\end{proof}
+
+\subsection{Exact kinetic purification at even particle numbers}
+
+\begin{theorem}[Paired spatial occupations \proved]\label{th:class-pairs}
+For $N=2m$ every ensemble has the same spin-summed spatial one-particle
+density matrix as some normalized pure spin singlet. Consequently
+$T_{\rm p}(n)=T_{\rm e}(n)$ on $I_N$.
+\end{theorem}
+\begin{proof}
+Let $C$ denote the spin trace of the ensemble one-particle density matrix,
+normalized by $\Tr C=N$. Explicitly, its pairing with a bounded spatial
+one-body operator $A$ is the ensemble expectation of $\sum_i A(i)$, acting
+as the identity in spin. This positive trace-class operator is obtained by
+partial trace over the other particles and the remaining spin. For any
+normalized spatial orbital $\phi$, its number operator counts two spin
+orbitals, each with occupation zero or one in a determinant basis containing
+them. Thus $0\le C\le2I$. List the positive eigenvalues of $C$ as
+$2q_i$ with orthonormal eigenfunctions $\phi_i$. Then $0<q_i\le1$ and
+$\sum_iq_i=m$.
+
+Partition $[0,m)$ into consecutive half-open intervals $I_i$ of lengths
+$q_i$. For $t$ uniform in $[0,1)$ let $S(t)$ consist of the intervals
+containing one of $t,t+1,\ldots,t+m-1$. These define $m$ distinct indices,
+since an interval of length at most one is half-open. The event of selecting
+$i$ is measurable and has probability $q_i$, by reducing $I_i$ modulo one.
+The possible $m$-element subsets form a countable family, so this defines
+probabilities $p_S$ with $\sum_{S\ni i}p_S=q_i$.
+
+Let $D_S$ be the determinant that doubly occupies exactly the $\phi_i$
+with $i\in S$. Each is a spin singlet because rotating a doubly occupied spin
+pair by any common spin rotation multiplies its exterior product by
+the determinant of that rotation, which is one.
+The $D_S$ are orthonormal, so $\Psi=\sum_S\sqrt{p_S}\,D_S$ converges
+in norm and is a normalized singlet. Distinct determinants in this sum
+differ by at least two spin orbitals, so replacing just one spin orbital
+cannot connect them. All one-body transition elements vanish.
+Testing finite partial sums against bounded one-body operators and passing
+to the norm limit gives the spatial matrix
+$2\sum_iq_i|\phi_i\rangle\langle\phi_i|=C$.
+Bounded multiplication tests preserve $n$ and bounded spectral truncations
+of the positive one-particle kinetic operator preserve its expectation by
+monotone convergence. Applying the construction to a kinetic minimizer gives
+the pure upper bound and inclusion of pure trials gives the reverse bound.
+\end{proof}
+
+\paragraph{Prior work \imp.}
+Smith proved sufficiency of paired spin-orbital occupations for pure
+representability at even $N$. Here splitting each spatial occupation
+into equal spin partners and sampling the pairs gives a direct
+countable construction preserving all spin-independent one-body observables.
+\href{https://doi.org/10.1103/PhysRev.147.896}{D.~W. Smith,
+Phys.\ Rev.\ 147 (1966), 896}.
+
+\subsection{A Coulomb gap at even particle numbers}
+
+\begin{theorem}[Double occupation of a small fragment \proved]
+\label{th:class-even}
+For each even $N\ge4$ there is a compactly supported $n_0\in I_N$ such
+that, for $n_s(x)=s^3n_0(sx)$,
+\[
+ \liminf_{s\to\infty}\frac{\FLL(n_s)-\FL(n_s)}s>0 .
+\]
+\end{theorem}
+\begin{proof}
+\emph{Two valence electrons.} Set $j=(N-2)/2$ and choose $g=9$.
+The construction needs $j\ge1$ because the $g$-fold shell must lie above
+the simple ground level of the connected ball. At $N=2$, $j=0$ would
+require that ground level itself to have multiplicity nine.
+In a ball $A$, take the operator of Lemma~\ref{lem:class-shell}
+with $j$ lower levels and $g$ orthonormal shell orbitals $f_a$ at energy
+$\lambda$. Add a disjoint ball $B_\epsilon$ of radius $0<\epsilon<1$ with
+distance at least one from $A$. In $B_\epsilon$ shift the Dirichlet
+Laplacian $-\Delta/2$ by a constant so that its simple ground orbital
+$\chi_\epsilon$ has energy $\lambda$. Its higher orbitals all lie above
+$\lambda$. Simplicity of the ball ground orbital follows from the
+radial decomposition in Theorem~\ref{th:open-shell-gap}.
+Use Dirichlet boundary conditions on the union $\Omega=A\cup B_\epsilon$.
+Write $v$ for this piecewise bounded auxiliary potential.
+The ground space $\mathcal G$ for $N$ electrons without repulsion fills
+both spins of every lower $A$ orbital. Its two remaining electrons
+occupy the exterior square of the combined shell spanned spatially by
+$f_1,\ldots,f_g,\chi_\epsilon$, with both spins available. This follows
+by filling the one-particle eigenvalues in a determinant basis.
+
+Take $\Gamma_0$ to be the equal mixture of the determinants with this core,
+one valence electron in $f_a\uparrow$, and one in $\chi_\epsilon\uparrow$.
+Thus its prescribed density and kinetic energy are
+\[
+ n_0=n_c+g^{-1}\sum_{a=1}^g f_a^2+|\chi_\epsilon|^2,\qquad K_0=T[\Gamma_0].
+\]
+Every vector at this density is confined to $\overline\Omega^N$ by the
+number-outside argument. To see that its restriction belongs to $H^1_0(\Omega^N)$, note that
+the finitely many products of $A$ and $B_\epsilon$ have disjoint closures,
+so smooth cutoffs separate their zero extensions. Contract each coordinate
+towards the center of its own ball and then mollify, as for a single product
+in Theorem~\ref{th:class-odd}. The same confinement holds for admissible
+ensembles componentwise. The potential expectation $\int vn_0$ is fixed.
+It follows that $K_0$ is the minimum kinetic energy, and that any pure
+vector of density $n_0$ and kinetic energy $K_0$ belongs to $\mathcal G$.
+There are such pure vectors by Theorem~\ref{th:class-pairs}.
+
+\emph{The density forces some double occupation in a pure ground vector.}
+For a normalized pure vector in $\mathcal G$ of density $n_0$, let $p_i$
+be the probability of exactly $i$ electrons in the small ball, $i=0,1,2$.
+Its expected charge there is one, so $p_0=p_2$ and $p_1=1-2p_2$.
+A one-body density test localized in $A$ preserves these three sectors.
+Remove the fixed core. The sector with one electron on each ball then has
+unnormalized coefficients $z_{a\sigma\eta}$ in the determinants with
+valence orbitals $f_a\sigma$ and $\chi_\epsilon\eta$ (order the $A$ orbital
+before the $B_\epsilon$ orbital). Its real spatial density matrix in $A$
+is
+\[
+ M_1=\operatorname{Re}\sum_{\sigma,\eta}
+              z_{\cdot\sigma\eta}z_{\cdot\sigma\eta}^*,\qquad
+ M_1\succeq0,\quad \Tr M_1=p_1,\quad \operatorname{rank}M_1\le8 .
+\]
+Indeed the two $A$ spins and two spectator spins give four complex columns.
+The sector with both valence electrons in $A$ contributes the real part
+$M_0$ of another positive spatial one-particle matrix, positive as a real
+quadratic form. The sector with both in $B_\epsilon$ contributes zero
+valence density in $A$. Independence of all $f_af_b$, $a\le b$, and the
+prescribed density in $A$ give $M_0+M_1=I_g/g$. Hence each eigenvalue of
+$M_1$ is at most $1/g$. In particular
+\begin{equation}
+ 1-2p_2=\Tr M_1\le 8/g,\qquad
+ p_2\ge\delta:=\tfrac12(1-8/g)>0 .\label{eq:class-charge}
+\end{equation}
+For $g=9$ this lower bound $1/18$ is sharp within the kinetic ground space.
+Indeed take the four columns of the one-on-each-ball component to be
+$(e_{2b-1}+i e_{2b})/3$, $1\le b\le4$, in the shell coefficient basis.
+Add the two determinants doubly occupying $f_9$ and $\chi_\epsilon$,
+respectively, with amplitude $1/\sqrt{18}$ each and the same filled core.
+The three charge sectors are orthogonal, their squared norms sum to one,
+and their local density matrices give precisely $n_0$.
+
+\emph{Coulomb selection.} When both electrons lie in the small ball their
+repulsion is at least $1/(2\epsilon)$ since its diameter is $2\epsilon$.
+All other pairs contribute nonnegative energy. Every such pure kinetic
+minimizer therefore has $W\ge\delta/(2\epsilon)$. In $\Gamma_0$ the small
+ball always contains one electron. The mean repulsion $w_A$ among the
+$N-1$ electrons in $A$ is independent of $\epsilon$ and finite by the form
+bound. The cross repulsion is at most $N-1$ by separation of the balls.
+Consequently $W[\Gamma_0]\le C:=w_A+N-1$ uniformly in $\epsilon$.
+Now fix $\epsilon$ small enough that $\delta/(2\epsilon)>C$.
+Both the density and the auxiliary operator are fixed from this point on.
+
+\emph{Dilation and the first-order bound.} For each $s$ pull a pure
+minimizer at $n_s$ back to a normalized vector $\psi_s$ at $n_0$. Dilation
+gives
+\[
+ \frac{\FLL(n_s)-s^2K_0}{s}
+ =s(T[\psi_s]-K_0)+W[\psi_s].
+\]
+Both terms on the right are nonnegative. A fixed pure kinetic minimizer
+has finite Coulomb expectation and gives a uniform upper bound on their
+sum. Along a subsequence realizing the lower limit, $T[\psi_s]\to K_0$.
+Fixed density and Lemma~\ref{lem:compact} give a further subsequence
+converging strongly in $L^2$ and weakly in $H^1$ to a normalized pure
+vector of density $n_0$. Lower semicontinuity gives $T=K_0$ there,
+so its Coulomb energy is at least $\delta/(2\epsilon)$ by
+\eqref{eq:class-charge}. Lower semicontinuity of $W$ follows by truncation
+of its nonnegative multiplier. The displayed lower limit is therefore at
+least $\delta/(2\epsilon)$. Meanwhile the dilated $\Gamma_0$ gives
+$\FL(n_s)\le s^2K_0+sC$. Their difference divided by $s$ has lower
+limit at least $\delta/(2\epsilon)-C>0$.
+\end{proof}
+
+\begin{corollary}[No finite ensemble rank bound at fixed $N\ge3$ \proved]
+\label{cor:class-rank}
+At each fixed $N\ge3$ and fixed $r\ge1$, restricting the ensemble Coulomb
+search to states of rank at most $r$ incurs an unbounded error on $I_N$.
+This also rules out a bound depending only on $N$ on the number of
+components in \eqref{eq:fx-ensemble}.
+\end{corollary}
+\begin{proof}
+For odd $N$ choose $g>4r$ in Theorem~\ref{th:class-odd}. A rank-$r$
+ground ensemble has valence coefficient matrix of real rank at most $4r$
+by summing the pure matrices. For even $N\ge4$ choose $g>8r$ in
+Theorem~\ref{th:class-even}. The weighted sum of the one-on-each-ball
+matrices has rank at most $8r$, so the same argument gives
+$p_2\ge(1-8r/g)/2$. In both proofs fixed-density bounded-kinetic-energy
+sequences of states are compact up to extraction in trace norm by
+Lemma~\ref{lem:compact}. Rank at most $r$ passes to the limit since
+convergence in operator norm preserves that upper bound (apply the
+min--max bound on the $(r+1)$st eigenvalue). Thus the kinetic gap for odd
+$N$ and the first-order Coulomb bound for even $N$ transfer under dilation
+exactly as above. Each spatial component of \eqref{eq:fx-ensemble} lifts to
+one real sector vector, so $r$ such components give ensemble rank at most $r$.
+\end{proof}

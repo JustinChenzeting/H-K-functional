@@ -1,0 +1,282 @@
+\section{Regional replica exchange and the exterior Coulomb field}
+\label{sec:t4b-regional}
+This section tests whether the exchanges of Section~\ref{sec:t4-replica} can be localized to a
+region. They cannot, in general, conditional on the first configuration; replicas with a common
+exterior cancel the exterior interaction exactly.
+
+\paragraph{Fixed row sizes \textnormal{[Proved here]}.}
+Let $A,B$ be the active empirical measures in two independent rows
+$X,Y$ from an exact bosonic minimizer at $n$, and $S,T$ their respective
+inactive measures. Write $k=|A|$, $l=|B|$ for particle counts,
+$\mathcal C$ for the mutual Coulomb integral and $U_A,U_B$ for the
+unordered within-set pair energies. Keeping $S,T$ fixed forces the
+new rows to receive exactly $k,l$ active points. Redistribute the pooled
+active points uniformly among these slots. For $k+l\ge2$, the conditional
+mean gain (old minus new, summed over both rows) is
+\begin{align}
+ G={}&(1-q)(U_A+U_B)-q\mathcal C(A,B)+\mathcal C(e,S-T),
+ \label{eq:t4b-gain}\\
+ q={}&\frac{k(k-1)+l(l-1)}{(k+l)(k+l-1)},\qquad
+ e=\frac{lA-kB}{k+l}. \nonumber
+\end{align}
+Indeed $q$ is the probability that two active points end up together,
+and the expected active measure lost by the first row is $e$.
+The gain is zero when one active set is empty. The combined one-body
+density stays fixed. Regional occupancy in each row stays fixed as well.
+
+Marks of probability $\sin^2\xi(x)$ followed by a gate of probability
+$\sin^2\theta(X,Y)$ give a legitimate variational test.
+Split the product amplitude first into marked branches, then into the
+two gate branches. Permuting coordinates on each branch, taking row
+marginals, mixing and symmetrizing give
+\begin{equation}\label{eq:t4b-vi}
+ \lambda\mathbb E[\sin^2\theta\,G]\le
+ \int n|\nabla\xi|^2+
+ \tfrac12\mathbb E|\nabla_{X,Y}\theta|^2 .
+\end{equation}
+The expectations include the marks, and $\theta$ may depend on their
+discrete values. The constants follow by adding the square-partition
+kinetic increments for the two input rows. Hard labels on separated
+support components have zero cost by a smooth cutoff in the gap.
+When $k=l$, swapping the two entire active sets has gain
+$\mathcal C(A-B,S-T)$ and leaves the internal energy unchanged.
+Consequently, testing this second permutation gives an \emph{upper}
+bound on the exterior gain, whereas a contact-saving argument needs a
+lower bound.
+
+\begin{theorem}[A buffered obstruction in an exact minimum
+\textnormal{[Proved here]}]\label{th:t4b-buffer}
+For all sufficiently large $N$ there is a radial density $n$ and an
+exact bosonic minimizing law $P$ at $\lambda=N^2$, with
+$R(0)=1$, $T_W[n]\le C$ and $\int_{B(0,2)}n^{5/3}\le C$.
+Take radial active marks with probability one on $B(0,1)$ and zero
+outside $B(0,2)$, using a smooth angle as above. Their marginal has
+mass $1+O(N^{-2})$ and its normalized Coulomb potential is bounded
+by a universal constant.
+
+There are positive-probability sets of first rows $X$ with either
+$k=2$ or $k=2+\lfloor N^{1/8}\rfloor$ active particles.
+All of them lie within $1/32$ of $-e_1/4$, with one pair at
+distance comparable to $N^{-1/2}$. All inactive particles are
+within $1/32$ of $8e_1$. Throughout these sets,
+\begin{equation}\label{eq:t4b-obstruction}
+ \mathbb E_{Y,\,\mathrm{marks}}[G\mid X]\le-cN,\qquad
+ \mathbb E_{Y,\,\mathrm{marks}}[G_{\rm best}\mid X]\le C N^{-2}.
+\end{equation}
+Here $G_{\rm best}$ is the largest realized gain over \emph{all}
+regional reassignments with the two row sizes and the inactive
+coordinates fixed, including the identity. The donor is an independent
+draw from the exact minimum. With probability $1-O(N^{-2})$ it has
+one active particle and all other particles outside $B(0,4)$.
+\end{theorem}
+
+\begin{proof}
+We construct a density by specifying a trapped ground state. Write
+$K_s=\#\{i:|x_i|<s\}$. Use the nonnegative one-body potential
+\[
+ v(x)=\epsilon |x|^2+M{\bf1}_{1/16\le|x|\le3},\qquad
+ M=N^5,\quad L=N^5,\quad \epsilon=(NL^2)^{-1}.
+\]
+Add the bounded tilt $\tau K_1$ to the $N$-particle Hamiltonian with
+kinetic energy $-\frac12\sum_i\Delta_i$ and interaction $\lambda U_X$.
+Harmonic confinement gives compact resolvent and positivity improvement
+gives a simple, strictly positive ground state \textnormal{[Imported]}.
+These facts apply to repulsive Coulomb and a bounded real perturbation
+for each fixed $N,\tau$. The ground state is bosonic and its density
+is radial by uniqueness. Its $\mathbb E K_1$ is continuous in $\tau$
+by simple-eigenvalue continuity for a bounded perturbation
+\textnormal{[Imported]}. It tends to zero as $\tau\to+\infty$ and to
+$N$ as $\tau\to-\infty$ by comparison with finite-energy trials entirely
+outside or entirely inside the ball and by nonnegativity of the
+untilted Hamiltonian. Choose $\tau$ with $\mathbb E K_1=1$.
+Every competing bosonic law at the resulting $n$ has the same
+external and tilt energies. The ground-state law $P$ is therefore an
+exact constrained-search minimizer. Positivity gives positive mass
+on every nonempty open configuration set and $R(0)=1$.
+
+For a trial of mean count one use one smooth normalized orbital in
+$B(0,1/32)$ and $N-1$ independent copies of a fixed smooth orbital
+dilated to $B(3Le_2,L)$. Symmetrize the spatial law.
+Its untilted energy is at most
+$C[1+N/L^2+\epsilon NL^2+\lambda N^2/L]\le C$.
+Comparison at the selected tilt thus gives
+\begin{equation}\label{eq:t4b-budgets}
+ D(P)\le C,\quad \mathbb E U_Y\le C/\lambda,\quad
+ \mathbb E\#\{i:1/16\le |y_i|\le3\}\le C/M .
+\end{equation}
+The one-body Fisher contraction and three-dimensional Sobolev
+inequality \textnormal{[Imported]} give $T_W[n]\le C$ and
+$\|n\|_3\le C$. Since $\binom{K_4}{2}\le8U_Y$,
+$\mathbb E K_4\le1+C/\lambda$. Also
+$\Pr(K_1=0)=\mathbb E(K_1-1)_+\le\mathbb E\binom{K_1}{2}$.
+It follows that $\Pr(K_1=K_4=1)\ge1-C/\lambda$.
+The local $5/3$ integral follows by interpolation with the local mass.
+The active mass lies between $1$ and $\mathbb E K_4$.
+For its potential integrate $|x-y|^{-1}$ against $n$ in the unit
+neighborhood using $\|n\|_3$, and use the active mass outside.
+For these marks the kinetic cost in \eqref{eq:t4b-vi} is even
+$O(M^{-1})$ for a fixed smooth angle.
+
+Choose an open set of first rows as in the statement with
+$U_A\le C(k^3+\sqrt N)\le C'\sqrt N$. For instance, put $k-1$
+points along a short line segment in the prescribed ball with
+spacing at least $c/k$ when there are two or more such points,
+and the last point between $N^{-1/2}$ and $2N^{-1/2}$ transversely
+from the first one. Small open neighborhoods preserve the estimates.
+The inactive positions can be distinct in their prescribed ball.
+All first-row marks are deterministic. On the active support
+$1-|x|\le R(x)\le1+|x|$ by inclusion of balls and $R(0)=1$.
+
+Call a donor good if every active donor position has norm below $1/16$.
+A bad donor requires a particle in the penalized annulus, and hence
+has probability at most $C/M$. On a good donor, for each active $x$
+of the first row, active $y$ of the second and inactive $z$ of the
+first, the support distances give
+\[
+                    w(y-z)-w(x-z)\ge c_*>0 .
+\]
+The constant is uniform because $|z-y|\le 8+1/32+1/16$ and
+$|z-x|\ge8+1/4-2/32$. If $h$ donor points enter the first row,
+its interaction with its fixed exterior therefore rises by at least
+$c_*(N-k)h$. The largest possible saving on its internal pairs is
+$U_A$, and that on the entire donor row is at most $U_Y$.
+If $h=0$ the row energies are unchanged. With $h\ge1$, $U_A$ is
+absorbed by $c_*(N-k)$ for large $N$, so $G_{\rm best}\le U_Y$
+on good donors. On bad donors the original first-row interactions
+that can change total at most $U_A+CkN$, and the same donor bound
+holds. Thus
+\[
+ \mathbb E G_{\rm best}\le C/\lambda+C(kN+U_A)/M\le C N^{-2}
+\]
+at every first row under consideration. For the uniform shuffle,
+$\mathbb E[h\mid k,l]=kl/(k+l)$. A good donor with $l=1$ occurs
+with probability $1-O(1/\lambda+1/M)$, by \eqref{eq:t4b-budgets}.
+Its mean $h$ is at least $2/3$. Subtracting the resulting order-$N$
+exterior cost from $U_A+\mathbb E U_Y+CkN/M$ proves the first
+inequality of \eqref{eq:t4b-obstruction}.
+\end{proof}
+
+\paragraph{Which conditional estimate fails \textnormal{[Proved here]}.}
+For $k=2$, the unit-scale active occupancy is bounded and the tagged
+inverse distance grows like $\sqrt N$. For the larger $k$, a smooth
+bump supported in $B(0,1/2)$ and equal to one on the active cluster
+has empirical excess at least $k-1$, which tends to infinity.
+Thus a row-conditional lower bound with a positive gain from either
+a contact or a large regional excess cannot follow from these local
+quantities alone. Any fixed number $j$ of independent donors still
+gives optimal expected gain at most $Cj/\lambda+Cj(kN+U_A)/M$ by
+summing the donor energies and using the union bound for a bad donor.
+These are support and conditional-gain statements. The displayed
+hostile first rows themselves have probability at most
+$C/(\lambda N^2)$, since their exterior already contains order
+$N^2$ pairs at bounded distance.
+
+\begin{proposition}[An averaged exterior loss at a regional boundary
+\textnormal{[Proved here]}]\label{prop:t4b-boundary}
+Even after averaging over both rows of an exact minimizer, the
+exterior gain can tend to $-\infty$ for a ball of mass one and
+radius comparable to $R$ on its occupied support.
+\end{proposition}
+
+\begin{proof}
+Take $N=2$. For $0<\delta\ll1$ put $s=\delta^4$ and let
+$v_j=(\cos(j\pi/3),\sin(j\pi/3),0)$, with indices modulo six.
+Place identical smooth bumps of mass $1/6$ and radius $s$ at each of
+the twelve points
+$u_j^\pm=\sqrt{1-\delta^2}\,v_j\pm\delta e_3$.
+Use a fixed profile with smooth square root. The ball
+$\Omega=B(-e_3,\sqrt2)$ contains precisely the minus bumps, and
+$R\asymp1$ on the supports because each close doublet has mass $1/3$
+and different directions are uniformly separated.
+
+A trial chooses $j$ uniformly and draws independently from the
+bumps at $u_j^-$ and its antipode $u_{j+3}^+$, then symmetrizes.
+Its kinetic energy is $T_W[n]$ by disjoint supports and its interaction
+is at most $(2-2s)^{-1}$. Thus every exact minimizer at any
+$\lambda>0$ has mean interaction at most this large.
+Every pair costs at least $(2+2s)^{-1}$. A pair whose bump centers
+are not antipodes costs at least $(2+2s)^{-1}+c\delta^2$, since distinct
+centers are separated by at least $2\delta$ on the unit sphere.
+Hence the probability of an unmatched row is $O(s/\delta^2)$.
+The probability of each particular matched pair is at least
+$1/6-2\Pr(\text{unmatched})$ by its prescribed minus-bump mass.
+
+Test only when both rows have one point in $\Omega$, using the
+uniform regional shuffle. All relevant support labels are separated,
+so the gate and the labels have zero Fisher cost.
+With probability bounded below the rows realize matched indices $j$
+and $j+3$, and their inside points are interchanged. Both new
+inside--outside distances are then at most $2\delta+2s$.
+The old summed interaction has bounded mean, so the mean exterior
+gain of the gated move is at most $C-c/\delta$. This example has
+points arbitrarily near the regional boundary. It supplies an
+averaged obstruction without a fixed-width collar.
+\end{proof}
+
+\begin{lemma}[Replicas with a common exterior
+\textnormal{[Proved here]}]\label{lem:t4b-common}
+Consider an exact minimizer in a fixed sector with $k$ interior
+coordinates $x$ and exterior coordinates $z$, with sector density
+$\rho(z)p_z(x)$. Normalize to probability on this sector. Assume
+the sector can be split off at zero Fisher cost, as for separated
+support components, and that the conditional square roots admit
+the indicated Sobolev derivatives with finite integrals.
+Draw $x,x'$ independently given the \emph{same} $z$. Use a bounded
+Lipschitz angle $\theta(z,x,x')$ to gate a fixed random repartition
+of the $2k$ interior coordinates into two groups of size $k$.
+Let $g$ be the internal pair-energy gain on repartition, averaged
+over the permutation at fixed $z,x,x'$. Then
+\[
+ \lambda\mathbb E[\sin^2\theta\,g]\le
+ 2J_z+\tfrac12\mathbb E|\nabla_{x,x'}\theta|^2+
+             \mathbb E|\nabla_z\theta|^2,\qquad
+ J_z=\tfrac12\int\rho(z)|\nabla_z\sqrt{p_z(x)}|^2\,dx\,dz .
+\]
+\end{lemma}
+
+\begin{proof}
+Use a uniformly chosen output group with its original $z$, restore
+label symmetry, and keep the other sectors unchanged. The combined empirical interior
+measure is unchanged for each pair of samples. Since their exterior
+is identical, this preserves the conditional one-body measure
+and the summed interior--exterior interaction exactly.
+The exterior--exterior interaction is unchanged as well.
+
+For the interior gradients the input conditional product has twice
+the original interior energy. Gate splitting costs
+$\frac12\mathbb E|\nabla_{x,x'}\theta|^2$. Marginalization
+and averaging the two groups divides this upper bound by two.
+For the exterior gradients, the original energy is
+$D(\rho)+J_z$ by $\int p_z=1$, with
+$D(\rho)=\frac12\int|\nabla_z\sqrt\rho|^2$.
+The joint density $\rho p_z\otimes p_z$ has exterior energy
+$D(\rho)+2J_z$ by the same normalization. Splitting and projecting
+at the common $z$ adds at most $\frac12\mathbb E|\nabla_z\theta|^2$
+to this last bound. These Fisher estimates follow from the
+square-root product rule and Cauchy--Schwarz under marginalization.
+The trial saves half the gated interior gain per output row.
+Compare at the exact minimum and cancel the sector probability.
+\end{proof}
+
+\paragraph{Fixed-density strong-coupling consequence \textnormal{[Proved here]}.}
+Under the lemma's hypotheses, hold $n$ and a gate with bounded
+derivatives fixed and let $s_\lambda$ be the probability of the
+chosen sector in $P_\lambda$. Then
+$\limsup_{\lambda\to\infty}s_\lambda
+ \mathbb E_{\rm sector}[\sin^2\theta\,g]\le0$.
+Indeed $s_\lambda J_z\le D(P_\lambda)$. If $U_*$ is the infimum
+of $U$ over finite-Fisher laws at $n$, comparison with each such
+trial gives $B^\lambda[n]/\lambda\to U_*$. Hence
+$0\le D(P_\lambda)/\lambda\le B^\lambda[n]/\lambda-U_*\to0$.
+A particle-number-uniform rate and control of the conditional donor
+density remain open.
+
+\paragraph{Scope.}
+\textnormal{[Proved here]} Independent regional replicas preserve
+local occupancy and can encounter an adverse exterior even with a
+wide collar. Sharing the exterior cancels that term exactly but
+introduces a conditional Fisher cost and a conditional donor law.
+The buffered theorem concerns gains conditional on the full first
+row. A gain estimate after averaging over that exterior at
+fixed interior data remains open. \textnormal{[Conjecture]} The all-density
+bound $\Delta_\lambda[n]\le C(I+T_W[n])$ remains open.

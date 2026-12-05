@@ -1,0 +1,286 @@
+\section{A uniform bound on the energy cost of exchange}
+\label{sec:strong-exchange}
+
+For $n\in I_N$ write $F_{\rm F}^\lambda[n]=F_{\rm L}^\lambda[n]$ for the
+spin-$\tfrac12$ fermionic ensemble minimum of $T+\lambda W$ at density $n$,
+and $F_{\rm B}^\lambda[n]$ for the spinless bosonic minimum. Let $\rho=n/N$.
+The class $\mathcal P_n$ consists of symmetric spatial probabilities with
+each marginal $\rho$ and square root in $H^1$. We use $D(P)=
+\tfrac12\int|\nabla\sqrt P|^2$, $U(P)=\int WP$, and $H(P)=
+\int P\sum_{i<j}|x_i-x_j|^{-2}$ as in Section~\ref{sec:diag-lift}.
+
+\begin{theorem}[Uniform exchange bound \proved]\label{th:strong-gap}
+For every $N$, $n\in I_N$ and $\lambda\ge0$,
+\begin{equation}\label{eq:strong-gap}
+ 0\le F_{\rm F}^\lambda[n]-F_{\rm B}^\lambda[n]\le A_N\|n\|_3,\qquad
+ F_{\rm B}^\lambda[n]=\min_{P\in\mathcal P_n}\{D(P)+\lambda U(P)\}.
+\end{equation}
+One may take $A_1=A_2=0$, by the singlet. For $N\ge2$ set $L=\binom N2$ and
+$\omega=4\pi/3$, and let $C_N$ be the coefficient in \eqref{eq:diag-cn}. An explicit choice ($J_N$ for $N\ge2$, $A_N$ for $N\ge3$) is
+\[
+ J_N=(3\sqrt N+6)^2+13,\qquad
+ A_N=64\,\omega^{2/3}N^3 L^3(J_N+C_N L).
+\]
+In particular the scalar minimum over $P$ with no exchange constraint
+gives $F_{\rm L}^\lambda[n]$ to an additive $O_{N,n}(1)$ uniformly in the
+coupling. Under $n_s(x)=s^3n(sx)$ the bound scales as $s^2$, in agreement
+with $F_\sigma^\lambda[n_s]=s^2 F_\sigma^{\lambda/s}[n]$ for either
+statistics $\sigma$.
+\end{theorem}
+
+The construction removes close pairs from a bosonic trial while preserving
+its one-body marginal. Buttazzo, Champion and De Pascale used cyclic
+exchanges to exclude close pairs from optimal classical Coulomb plans.
+At finite coupling Di Marino, Gerolin and Nenna exchange coordinates
+between two localized pieces and control the Fisher cost to bound the
+collision probability of a bosonic minimizer. Here all of the close-pair
+mass is redistributed among $N$ rows. The sum of their Coulomb costs
+can only decrease, and the Fisher cost increases by a fixed additive amount.
+Bindini and De Pascale already remove a collision tube from a symmetric
+finite-cost plan, replace that mass by an optimal plan for its residual
+marginals, and keep exact marginals with no larger Coulomb cost; their
+regularization then controls the Coulomb energy only in the limit of
+vanishing smoothing \cite[Prop.~3.16]{BindiniDePascale2017}. The point here is
+to obtain strict separation, exact Coulomb monotonicity and a bounded
+additive Fisher cost at one fixed scale. Gori-Giorgi, Vignale and Seidl
+anticipated statistics-independent leading and zero-point terms with an
+$O(\lambda^0)$ remainder, assuming the harmonic expansion
+(\href{https://arxiv.org/abs/0812.0742}{\emph{J. Chem. Theory Comput.} 5 (2009) 743, Eq.~(77)}).
+\href{https://flore.unifi.it/bitstream/2158/1147839/1/REV-Buttazzo-Champion-DePascale_Estimates.pdf}{Buttazzo--Champion--De Pascale,
+Thm.~2.4} and \cite[Lemma~4.1 and Thm.~1.1]{DiMarinoGerolinNenna2023}.
+
+\begin{lemma}[Separation at fixed marginal \proved]\label{lem:strong-separation}
+Let $N\ge2$, $P\in\mathcal P_n$, $d(X)=\min_{i<j}|x_i-x_j|$, and
+$\kappa(t)=\sup_z\int_{B_t(z)}\rho$. Suppose $a,e>0$ satisfy
+\begin{equation}\label{eq:strong-radii}
+ N^2L\,\kappa(2a)\le\tfrac14,\qquad
+ 2e(N-1)U(P)\le\tfrac14,\qquad 2eNL\le a .
+\end{equation}
+There is $Q\in\mathcal P_n$ supported on $d\ge e$ such that
+\[
+ U(Q)\le U(P),\qquad D(Q)\le D(P)+J_N/e^2,\qquad H(Q)\le L/e^2.
+\]
+\end{lemma}
+
+\begin{proof}
+Use $D$ also for unnormalized nonnegative densities in any dimension.
+Two contraction properties follow by taking a Hilbert-space norm.
+For a marginal of $S^2$, with $S\in H^1$, its square root is the
+$L^2$ norm of $S$ in the discarded variables. Its squared gradient
+integral is bounded by that of $S$ in the retained variables, by the
+norm difference inequality and difference quotients. Thus the sum of
+the marginal Fisher energies for disjoint blocks is at most $D(S^2)$.
+Likewise the square root of a sum of densities is the Euclidean norm of
+their square roots, so $D(\sum_j P_j)\le\sum_jD(P_j)$.
+These are the marginal superadditivity and convexity properties of Fisher
+information. \href{https://doi.org/10.1016/0022-1236(91)90155-X}{Carlen,
+\emph{J. Funct. Anal.} 101 (1991), 194--211}.
+
+\emph{Selecting the rows.}
+Draw $N$ independent configurations $X_0,\ldots,X_{N-1}$ of law $P$.
+Each is a row of $N$ particle positions. Set $p(t)=\min(1,(t-1)_+)$,
+$b(X)=\cos(\tfrac\pi2 p(d(X)/e))$ and
+$g(X)=\sin(\tfrac\pi2 p(d(X)/e))$. Thus $b^2+g^2=1$,
+$g=0$ on $d\le e$, and $b=0$ on $d\ge2e$. Put
+$m=\int b^2 P\le2eU(P)$, since $W\ge1/(2e)$ on $d\le2e$.
+Let $d_\times$ be the minimum distance between positions in distinct
+rows and $\Theta=p(d_\times/a)$. In expectations $\mathbb E_{\ne j}$
+integrate all rows except $X_j$ against their original laws. With
+$b_j=b(X_j)$ and $g_j=g(X_j)$, define
+\[
+ Z(X_0)=\mathbb E_{\ne0}\!\left[\Theta^2\prod_{j>0}g_j^2\right],\qquad
+ B=\frac{b_0\Theta\prod_{j>0}g_j}{\sqrt{Z(X_0)}},\qquad
+ M=B^2P^{\otimes N}.
+\]
+For fixed $X_0$, each of the $N^2L$ cross-row position pairs has
+probability at most $\kappa(2a)$ of lying within $2a$. For a pair in
+two random rows this follows by first fixing one position. Since
+$1-\prod h_j\le\sum(1-h_j)$ for $0\le h_j\le1$,
+\[
+ Z\ge1-N^2 L\kappa(2a)-(N-1)m\ge\tfrac12 .
+\]
+The zeroth row marginal of $M$ is $b^2P$. The $j$th row marginal for
+$j>0$ is $g^2 t_jP$, where
+\[
+ t_j(x)=\left.\mathbb E_{\ne j}
+ \left[b_0^2\Theta^2 Z(X_0)^{-1}\prod_{k>0,\,k\ne j}g_k^2\right]
+ \right|_{X_j=x}\le 2m .
+\]
+In particular $T_*=\sum_{j>0}t_j\le1/2$. Subtracting all the row
+marginals of $M$ from $P$ leaves the nonnegative density
+$R=rP$, with $\sqrt r=g\sqrt{1-T_*}$. For every row argument $x$,
+\begin{equation}\label{eq:strong-partition}
+ r(x)+\sum_j\left.\mathbb E_{\ne j} B^2\right|_{X_j=x}=1.
+\end{equation}
+
+\emph{Preserving the marginal and decreasing repulsion.}
+Write $x_{ji}$ for entry $i$ of row $j$, numbering columns from zero.
+In the selected submeasure $M$, form rows
+$Y_k=(x_{k+i\bmod N,\,i})_{i=0}^{N-1}$ for $0\le k<N$.
+This permutes the entries within each column, so the sum of that column's
+one-body marginals is preserved. Add the $N$ output row marginals to $R$
+and symmetrize this sum in the particle labels to obtain $Q$. By
+\eqref{eq:strong-partition} the original sum was $P$, so $Q$ has mass
+one and every one-body probability marginal is $\rho$.
+On $M$ each $Y_k$ takes one entry from each original row and therefore
+has $d(Y_k)\ge a$. The input row $X_0$ has $d(X_0)\le2e$. Hence
+\[
+ \sum_k W(Y_k)\le NL/a\le 1/(2e)\le W(X_0)\le\sum_j W(X_j).
+\]
+Integration against $M$ and addition of $R$ give $U(Q)\le U(P)$.
+Since $R$ vanishes on $d\le e$ and $a\ge e$, also $H(Q)\le L/e^2$.
+
+\emph{Fisher energy.}
+The row regrouping is an orthogonal coordinate permutation. Marginal
+contraction over the disjoint output rows, followed by subadditivity
+and permutation averaging, gives $D(Q)\le D(R)+D(M)$. The excess on
+the right has the identity
+\begin{equation}\label{eq:strong-fisher}
+ D(R)+D(M)-D(P)=
+ \tfrac12\int P|\nabla\sqrt r|^2+
+ \tfrac12\int P^{\otimes N}|\nabla B|^2 .
+\end{equation}
+Indeed, write $S=\sqrt P$. Expand the gradients of $\sqrt r\,S$ and
+$B\prod_j S(X_j)$. Derivatives in distinct rows are orthogonal.
+The terms in $|\nabla S|^2$ have total weight one by
+\eqref{eq:strong-partition}. The cross terms have coefficient
+$\nabla r+\sum_j\mathbb E_{\ne j}\nabla_{X_j}(B^2)=0$ at the common
+row argument. Lipschitz bounds below justify the weak product rules
+and differentiation under the integrals by Fubini. This argument uses
+no division by $P$.
+
+Both minimum distances are $\sqrt2$-Lipschitz in the Euclidean
+configuration variables. Thus $|\nabla b|,|\nabla g|\le3/e$,
+$|\nabla\Theta|\le2/a$, and $|\nabla Z|\le4/a$. In the integrand
+defining $t_j$, only $\Theta$ depends on the retained row, whence
+$|\nabla t_j|\le8m/a$ and $|\nabla T_*|\le2/a$. Since
+$1-T_*\ge1/2$ this gives $|\nabla\sqrt r|\le 5/e$.
+The product $b_0\prod_{j>0}g_j$ has gradient norm at most $3\sqrt N/e$
+by orthogonality of the row derivatives. Using $Z\ge1/2$ and
+$|\nabla Z^{-1/2}|\le4\sqrt2/a$ gives
+$|\nabla B|\le\sqrt2(3\sqrt N+6)/e$.
+The estimates hold also as global Lipschitz bounds, directly by
+differences in the cutoff integrals. Substitution in \eqref{eq:strong-fisher}
+proves the claimed increase in $D$, and in particular $\sqrt Q\in H^1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:strong-gap}]
+The norm of the weighted spin and ensemble amplitudes gives a symmetric
+$\sqrt P$ with $D(P)\le T$ and exactly the same repulsion. Conversely
+$\sqrt P$ is a bosonic pure trial. This gives the scalar minimum and
+the ordering in \eqref{eq:strong-gap}, as in Corollary~\ref{cor:fx-bosons}.
+The minimum is attained for each $\lambda\ge0$ by the same fixed-marginal
+tightness, $H^1$ compactness and lower semicontinuity argument. The
+product $\rho^{\otimes N}$ has finite kinetic and Coulomb cost. At $N=1$
+use a fixed spin and at $N=2$ attach the singlet to $\sqrt P$. This gives
+equality at every coupling in these two cases.
+
+For $N\ge3$ let $K=U(\rho^{\otimes N})$. Fisher superadditivity over
+the $N$ one-particle marginals gives $D(P)\ge N D(\rho)=D(\rho^{\otimes N})$.
+Thus comparison with the product shows $U(P)\le K$ for every bosonic
+minimizer at $\lambda>0$. At $\lambda=0$ choose the product itself.
+
+Set $h=\|\rho\|_3$. It is finite by $\sqrt n\in H^1(\R^3)$ and strictly
+positive by normalization. H\"older's inequality gives
+$\kappa(2a)\le4\omega^{2/3}a^2 h$. Splitting the Coulomb convolution at
+radius $t>0$ gives
+\[
+ \int \frac{\rho(y)}{|x-y|}\dd y
+ \le h\left(\int_{|z|<t}|z|^{-3/2}\dd z\right)^{2/3}+\frac1t
+ =(2\omega)^{2/3}th+\frac1t.
+\]
+Minimizing in $t$ gives $K\le2L(2\omega)^{1/3}\sqrt h$. Choose
+\[
+ a^{-1}=4N\sqrt L\,\omega^{1/3}\sqrt h,\qquad e=a/(2NL).
+\]
+Then $N^2 L\kappa(2a)\le1/4$ and
+$2e(N-1)K\le 2^{1/3}(N-1)/(2N^2\sqrt L)\le1/4$,
+using $4(N-1)\le N^2$. Thus Lemma~\ref{lem:strong-separation} supplies
+$Q$ for the chosen minimizer. Apply Theorem~\ref{th:diag-rep} to this
+$Q$. The fermionic lift costs at most $D(Q)+C_N H(Q)$ in kinetic energy
+and has repulsion exactly $U(Q)$. Consequently
+\[
+ F_{\rm F}^\lambda[n]
+ \le D(Q)+\lambda U(Q)+C_NH(Q)
+ \le F_{\rm B}^\lambda[n]+(J_N+C_NL)e^{-2}.
+\]
+Since $e^{-2}=64\omega^{2/3}N^4L^3h$ and $h=\|n\|_3/N$, this is
+\eqref{eq:strong-gap}. Dilation of every occupied amplitude multiplies
+its kinetic energy by $s^2$ and its Coulomb energy by $s$. Applying the
+inverse dilation gives the stated scaling identity.
+\end{proof}
+
+\begin{corollary}[Order of the gap under Gaussian compression \proved]
+\label{cor:strong-gaussian}
+For each fixed $N\ge3$ and $n_s(x)=Ns^3\pi^{-3/2}e^{-s^2|x|^2}$,
+the unit-coupling difference $\FL(n_s)-B_N(n_s)$ has exact order $s^2$
+as $s\to\infty$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{th:fx-gap} gives $(N-2)s^2-L\sqrt{2/\pi}\,s$ as a lower
+bound, hence at least $(N-2)s^2/2$ for $s\ge 2L\sqrt{2/\pi}/(N-2)$.
+The upper bound in \eqref{eq:strong-gap} is $A_NNs^2/(\pi\sqrt3)$
+since $\|n_s\|_3=Ns^2/(\pi\sqrt3)$.
+\end{proof}
+
+\begin{corollary}[Transfer of strong-coupling terms \proved]\label{cor:strong-transfer}
+Fix $n\in I_N$. For every scale $k(\lambda)\to+\infty$ and every common
+centering $b(\lambda)$, the difference between the two normalized
+energies $(F_\sigma^\lambda[n]-b(\lambda))/k(\lambda)$ tends to zero.
+Hence every term of an asymptotic expansion at scales diverging with
+$\lambda$ transfers from either statistics to the other. A bosonic upper
+bound transfers to the fermionic energy with additive error at most
+$A_N\|n\|_3$.
+\end{corollary}
+\begin{proof}
+Divide \eqref{eq:strong-gap} by $k(\lambda)$ after subtracting the same
+centering from both energies.
+\end{proof}
+
+Let $V_{\rm SCE}[n]$ be the minimum of $\int W\,\dd\pi$ over all plans
+with each marginal $\rho$, and $\Pi_{\rm opt}(\rho)$ the set of minimizing
+plans. For the leading term, Cotar, Friesecke and Kl\"uppelberg proved
+convergence of $F^\lambda/\lambda$ to $V_{\rm SCE}$ for bosons and pure
+spin-$\tfrac12$ fermions. Lewin's mixed-state upper bound on the excess
+above $\lambda V_{\rm SCE}$ is $O_{N,n}(\sqrt\lambda+1)$ at strong
+coupling in these units.
+Equation~\eqref{eq:strong-gap} controls the difference between the two
+statistics at the finer additive scale.
+\cite[Thms.~A and 2.1]{CotarFrieseckeKlueppelberg2018}
+\cite[Thm.~2, Eq.~(2.4)]{Lewin2018Semiclassical}
+
+\imported{Colombo--Di Marino--Stra,
+\href{https://doi.org/10.1007/s00205-025-02143-7}{Thm.~1.1, Eq.~(1.4)}}{%
+For a probability marginal $\rho$ of finite unit-coupling bosonic energy,
+let $u$ be an optimal Kantorovich potential normalized so that
+$V=W-\sum_i u(x_i)\ge0$ and $N\int u\rho=V_{\rm SCE}[n]$.
+If $V$ is locally $C^2$ near its zero set, then, in the present units,
+\[
+ \liminf_{\lambda\to\infty}
+ \frac{F_{\rm B}^\lambda[n]-\lambda V_{\rm SCE}[n]}{\sqrt\lambda}
+ \ \ge\ \inf_{\pi\in\Pi_{\rm opt}(\rho)}
+ \tfrac12\int\operatorname{tr}\sqrt{\nabla^2 V}\,\dd\pi .
+\]}
+Here their kinetic coefficient is $\varepsilon/2$ before multiplication
+by $\lambda=1/\varepsilon$. Under those hypotheses the lower bound holds
+for both statistics. Corollary~\ref{cor:strong-transfer} also transfers a
+matching bosonic upper bound whenever one is available. In particular,
+existence and value of a fixed-density $\sqrt\lambda$ coefficient are
+the same for both ensemble problems.
+
+\paragraph{Cyclic optimal plans [Conjecture].}
+Does the gap tend to zero when the SCE plan is generated, up to
+symmetrization, by $(x,Tx,\ldots,T^{N-1}x)$ with $T^N x=x$ and
+$T_\#\rho=\rho$? When the even and odd permutation images form separated
+families of sheets with a positive barrier between them, we conjecture the
+upper bound $O_{N,n}(e^{-c\sqrt\lambda})$ for some $c>0$. An alternating
+sign could then be constant on each sheet and change between them. Separation
+is an extra geometric hypothesis: it should hold for the supports of all
+optimal plans, with the barrier meaning a uniform positive lower bound on
+the dual slack $W-\sum_iu(x_i)$ in the transition region between the two
+families. A sign construction would also need localization at finite
+coupling and exact marginals. For odd $N$ cyclicity alone does not
+separate the two families. For even $N$ the cyclic shift is
+itself odd and preserves the graph up to a change of base point, so the
+two families coincide and the conjecture does not apply. The
+bounded-gap estimate leaves the limiting constant open.

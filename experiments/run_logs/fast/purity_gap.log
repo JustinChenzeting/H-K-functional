@@ -1,0 +1,7 @@
+fixed total N=3, fragment charges (2,1), Bp = 0
+fixed total N=3, fragment charges (9/4,3/4), Bp = 0.006511565944462825419932677
+fixed total N=3, fragment charges (5/2,1/2), Bp = 0.01302313188892565083986535
+fixed total N=3, fragment charges (3,0), Bp = 0.02604626377785130167973071
+gap exact, 75 digits -4*sqrt(sqrt(2)/4 + 1)/5 - 4*sqrt(1 - sqrt(2)/4)/5 + 8/5 0.0260462637778513016797307090048084613932311697214939335444065218710389774369
+minimal spectator entropy (bits; fixed singly occupied spectator) 0.918295834054489514787072277281
+16 full-site starts: best, worst, max excess 0.026046263777851582 0.026046263777855336 4.034966805122053e-15
